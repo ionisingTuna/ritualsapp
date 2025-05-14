@@ -1,7 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
-import { useHabits } from '@/hooks/useHabits';
+import { useSupabaseHabits } from '@/hooks/useSupabaseHabits';
+import { useAuth } from '@/context/AuthContext';
 import { HabitShape } from '@/types/habit';
+import { Link } from 'react-router-dom';
 
 import HabitGrid from '@/components/HabitGrid';
 import HabitForm from '@/components/HabitForm';
@@ -18,7 +20,9 @@ const Index = () => {
     getHabitStatus,
     importHabits,
     exportHabits 
-  } = useHabits();
+  } = useSupabaseHabits();
+  
+  const { signOut, user } = useAuth();
 
   const [zenMode, setZenMode] = useState<boolean>(false);
   const [habitShape, setHabitShape] = useState<HabitShape>('circle');
@@ -98,6 +102,24 @@ const Index = () => {
       <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase mb-8"}>
         Ritual Grid
       </h1>
+
+      {!zenMode && user && (
+        <div className="absolute top-4 right-4 flex gap-4">
+          <Link 
+            to="/profile"
+            className="font-mono text-xs border border-black px-2 py-1 hover:bg-black hover:text-white transition-simple"
+          >
+            Profile
+          </Link>
+          <button 
+            onClick={() => signOut()}
+            className="font-mono text-xs border border-black px-2 py-1 hover:bg-black hover:text-white transition-simple"
+            aria-label="Sign out"
+          >
+            Sign Out
+          </button>
+        </div>
+      )}
 
       {habits.length > 0 ? (
         <>
