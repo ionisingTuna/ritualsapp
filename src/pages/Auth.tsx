@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { toast } from '@/components/ui/use-toast';
@@ -30,49 +31,51 @@ const Auth = () => {
         
         // Add null check for data.user
         if (data?.user) {
-          // Get the email confirmation link
-          const result = await supabase.auth.resend({
-            type: 'signup',
-            email,
-          });
-          
-          if (result.error) throw result.error;
-          
-          // Add proper null check for result.data.user
-          const otp = result.data?.user?.confirmation_sent_at 
-            ? "verification-code-sent" // We don't have actual OTP from response
-            : "verification-pending";
-              
-          const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
-            
-          // Use string concatenation with the base URL from Supabase
-          // Get the URL from the Supabase client
-          const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://wobzejnnesvgwbpzyelf.supabase.co';
-            
-          // Get the access token for the API call
-          const { data: sessionData } = await supabase.auth.getSession();
-          const accessToken = sessionData.session?.access_token;
-            
-          const response = await fetch(`${supabaseUrl}/functions/v1/send-verification`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${accessToken}`
-            },
-            body: JSON.stringify({
+          try {
+            // Get the email confirmation link
+            const result = await supabase.auth.resend({
+              type: 'signup',
               email,
-              verification_link: verificationLink
-            })
-          });
+            });
             
-          if (!response.ok) {
-            throw new Error('Failed to send custom verification email');
+            if (result.error) throw result.error;
+            
+            // Add proper null check for result.data.user
+            const otp = result.data?.user?.confirmation_sent_at 
+              ? "verification-code-sent" // We don't have actual OTP from response
+              : "verification-pending";
+                
+            const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
+              
+            // Use string concatenation with the base URL from Supabase
+            // Get the URL from the Supabase client
+            const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://wobzejnnesvgwbpzyelf.supabase.co';
+              
+            // Get the access token for the API call
+            const { data: sessionData } = await supabase.auth.getSession();
+            const accessToken = sessionData.session?.access_token;
+              
+            const response = await fetch(`${supabaseUrl}/functions/v1/send-verification`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${accessToken}`
+              },
+              body: JSON.stringify({
+                email,
+                verification_link: verificationLink
+              })
+            });
+              
+            if (!response.ok) {
+              throw new Error('Failed to send custom verification email');
+            }
+          } catch (emailError) {
+            console.error('Failed to send custom email:', emailError);
+            // Continue showing the standard message even if our custom email fails
           }
-        } catch (emailError) {
-          console.error('Failed to send custom email:', emailError);
-          // Continue showing the standard message even if our custom email fails
         }
-          
+        
         toast({
           title: "Check your email",
           description: "We've sent you a verification link",
