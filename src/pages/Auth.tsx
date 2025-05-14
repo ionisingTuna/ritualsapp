@@ -40,9 +40,10 @@ const Auth = () => {
             
             if (result.error) throw result.error;
             
-            // Fixed null check for result.data?.user
-            const otp = result.data?.user && result.data.user.confirmation_sent_at 
-              ? "verification-code-sent" // We don't have actual OTP from response
+            // Define a verification status without using the confirmation_sent_at property
+            // Just check if result.data exists and has a user property
+            const verificationStatus = result.data && result.data.user 
+              ? "verification-code-sent" 
               : "verification-pending";
                 
             const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
