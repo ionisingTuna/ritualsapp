@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface ImportExportProps {
-  onImport: (jsonData: string) => boolean;
+  onImport: (jsonData: string) => Promise<boolean>;
   onExport: () => string;
   showLabels: boolean;
 }
@@ -21,8 +21,8 @@ const ImportExport = ({ onImport, onExport, showLabels }: ImportExportProps) => 
     });
   };
 
-  const handleImport = () => {
-    const success = onImport(importData);
+  const handleImport = async () => {
+    const success = await onImport(importData);
     if (success) {
       setMessage('Data imported successfully');
       setImportData('');

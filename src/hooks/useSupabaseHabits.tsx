@@ -55,12 +55,15 @@ export const useSupabaseHabits = () => {
             completed[completion.completed_date] = true;
           });
 
+          // Ensure frequency_period is one of the allowed values
+          const period = habit.frequency_period as 'day' | 'week' | 'month';
+
           return {
             id: habit.id,
             label: habit.label,
             frequency: {
               target: habit.target_frequency,
-              period: habit.frequency_period
+              period: period
             },
             completed,
             created: habit.created_at
@@ -107,7 +110,7 @@ export const useSupabaseHabits = () => {
         label: data.label,
         frequency: {
           target: data.target_frequency,
-          period: data.frequency_period
+          period: data.frequency_period as 'day' | 'week' | 'month'
         },
         completed: {},
         created: data.created_at
@@ -276,18 +279,20 @@ export const useSupabaseHabits = () => {
         .order('created_at', { ascending: true });
       
       // Transform and update state
-      const newHabits = data?.map(habit => ({
-        id: habit.id,
-        label: habit.label,
-        frequency: {
-          target: habit.target_frequency,
-          period: habit.frequency_period
-        },
-        completed: {},
-        created: habit.created_at
-      })) || [];
-      
-      setHabits(newHabits);
+      if (data) {
+        const newHabits: Habit[] = data.map(habit => ({
+          id: habit.id,
+          label: habit.label,
+          frequency: {
+            target: habit.target_frequency,
+            period: habit.frequency_period as 'day' | 'week' | 'month'
+          },
+          completed: {},
+          created: habit.created_at
+        }));
+        
+        setHabits(newHabits);
+      }
       
       toast({
         title: "Import successful",
