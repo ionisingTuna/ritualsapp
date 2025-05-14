@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { toast } from '@/components/ui/use-toast';
 import { Navigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 
 const Auth = () => {
   const [email, setEmail] = useState('');
@@ -24,9 +25,45 @@ const Auth = () => {
         const { error } = await signIn(email, password);
         if (error) throw error;
       } else {
-        const { error } = await signUp(email, password);
+        const { error, data } = await signUp(email, password);
+        
         if (error) throw error;
-        else {
+        
+        if (data.user) {
+          // Get the email confirmation link
+          const result = await supabase.auth.resend({
+            type: 'signup',
+            email,
+          });
+          
+          if (result.error) throw result.error;
+          
+          // Send custom email via our edge function
+          if (result.data?.properties?.email_otp) {
+            try {
+              const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}&token=${result.data.properties.email_otp}`;
+              
+              const response = await fetch(`${supabase.supabaseUrl}/functions/v1/send-verification`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${supabase.supabaseKey}`
+                },
+                body: JSON.stringify({
+                  email,
+                  verification_link: verificationLink
+                })
+              });
+              
+              if (!response.ok) {
+                throw new Error('Failed to send custom verification email');
+              }
+            } catch (emailError) {
+              console.error('Failed to send custom email:', emailError);
+              // Continue showing the standard message even if our custom email fails
+            }
+          }
+          
           toast({
             title: "Check your email",
             description: "We've sent you a verification link",
