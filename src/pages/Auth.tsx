@@ -29,7 +29,8 @@ const Auth = () => {
         
         if (error) throw error;
         
-        if (data.user) {
+        // Add null check for data.user
+        if (data?.user) {
           // Get the email confirmation link
           const result = await supabase.auth.resend({
             type: 'signup',
@@ -46,12 +47,19 @@ const Auth = () => {
               
             const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
             
-            // Get the URL for the Supabase Edge Function
-            const response = await fetch(`${supabase.supabaseUrl}/functions/v1/send-verification`, {
+            // Use string concatenation with the base URL from Supabase
+            // Get the URL from the Supabase client
+            const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://wobzejnnesvgwbpzyelf.supabase.co';
+            
+            // Get the access token for the API call
+            const { data: sessionData } = await supabase.auth.getSession();
+            const accessToken = sessionData.session?.access_token;
+            
+            const response = await fetch(`${supabaseUrl}/functions/v1/send-verification`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${supabase.auth.getSession().then(({ data }) => data.session?.access_token)}`
+                'Authorization': `Bearer ${accessToken}`
               },
               body: JSON.stringify({
                 email,
