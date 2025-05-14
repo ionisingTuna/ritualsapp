@@ -46,15 +46,12 @@ const Auth = () => {
               
             const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
             
-            // Get the URL and key from the Supabase client configuration
-            // Using string methods to safely extract the values
-            const supabaseUrl = supabase.supabaseUrl;
-            
-            const response = await fetch(`${supabaseUrl}/functions/v1/send-verification`, {
+            // Get the URL for the Supabase Edge Function
+            const response = await fetch(`${supabase.supabaseUrl}/functions/v1/send-verification`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${supabase.supabaseKey}`
+                'Authorization': `Bearer ${supabase.auth.getSession().then(({ data }) => data.session?.access_token)}`
               },
               body: JSON.stringify({
                 email,
