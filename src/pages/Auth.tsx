@@ -39,29 +39,35 @@ const Auth = () => {
           if (result.error) throw result.error;
           
           // Send custom email via our edge function
-          if (result.data?.properties?.email_otp) {
-            try {
-              const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}&token=${result.data.properties.email_otp}`;
+          try {
+            const otp = result.data?.user?.confirmation_sent_at 
+              ? "verification-code-sent" // We don't have actual OTP from response
+              : "verification-pending";
               
-              const response = await fetch(`${supabase.supabaseUrl}/functions/v1/send-verification`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${supabase.supabaseKey}`
-                },
-                body: JSON.stringify({
-                  email,
-                  verification_link: verificationLink
-                })
-              });
-              
-              if (!response.ok) {
-                throw new Error('Failed to send custom verification email');
-              }
-            } catch (emailError) {
-              console.error('Failed to send custom email:', emailError);
-              // Continue showing the standard message even if our custom email fails
+            const verificationLink = `${window.location.origin}/auth/verify?email=${encodeURIComponent(email)}`;
+            
+            // Get the URL and key from the Supabase client configuration
+            // Using string methods to safely extract the values
+            const supabaseUrl = supabase.supabaseUrl;
+            
+            const response = await fetch(`${supabaseUrl}/functions/v1/send-verification`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${supabase.supabaseKey}`
+              },
+              body: JSON.stringify({
+                email,
+                verification_link: verificationLink
+              })
+            });
+            
+            if (!response.ok) {
+              throw new Error('Failed to send custom verification email');
             }
+          } catch (emailError) {
+            console.error('Failed to send custom email:', emailError);
+            // Continue showing the standard message even if our custom email fails
           }
           
           toast({
