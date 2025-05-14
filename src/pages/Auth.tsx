@@ -40,8 +40,8 @@ const Auth = () => {
             
             if (result.error) throw result.error;
             
-            // Add proper null check for result.data.user
-            const otp = result.data?.user?.confirmation_sent_at 
+            // Fixed null check for result.data?.user
+            const otp = result.data?.user && result.data.user.confirmation_sent_at 
               ? "verification-code-sent" // We don't have actual OTP from response
               : "verification-pending";
                 
