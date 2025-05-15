@@ -41,6 +41,39 @@ export type Database = {
           },
         ]
       }
+      habit_metrics: {
+        Row: {
+          completed_habits: number
+          completion_percentage: number
+          created_at: string
+          date: string
+          id: string
+          total_habits: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_habits: number
+          completion_percentage: number
+          created_at?: string
+          date?: string
+          id?: string
+          total_habits: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_habits?: number
+          completion_percentage?: number
+          created_at?: string
+          date?: string
+          id?: string
+          total_habits?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       habits: {
         Row: {
           created_at: string
@@ -73,20 +106,32 @@ export type Database = {
       }
       profiles: {
         Row: {
+          bio: string | null
           created_at: string
+          display_name: string | null
           id: string
+          is_profile_public: boolean | null
+          public_profile_id: string | null
           updated_at: string
           username: string | null
         }
         Insert: {
+          bio?: string | null
           created_at?: string
+          display_name?: string | null
           id: string
+          is_profile_public?: boolean | null
+          public_profile_id?: string | null
           updated_at?: string
           username?: string | null
         }
         Update: {
+          bio?: string | null
           created_at?: string
+          display_name?: string | null
           id?: string
+          is_profile_public?: boolean | null
+          public_profile_id?: string | null
           updated_at?: string
           username?: string | null
         }

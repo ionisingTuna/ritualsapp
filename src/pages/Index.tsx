@@ -104,16 +104,22 @@ const Index = () => {
       </h1>
 
       {!zenMode && user && (
-        <div className="absolute top-4 right-4 flex gap-4">
+        <div className="absolute top-4 right-4 flex flex-col sm:flex-row gap-2 sm:gap-4">
           <Link 
             to="/profile"
-            className="font-mono text-xs border border-black px-2 py-1 hover:bg-black hover:text-white transition-simple"
+            className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
           >
             Profile
           </Link>
+          <Link 
+            to="/public-profile"
+            className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+          >
+            Public View
+          </Link>
           <button 
             onClick={() => signOut()}
-            className="font-mono text-xs border border-black px-2 py-1 hover:bg-black hover:text-white transition-simple"
+            className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
             aria-label="Sign out"
           >
             Sign Out

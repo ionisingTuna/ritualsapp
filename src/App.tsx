@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import VerifyEmail from "./pages/VerifyEmail";
 import Profile from "./pages/Profile";
+import PublicProfile from "./pages/PublicProfile";
+import PublicView from "./pages/PublicView";
 import NotFound from "./pages/NotFound";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -40,6 +42,15 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            <Route 
+              path="/public-profile" 
+              element={
+                <ProtectedRoute>
+                  <PublicProfile />
+                </ProtectedRoute>
+              } 
+            />
+            <Route path="/public/:profileId" element={<PublicView />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

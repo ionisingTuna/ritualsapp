@@ -4,17 +4,34 @@ import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
 import { Link } from 'react-router-dom';
+import { Switch } from '@/components/ui/switch';
 
 interface ProfileData {
   username: string | null;
+  display_name: string | null;
+  bio: string | null;
+  is_profile_public: boolean;
+  public_profile_id: string | null;
 }
 
 const Profile = () => {
   const { user } = useAuth();
-  const [profile, setProfile] = useState<ProfileData>({ username: null });
+  const [profile, setProfile] = useState<ProfileData>({ 
+    username: null,
+    display_name: null,
+    bio: null,
+    is_profile_public: false,
+    public_profile_id: null
+  });
+  
   const [username, setUsername] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [bio, setBio] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [publicUrl, setPublicUrl] = useState('');
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -23,14 +40,29 @@ const Profile = () => {
       try {
         const { data, error } = await supabase
           .from('profiles')
-          .select('username')
+          .select('username, display_name, bio, is_profile_public, public_profile_id')
           .eq('id', user.id)
           .single();
 
         if (error) throw error;
         
-        setProfile(data || { username: null });
+        setProfile(data || { 
+          username: null,
+          display_name: null,
+          bio: null,
+          is_profile_public: false,
+          public_profile_id: null
+        });
+        
         setUsername(data?.username || '');
+        setDisplayName(data?.display_name || '');
+        setBio(data?.bio || '');
+        setIsPublic(data?.is_profile_public || false);
+        
+        if (data?.public_profile_id) {
+          const baseUrl = window.location.origin;
+          setPublicUrl(`${baseUrl}/public/${data.public_profile_id}`);
+        }
       } catch (error) {
         console.error('Error fetching profile:', error);
       } finally {
@@ -47,14 +79,40 @@ const Profile = () => {
     
     setIsSaving(true);
     try {
+      // Generate a new public profile ID if it doesn't exist and profile is public
+      let publicProfileId = profile.public_profile_id;
+      if (!publicProfileId && isPublic) {
+        publicProfileId = Math.random().toString(36).substring(2, 10);
+      }
+      
       const { error } = await supabase
         .from('profiles')
-        .update({ username })
+        .update({ 
+          username, 
+          display_name: displayName,
+          bio,
+          is_profile_public: isPublic,
+          public_profile_id: publicProfileId
+        })
         .eq('id', user.id);
 
       if (error) throw error;
       
-      setProfile(prev => ({ ...prev, username }));
+      setProfile(prev => ({ 
+        ...prev, 
+        username, 
+        display_name: displayName,
+        bio,
+        is_profile_public: isPublic,
+        public_profile_id: publicProfileId
+      }));
+      
+      // Update the public URL if needed
+      if (publicProfileId) {
+        const baseUrl = window.location.origin;
+        setPublicUrl(`${baseUrl}/public/${publicProfileId}`);
+      }
+      
       toast({
         title: "Profile updated",
         description: "Your profile has been successfully updated"
@@ -74,7 +132,7 @@ const Profile = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-black"></div>
+        <div className="w-8 h-8 border-2 border-black border-t-transparent animate-spin rounded-full"></div>
       </div>
     );
   }
@@ -109,8 +167,51 @@ const Profile = () => {
               placeholder="Set a username"
             />
           </div>
+          
+          <div>
+            <label className="block font-mono text-xs uppercase mb-2">
+              Display Name (Public Profile)
+            </label>
+            <input
+              type="text"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              className="w-full border-2 border-black p-2 font-mono text-sm"
+              placeholder="How you want to be known publicly"
+            />
+          </div>
+          
+          <div>
+            <label className="block font-mono text-xs uppercase mb-2">
+              Bio (Public Profile)
+            </label>
+            <textarea
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              className="w-full border-2 border-black p-2 font-mono text-sm"
+              placeholder="A short bio about yourself"
+              rows={3}
+            />
+          </div>
+          
+          <div className="flex items-center justify-between">
+            <label className="font-mono text-xs uppercase">
+              Make Profile Public
+            </label>
+            <Switch
+              checked={isPublic}
+              onCheckedChange={setIsPublic}
+            />
+          </div>
+          
+          {isPublic && publicUrl && (
+            <div className="p-3 bg-gray-100 border border-black">
+              <p className="text-xs mb-1 uppercase font-mono">Your public profile link:</p>
+              <p className="text-sm font-mono break-all">{publicUrl}</p>
+            </div>
+          )}
 
-          <div className="flex gap-4">
+          <div className="flex gap-4 pt-4">
             <Link 
               to="/"
               className="flex-1 border-2 border-black p-3 bg-white hover:bg-black hover:text-white transition-simple text-center uppercase text-sm"

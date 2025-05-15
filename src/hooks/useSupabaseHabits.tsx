@@ -179,6 +179,9 @@ export const useSupabaseHabits = () => {
           return h;
         })
       );
+
+      // After toggling habit completion, update the metrics
+      await updateHabitMetrics();
     } catch (error) {
       console.error("Error toggling habit:", error);
       toast({
@@ -204,6 +207,9 @@ export const useSupabaseHabits = () => {
       
       // Update local state
       setHabits(prevHabits => prevHabits.filter(habit => habit.id !== habitId));
+
+      // Update metrics after deleting a habit
+      await updateHabitMetrics();
     } catch (error) {
       console.error("Error deleting habit:", error);
       toast({
@@ -242,6 +248,60 @@ export const useSupabaseHabits = () => {
     
     return { completed, streak, percentComplete };
   }, [habits]);
+
+  // Update habit metrics in the database
+  const updateHabitMetrics = useCallback(async () => {
+    if (!user || habits.length === 0) return;
+    
+    const today = getToday();
+    const completedHabits = habits.filter(h => h.completed[today]).length;
+    const totalHabits = habits.length;
+    const completionPercentage = Math.round((completedHabits / totalHabits) * 100);
+    
+    try {
+      // Check if we already have an entry for today
+      const { data: existingData } = await supabase
+        .from('habit_metrics')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('date', today)
+        .single();
+      
+      if (existingData) {
+        // Update existing entry
+        await supabase
+          .from('habit_metrics')
+          .update({
+            completed_habits: completedHabits,
+            total_habits: totalHabits,
+            completion_percentage: completionPercentage,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', existingData.id);
+      } else {
+        // Create new entry
+        await supabase
+          .from('habit_metrics')
+          .insert({
+            user_id: user.id,
+            date: today,
+            completed_habits: completedHabits,
+            total_habits: totalHabits,
+            completion_percentage: completionPercentage
+          });
+      }
+    } catch (error) {
+      console.error("Error updating metrics:", error);
+      // Don't show a toast for this - it's a background operation
+    }
+  }, [habits, user]);
+
+  // Update metrics whenever habits change
+  useEffect(() => {
+    if (user && habits.length > 0 && !loading) {
+      updateHabitMetrics();
+    }
+  }, [habits, user, loading, updateHabitMetrics]);
 
   // Import habits from JSON
   const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
@@ -298,6 +358,9 @@ export const useSupabaseHabits = () => {
         title: "Import successful",
         description: `Imported ${validHabits.length} habits`
       });
+
+      // Update metrics after import
+      await updateHabitMetrics();
       
       return true;
     } catch (error) {
@@ -309,7 +372,7 @@ export const useSupabaseHabits = () => {
       });
       return false;
     }
-  }, [user]);
+  }, [user, updateHabitMetrics]);
 
   // Export habits as JSON
   const exportHabits = useCallback((): string => {
