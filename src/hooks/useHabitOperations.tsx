@@ -1,0 +1,145 @@
+
+import { useState, useCallback } from 'react';
+import { Habit } from '@/types/habit';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from '@/components/ui/use-toast';
+import { useAuth } from '@/context/AuthContext';
+import { getToday } from '@/utils/habitUtils';
+
+export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<void>, updateMetrics: () => Promise<void>) {
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(false);
+
+  // Add a new habit
+  const addHabit = useCallback(async (label: string, target: number, period: 'day' | 'week' | 'month'): Promise<void> => {
+    if (!user) return;
+    setLoading(true);
+    
+    try {
+      const { data, error } = await supabase
+        .from('habits')
+        .insert({
+          label,
+          target_frequency: target,
+          frequency_period: period,
+          user_id: user.id
+        })
+        .select()
+        .single();
+      
+      if (error) throw error;
+      
+      // After adding a habit, refresh habits and update metrics
+      await fetchHabits();
+      await updateMetrics();
+      
+      toast({
+        title: "Habit added",
+        description: `${label} has been added to your habits`
+      });
+    } catch (error) {
+      console.error("Error adding habit:", error);
+      toast({
+        title: "Error adding habit",
+        description: "Please try again",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [user, fetchHabits, updateMetrics]);
+
+  // Toggle completion status for a habit on the current day
+  const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
+    if (!user) return;
+    setLoading(true);
+    
+    const today = getToday();
+    const habit = habits.find(h => h.id === habitId);
+    
+    if (!habit) return;
+    
+    const wasCompleted = habit.completed[today] || false;
+    
+    try {
+      if (wasCompleted) {
+        // Delete completion
+        const { error } = await supabase
+          .from('habit_completions')
+          .delete()
+          .match({ 
+            habit_id: habitId, 
+            completed_date: today,
+            user_id: user.id 
+          });
+          
+        if (error) throw error;
+      } else {
+        // Insert completion
+        const { error } = await supabase
+          .from('habit_completions')
+          .insert({
+            habit_id: habitId,
+            completed_date: today,
+            user_id: user.id
+          });
+          
+        if (error) throw error;
+      }
+      
+      // After toggling completion, refresh habits and update metrics
+      await fetchHabits();
+      await updateMetrics();
+    } catch (error) {
+      console.error("Error toggling habit:", error);
+      toast({
+        title: "Error updating habit",
+        description: "Please try again",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [habits, user, fetchHabits, updateMetrics]);
+
+  // Delete a habit
+  const deleteHabit = useCallback(async (habitId: string): Promise<void> => {
+    if (!user) return;
+    setLoading(true);
+    
+    try {
+      const { error } = await supabase
+        .from('habits')
+        .delete()
+        .eq('id', habitId)
+        .eq('user_id', user.id);
+        
+      if (error) throw error;
+      
+      // After deleting a habit, refresh habits and update metrics
+      await fetchHabits();
+      await updateMetrics();
+      
+      toast({
+        title: "Habit deleted",
+        description: "The habit has been removed"
+      });
+    } catch (error) {
+      console.error("Error deleting habit:", error);
+      toast({
+        title: "Error deleting habit",
+        description: "Please try again",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [user, fetchHabits, updateMetrics]);
+
+  return {
+    addHabit,
+    toggleHabitCompletion,
+    deleteHabit,
+    loading
+  };
+}

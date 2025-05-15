@@ -1,0 +1,92 @@
+
+import { useState, useEffect, useCallback } from 'react';
+import { Habit } from '@/types/habit';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from '@/components/ui/use-toast';
+import { useAuth } from '@/context/AuthContext';
+import { getToday } from '@/utils/habitUtils';
+
+export function useFetchHabits() {
+  const [habits, setHabits] = useState<Habit[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+
+  // Load habits from Supabase
+  const fetchHabits = useCallback(async () => {
+    if (!user) {
+      setHabits([]);
+      setLoading(false);
+      return;
+    }
+    
+    try {
+      setLoading(true);
+      // Fetch habits
+      const { data: habitsData, error: habitsError } = await supabase
+        .from('habits')
+        .select('*')
+        .order('created_at', { ascending: true });
+
+      if (habitsError) throw habitsError;
+
+      // Fetch completions for today
+      const today = getToday();
+      const { data: completionsData, error: completionsError } = await supabase
+        .from('habit_completions')
+        .select('*')
+        .eq('completed_date', today);
+
+      if (completionsError) throw completionsError;
+
+      // Transform data to match our Habit type
+      const transformedHabits: Habit[] = habitsData.map(habit => {
+        // Find completions for this habit
+        const habitCompletions = completionsData.filter(
+          completion => completion.habit_id === habit.id
+        );
+        
+        // Create completed record
+        const completed: Record<string, boolean> = {};
+        habitCompletions.forEach(completion => {
+          completed[completion.completed_date] = true;
+        });
+
+        // Ensure frequency_period is one of the allowed values
+        const period = habit.frequency_period as 'day' | 'week' | 'month';
+
+        return {
+          id: habit.id,
+          label: habit.label,
+          frequency: {
+            target: habit.target_frequency,
+            period: period
+          },
+          completed,
+          created: habit.created_at
+        };
+      });
+
+      setHabits(transformedHabits);
+    } catch (error) {
+      console.error("Error loading habits:", error);
+      toast({
+        title: "Error loading habits",
+        description: "Please try again later",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    fetchHabits();
+  }, [fetchHabits]);
+
+  return {
+    habits,
+    setHabits,
+    loading,
+    fetchHabits
+  };
+}

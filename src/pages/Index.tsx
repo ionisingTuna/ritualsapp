@@ -106,7 +106,7 @@ const Index = () => {
       {!zenMode && user && (
         <div className="absolute top-4 right-4">
           <nav>
-            <ul className="flex flex-wrap gap-3">
+            <ul className="flex flex-wrap gap-4">
               <li>
                 <Link 
                   to="/stats"

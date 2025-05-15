@@ -1,9 +1,8 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Switch } from '@/components/ui/switch';
 import { User, ArrowLeft } from 'lucide-react';
 
@@ -17,6 +16,7 @@ interface ProfileData {
 
 const Profile = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState<ProfileData>({ 
     username: null,
     display_name: null,
@@ -99,25 +99,13 @@ const Profile = () => {
 
       if (error) throw error;
       
-      setProfile(prev => ({ 
-        ...prev, 
-        username, 
-        display_name: displayName,
-        bio,
-        is_profile_public: isPublic,
-        public_profile_id: publicProfileId
-      }));
-      
-      // Update the public URL if needed
-      if (publicProfileId) {
-        const baseUrl = window.location.origin;
-        setPublicUrl(`${baseUrl}/public/${publicProfileId}`);
-      }
-      
       toast({
         title: "Profile updated",
         description: "Your profile has been successfully updated"
       });
+      
+      // Navigate back to home page after successful update
+      navigate('/');
     } catch (error: any) {
       console.error('Error updating profile:', error);
       toast({
