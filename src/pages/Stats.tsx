@@ -1,292 +1,177 @@
 
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '@/context/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from '@/components/ui/use-toast';
-import { useSupabaseHabits } from '@/hooks/useSupabaseHabits';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
-import { Calendar, Info, BarChart as BarChartIcon, TrendingUp } from 'lucide-react';
-import { format, subDays, parseISO } from 'date-fns';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-interface MetricsData {
-  date: string;
-  formattedDate: string;
-  completion_percentage: number;
-}
-
-interface HabitFrequency {
-  name: string;
-  count: number;
-}
+import { useHabitStore } from '@/hooks/useHabitStore';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, CartesianGrid, Legend } from 'recharts';
+import { useAuth } from '@/context/AuthContext';
 
 const Stats = () => {
+  const { habits, metrics, streak, averageCompletion } = useHabitStore();
   const { user } = useAuth();
-  const { habits } = useSupabaseHabits();
-  const [loading, setLoading] = useState(true);
-  const [metrics, setMetrics] = useState<MetricsData[]>([]);
-  const [habitFrequency, setHabitFrequency] = useState<HabitFrequency[]>([]);
-  const [streak, setStreak] = useState(0);
-  const [averageCompletion, setAverageCompletion] = useState(0);
-  const [bestDay, setBestDay] = useState<string | null>(null);
-  const [worstDay, setWorstDay] = useState<string | null>(null);
 
-  useEffect(() => {
-    const fetchMetrics = async () => {
-      if (!user) return;
-      
-      try {
-        setLoading(true);
-        
-        // Get metrics from last 30 days
-        const thirtyDaysAgo = subDays(new Date(), 30).toISOString().split('T')[0];
-        
-        const { data, error } = await supabase
-          .from('habit_metrics')
-          .select('*')
-          .eq('user_id', user.id)
-          .gte('date', thirtyDaysAgo)
-          .order('date', { ascending: true });
-          
-        if (error) throw error;
-        
-        if (data && data.length > 0) {
-          const processedData: MetricsData[] = data.map(item => ({
-            date: item.date,
-            formattedDate: format(parseISO(item.date), 'MMM d'),
-            completion_percentage: item.completion_percentage
-          }));
-          
-          setMetrics(processedData);
-          
-          // Calculate stats
-          let currentStreak = 0;
-          const sortedByDate = [...data].sort((a, b) => 
-            new Date(b.date).getTime() - new Date(a.date).getTime()
-          );
-          
-          // Calculate streak
-          for (const metric of sortedByDate) {
-            if (metric.completion_percentage > 0) {
-              currentStreak++;
-            } else {
-              break;
-            }
-          }
-          setStreak(currentStreak);
-          
-          // Calculate average completion
-          const avgCompletion = data.reduce((sum, item) => sum + item.completion_percentage, 0) / data.length;
-          setAverageCompletion(Math.round(avgCompletion));
-          
-          // Find best and worst days
-          const bestMetric = [...data].sort((a, b) => b.completion_percentage - a.completion_percentage)[0];
-          const worstMetric = [...data].sort((a, b) => a.completion_percentage - b.completion_percentage)[0];
-          
-          setBestDay(format(parseISO(bestMetric.date), 'EEEE'));
-          setWorstDay(format(parseISO(worstMetric.date), 'EEEE'));
-          
-          // Calculate habit frequency by period
-          const habitsByPeriod: Record<string, number> = {
-            'Daily': 0,
-            'Weekly': 0,
-            'Monthly': 0
-          };
-          
-          habits.forEach(habit => {
-            if (habit.frequency.period === 'day') habitsByPeriod['Daily']++;
-            else if (habit.frequency.period === 'week') habitsByPeriod['Weekly']++;
-            else if (habit.frequency.period === 'month') habitsByPeriod['Monthly']++;
-          });
-          
-          const frequencyData = Object.entries(habitsByPeriod).map(([name, count]) => ({
-            name,
-            count
-          }));
-          
-          setHabitFrequency(frequencyData);
-        }
-      } catch (error) {
-        console.error('Error fetching metrics:', error);
-        toast({
-          title: "Error loading stats",
-          description: "Please try again later",
-          variant: "destructive"
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    fetchMetrics();
-  }, [user, habits]);
-  
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-black border-t-transparent animate-spin rounded-full"></div>
-      </div>
-    );
-  }
+  // Format metrics data for the charts
+  const formattedMetrics = metrics?.map(metric => ({
+    ...metric,
+    date: new Date(metric.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  })) || [];
 
-  const barColors = ['#000000', '#333333', '#666666'];
+  // Calculate frequency distribution
+  const frequencyDistribution = habits.reduce((acc, habit) => {
+    const period = habit.frequency.period;
+    acc[period] = (acc[period] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const frequencyData = Object.entries(frequencyDistribution).map(([name, value]) => ({
+    name: name.charAt(0).toUpperCase() + name.slice(1),
+    value
+  }));
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col items-center p-4 md:p-8">
-      <h1 className="text-2xl font-mono uppercase mb-8">Habit Stats</h1>
-      
-      <div className="w-full max-w-4xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div className="min-h-screen bg-white text-black p-6 md:p-8">
+      <header className="mb-8 flex justify-between items-center">
+        <h1 className="text-2xl font-mono uppercase">Your Stats</h1>
+        <Link 
+          to="/"
+          className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple"
+        >
+          Back to Habits
+        </Link>
+      </header>
+
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="border-2 border-black p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Calendar size={18} />
-              <p className="text-xs font-mono uppercase">Current Streak</p>
-            </div>
-            <p className="text-3xl font-mono">{streak} day{streak !== 1 ? 's' : ''}</p>
+            <p className="text-xs uppercase font-mono">Current Streak</p>
+            <p className="text-3xl font-mono">{streak || 0} day{(streak || 0) !== 1 ? 's' : ''}</p>
           </div>
           
           <div className="border-2 border-black p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <BarChartIcon size={18} />
-              <p className="text-xs font-mono uppercase">Average Completion</p>
-            </div>
-            <p className="text-3xl font-mono">{averageCompletion}%</p>
-          </div>
-          
-          <div className="border-2 border-black p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <TrendingUp size={18} />
-              <p className="text-xs font-mono uppercase">Best Day</p>
-            </div>
-            <p className="text-3xl font-mono">{bestDay || "N/A"}</p>
-          </div>
-          
-          <div className="border-2 border-black p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Info size={18} />
-              <p className="text-xs font-mono uppercase">Habits Count</p>
-            </div>
+            <p className="text-xs uppercase font-mono">Habits Tracked</p>
             <p className="text-3xl font-mono">{habits.length}</p>
+          </div>
+          
+          <div className="border-2 border-black p-4">
+            <p className="text-xs uppercase font-mono">Average Completion</p>
+            <p className="text-3xl font-mono">{averageCompletion || 0}%</p>
           </div>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 border-2 border-black p-4">
-            <h2 className="text-sm font-mono uppercase mb-4">30 Day Completion Rate</h2>
-            <div className="h-64">
-              {metrics.length > 0 ? (
-                <ChartContainer
-                  config={{
-                    completion: {
-                      theme: {
-                        light: "#000000",
-                        dark: "#000000"
-                      }
-                    }
-                  }}
-                >
-                  <AreaChart data={metrics}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="border-2 border-black p-4">
+            <h3 className="font-mono text-sm uppercase mb-4">Completion Rate</h3>
+            
+            {formattedMetrics.length > 0 ? (
+              <div className="w-full h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={formattedMetrics} margin={{ top: 5, right: 5, left: 0, bottom: 5 }}>
                     <defs>
-                      <linearGradient id="colorCompletion" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient id="colorPercentage" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#000000" stopOpacity={0.8}/>
                         <stop offset="95%" stopColor="#000000" stopOpacity={0.1}/>
                       </linearGradient>
                     </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                     <XAxis 
-                      dataKey="formattedDate" 
+                      dataKey="date" 
                       tick={{ fontSize: 12 }}
-                      tickMargin={5}
                     />
                     <YAxis 
                       domain={[0, 100]}
                       tick={{ fontSize: 12 }}
                       tickFormatter={(value) => `${value}%`}
-                      tickMargin={5}
                     />
-                    <ChartTooltip 
-                      content={
-                        <ChartTooltipContent
-                          formatter={(value) => `${value}%`}
-                          labelFormatter={(label) => `${label}`}
-                        />
-                      }
+                    <Tooltip 
+                      formatter={(value) => [`${value}%`, 'Completion']}
+                      contentStyle={{ 
+                        backgroundColor: 'white',
+                        border: '2px solid black',
+                        fontFamily: 'monospace'
+                      }}
                     />
                     <Area 
                       type="monotone" 
-                      name="Completion" 
                       dataKey="completion_percentage" 
                       stroke="#000000" 
-                      fill="url(#colorCompletion)" 
+                      fillOpacity={1} 
+                      fill="url(#colorPercentage)" 
                     />
                   </AreaChart>
-                </ChartContainer>
-              ) : (
-                <div className="h-full flex items-center justify-center">
-                  <p className="text-sm font-mono">No data available yet</p>
-                </div>
-              )}
-            </div>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <div className="h-64 flex items-center justify-center">
+                <p className="text-sm font-mono">No data available yet</p>
+              </div>
+            )}
           </div>
-          
+
           <div className="border-2 border-black p-4">
-            <h2 className="text-sm font-mono uppercase mb-4">Habit Frequency</h2>
-            <div className="h-64">
-              {habitFrequency.length > 0 ? (
-                <ChartContainer
-                  config={{
-                    frequency: {
-                      theme: {
-                        light: "#000000",
-                        dark: "#000000"
-                      }
-                    }
-                  }}
-                >
-                  <BarChart data={habitFrequency}>
-                    <XAxis 
-                      dataKey="name" 
-                      tick={{ fontSize: 12 }}
+            <h3 className="font-mono text-sm uppercase mb-4">Frequency Distribution</h3>
+            
+            {frequencyData.length > 0 ? (
+              <div className="w-full h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={frequencyData} margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <XAxis dataKey="name" />
+                    <YAxis />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'white',
+                        border: '2px solid black',
+                        fontFamily: 'monospace'
+                      }}
                     />
-                    <YAxis 
-                      tick={{ fontSize: 12 }}
-                      allowDecimals={false}
-                    />
-                    <ChartTooltip 
-                      content={
-                        <ChartTooltipContent
-                          formatter={(value) => `${value}`}
-                          labelFormatter={(label) => `${label} habits`}
-                        />
-                      }
-                    />
-                    <Bar 
-                      dataKey="count" 
-                      name="Habits"
-                    >
-                      {habitFrequency.map((_, index) => (
-                        <Cell key={`cell-${index}`} fill={barColors[index % barColors.length]} />
-                      ))}
-                    </Bar>
+                    <Legend />
+                    <Bar dataKey="value" fill="#000000" name="Number of Habits" />
                   </BarChart>
-                </ChartContainer>
-              ) : (
-                <div className="h-full flex items-center justify-center">
-                  <p className="text-sm font-mono">No data available yet</p>
-                </div>
-              )}
-            </div>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <div className="h-64 flex items-center justify-center">
+                <p className="text-sm font-mono">No habits created yet</p>
+              </div>
+            )}
+          </div>
+
+          <div className="border-2 border-black p-4 lg:col-span-2">
+            <h3 className="font-mono text-sm uppercase mb-4">Your Habits</h3>
+            
+            {habits.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {habits.map(habit => (
+                  <div key={habit.id} className="border-2 border-black p-3">
+                    <h4 className="font-mono text-lg truncate">{habit.label}</h4>
+                    <p className="text-xs font-mono mt-1">
+                      Goal: {habit.frequency.target} times per {habit.frequency.period}
+                    </p>
+                    <p className="text-xs font-mono mt-1 text-gray-500">
+                      Created: {new Date(habit.created).toLocaleDateString()}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="h-32 flex items-center justify-center">
+                <p className="text-sm font-mono">No habits created yet</p>
+              </div>
+            )}
           </div>
         </div>
-        
-        <div className="mt-8 flex justify-center">
-          <Link 
-            to="/"
-            className="font-mono text-xs border border-black px-4 py-2 hover:bg-black hover:text-white transition-simple"
-          >
-            Back to Dashboard
-          </Link>
-        </div>
+
+        {!user && (
+          <div className="mt-8 border-2 border-black p-6 text-center">
+            <h3 className="font-mono text-lg mb-2">Create an Account</h3>
+            <p className="text-sm mb-4">Sign up to sync your habits across devices and access more features.</p>
+            <Link 
+              to="/auth"
+              className="inline-block font-mono text-sm border-2 border-black px-4 py-2 hover:bg-black hover:text-white transition-simple"
+            >
+              Sign Up / Sign In
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

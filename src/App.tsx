@@ -27,14 +27,10 @@ const App = () => (
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route path="/auth/verify" element={<VerifyEmail />} />
-            <Route 
-              path="/" 
-              element={
-                <ProtectedRoute>
-                  <Index />
-                </ProtectedRoute>
-              } 
-            />
+            {/* Allow access to index and stats for all users */}
+            <Route path="/" element={<Index />} />
+            <Route path="/stats" element={<Stats />} />
+            {/* Only authenticated users can access these routes */}
             <Route 
               path="/profile" 
               element={
@@ -48,14 +44,6 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <PublicProfile />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/stats" 
-              element={
-                <ProtectedRoute>
-                  <Stats />
                 </ProtectedRoute>
               } 
             />

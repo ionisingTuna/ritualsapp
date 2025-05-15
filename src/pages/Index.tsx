@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useSupabaseHabits } from '@/hooks/useSupabaseHabits';
+import { useHabitStore } from '@/hooks/useHabitStore';
 import { useAuth } from '@/context/AuthContext';
 import { HabitShape } from '@/types/habit';
 import { Link } from 'react-router-dom';
@@ -19,8 +19,9 @@ const Index = () => {
     deleteHabit, 
     getHabitStatus,
     importHabits,
-    exportHabits 
-  } = useSupabaseHabits();
+    exportHabits,
+    streak,
+  } = useHabitStore();
   
   const { signOut, user } = useAuth();
 
@@ -73,14 +74,19 @@ const Index = () => {
     setCompletionStatus(newCompletionStatus);
     setTodayPercent(habits.length > 0 ? Math.round((completedCount / habits.length) * 100) : 0);
     
-    // Calculate the current streak as the maximum streak among all habits
-    if (habits.length > 0) {
-      const maxStreak = Math.max(...habits.map(habit => getHabitStatus(habit).streak));
-      setCurrentStreak(maxStreak);
+    // Use the streak from the habit store if available, otherwise calculate it here
+    if (streak !== undefined) {
+      setCurrentStreak(streak);
     } else {
-      setCurrentStreak(0);
+      // Calculate the current streak as the maximum streak among all habits
+      if (habits.length > 0) {
+        const maxStreak = Math.max(...habits.map(habit => getHabitStatus(habit).streak));
+        setCurrentStreak(maxStreak);
+      } else {
+        setCurrentStreak(0);
+      }
     }
-  }, [habits, getHabitStatus]);
+  }, [habits, getHabitStatus, streak]);
 
   // Handle toggling a habit
   const handleToggleHabit = (habitId: string) => {
@@ -103,7 +109,7 @@ const Index = () => {
         Ritual Grid
       </h1>
 
-      {!zenMode && user && (
+      {!zenMode && (
         <div className="absolute top-4 right-4">
           <nav>
             <ul className="flex flex-wrap gap-4">
@@ -115,31 +121,45 @@ const Index = () => {
                   Stats
                 </Link>
               </li>
-              <li>
-                <Link 
-                  to="/profile"
-                  className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
-                >
-                  Profile
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/public-profile"
-                  className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
-                >
-                  Public View
-                </Link>
-              </li>
-              <li>
-                <button 
-                  onClick={() => signOut()}
-                  className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
-                  aria-label="Sign out"
-                >
-                  Sign Out
-                </button>
-              </li>
+              {user && (
+                <>
+                  <li>
+                    <Link 
+                      to="/profile"
+                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                    >
+                      Profile
+                    </Link>
+                  </li>
+                  <li>
+                    <Link 
+                      to="/public-profile"
+                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                    >
+                      Public View
+                    </Link>
+                  </li>
+                  <li>
+                    <button 
+                      onClick={() => signOut()}
+                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                      aria-label="Sign out"
+                    >
+                      Sign Out
+                    </button>
+                  </li>
+                </>
+              )}
+              {!user && (
+                <li>
+                  <Link 
+                    to="/auth"
+                    className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                  >
+                    Sign In
+                  </Link>
+                </li>
+              )}
             </ul>
           </nav>
         </div>

@@ -1,6 +1,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Habit, HabitStatus } from '@/types/habit';
+import { getToday, calculateHabitStatus } from '@/utils/habitUtils';
+import { toast } from '@/components/ui/use-toast';
 
 export const useHabits = () => {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -14,6 +16,11 @@ export const useHabits = () => {
         setHabits(JSON.parse(storedHabits));
       } catch (e) {
         console.error("Failed to parse stored habits", e);
+        toast({
+          title: "Error loading habits",
+          description: "There was an issue loading your saved habits",
+          variant: "destructive"
+        });
       }
     }
     setLoading(false);
@@ -26,11 +33,6 @@ export const useHabits = () => {
     }
   }, [habits, loading]);
 
-  // Get today's date in YYYY-MM-DD format
-  const getToday = (): string => {
-    return new Date().toISOString().split('T')[0];
-  };
-
   // Add a new habit
   const addHabit = useCallback((label: string, target: number, period: 'day' | 'week' | 'month'): void => {
     const newHabit: Habit = {
@@ -41,6 +43,10 @@ export const useHabits = () => {
       created: getToday(),
     };
     setHabits(prevHabits => [...prevHabits, newHabit]);
+    toast({
+      title: "Habit added",
+      description: `${label} has been added to your habits`
+    });
   }, []);
 
   // Toggle completion status for a habit on the current day
@@ -67,35 +73,15 @@ export const useHabits = () => {
   // Delete a habit
   const deleteHabit = useCallback((habitId: string): void => {
     setHabits(prevHabits => prevHabits.filter(habit => habit.id !== habitId));
+    toast({
+      title: "Habit deleted",
+      description: "The habit has been removed"
+    });
   }, []);
   
   // Calculate habit status (completion rate and streak)
   const getHabitStatus = useCallback((habit: Habit): HabitStatus => {
-    const today = getToday();
-    const completed = habit.completed[today] || false;
-    
-    // Calculate streak
-    let streak = 0;
-    const currentDate = new Date();
-    
-    while (true) {
-      const dateString = new Date(
-        currentDate.setDate(currentDate.getDate() - streak)
-      ).toISOString().split('T')[0];
-      
-      if (habit.completed[dateString]) {
-        streak++;
-      } else {
-        break;
-      }
-    }
-    
-    // Calculate percentage complete for today
-    const allHabits = habits.length;
-    const completedHabits = habits.filter(h => h.completed[today]).length;
-    const percentComplete = allHabits > 0 ? Math.round((completedHabits / allHabits) * 100) : 0;
-    
-    return { completed, streak, percentComplete };
+    return calculateHabitStatus(habit, habits);
   }, [habits]);
 
   // Import habits from JSON
@@ -104,16 +90,34 @@ export const useHabits = () => {
       const importedHabits = JSON.parse(jsonData);
       if (Array.isArray(importedHabits) && importedHabits.every(h => 
         typeof h === 'object' && 
-        typeof h.id === 'string' && 
         typeof h.label === 'string' && 
         typeof h.frequency === 'object'
       )) {
-        setHabits(importedHabits);
+        // Generate new UUIDs for imported habits to avoid collisions
+        const processedHabits = importedHabits.map(h => ({
+          ...h,
+          id: h.id || crypto.randomUUID()
+        }));
+        setHabits(processedHabits);
+        toast({
+          title: "Import successful",
+          description: `Imported ${processedHabits.length} habits`
+        });
         return true;
       }
+      toast({
+        title: "Import failed",
+        description: "Invalid data format",
+        variant: "destructive"
+      });
       return false;
     } catch (e) {
       console.error("Failed to import habits", e);
+      toast({
+        title: "Import failed",
+        description: "Error parsing imported data",
+        variant: "destructive"
+      });
       return false;
     }
   }, []);
