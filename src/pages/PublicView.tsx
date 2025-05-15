@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { Calendar, BarChart, Award } from 'lucide-react';
 
 interface ProfileMetrics {
   date: string;
@@ -136,24 +137,40 @@ const PublicView = () => {
       <h1 className="text-2xl font-mono uppercase mb-6">Ritual Grid</h1>
       
       <div className="w-full max-w-3xl">
-        <div className="mb-8">
-          <h2 className="text-xl font-mono">{displayName}'s Profile</h2>
-          {bio && <p className="text-sm mt-2 max-w-md">{bio}</p>}
+        <div className="border-2 border-black p-6 mb-8">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="h-16 w-16 rounded-full bg-black text-white flex items-center justify-center font-mono text-xl">
+              {displayName.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <h2 className="text-xl font-mono">{displayName}'s Profile</h2>
+              {bio && <p className="text-sm mt-1 max-w-md">{bio}</p>}
+            </div>
+          </div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="border-2 border-black p-4">
-            <p className="text-xs uppercase font-mono">Current Streak</p>
+            <div className="flex items-center gap-2 mb-2">
+              <Calendar size={18} />
+              <p className="text-xs uppercase font-mono">Current Streak</p>
+            </div>
             <p className="text-3xl font-mono">{streak} day{streak !== 1 ? 's' : ''}</p>
           </div>
           
           <div className="border-2 border-black p-4">
-            <p className="text-xs uppercase font-mono">Habits Tracked</p>
+            <div className="flex items-center gap-2 mb-2">
+              <BarChart size={18} />
+              <p className="text-xs uppercase font-mono">Habits Tracked</p>
+            </div>
             <p className="text-3xl font-mono">{totalHabits}</p>
           </div>
           
           <div className="border-2 border-black p-4">
-            <p className="text-xs uppercase font-mono">Average Completion</p>
+            <div className="flex items-center gap-2 mb-2">
+              <Award size={18} />
+              <p className="text-xs uppercase font-mono">Average Completion</p>
+            </div>
             <p className="text-3xl font-mono">{averageCompletion}%</p>
           </div>
         </div>
@@ -209,7 +226,7 @@ const PublicView = () => {
         <div className="mt-8 flex justify-center">
           <a 
             href="/auth"
-            className="font-mono text-xs border border-black px-4 py-2 hover:bg-black hover:text-white transition-simple"
+            className="font-mono text-xs border-2 border-black px-4 py-2 hover:bg-black hover:text-white transition-simple"
           >
             Create Your Own Habit Tracker
           </a>

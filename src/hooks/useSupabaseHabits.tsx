@@ -4,87 +4,85 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { Habit, HabitStatus } from '@/types/habit';
 import { toast } from '@/components/ui/use-toast';
+import { getToday, calculateHabitStatus } from '@/utils/habitUtils';
+import { useHabitMetrics } from '@/hooks/useHabitMetrics';
+import { useHabitImportExport } from '@/hooks/useHabitImportExport';
 
 export const useSupabaseHabits = () => {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const { user } = useAuth();
 
-  // Get today's date in YYYY-MM-DD format
-  const getToday = (): string => {
-    return new Date().toISOString().split('T')[0];
-  };
-
   // Load habits from Supabase
-  useEffect(() => {
-    const fetchHabits = async () => {
-      if (!user) {
-        setHabits([]);
-        setLoading(false);
-        return;
-      }
-      
-      try {
-        // Fetch habits
-        const { data: habitsData, error: habitsError } = await supabase
-          .from('habits')
-          .select('*')
-          .order('created_at', { ascending: true });
+  const fetchHabits = useCallback(async () => {
+    if (!user) {
+      setHabits([]);
+      setLoading(false);
+      return;
+    }
+    
+    try {
+      // Fetch habits
+      const { data: habitsData, error: habitsError } = await supabase
+        .from('habits')
+        .select('*')
+        .order('created_at', { ascending: true });
 
-        if (habitsError) throw habitsError;
+      if (habitsError) throw habitsError;
 
-        // Fetch completions for today
-        const today = getToday();
-        const { data: completionsData, error: completionsError } = await supabase
-          .from('habit_completions')
-          .select('*')
-          .eq('completed_date', today);
+      // Fetch completions for today
+      const today = getToday();
+      const { data: completionsData, error: completionsError } = await supabase
+        .from('habit_completions')
+        .select('*')
+        .eq('completed_date', today);
 
-        if (completionsError) throw completionsError;
+      if (completionsError) throw completionsError;
 
-        // Transform data to match our Habit type
-        const transformedHabits: Habit[] = habitsData.map(habit => {
-          // Find completions for this habit
-          const habitCompletions = completionsData.filter(
-            completion => completion.habit_id === habit.id
-          );
-          
-          // Create completed record
-          const completed: Record<string, boolean> = {};
-          habitCompletions.forEach(completion => {
-            completed[completion.completed_date] = true;
-          });
-
-          // Ensure frequency_period is one of the allowed values
-          const period = habit.frequency_period as 'day' | 'week' | 'month';
-
-          return {
-            id: habit.id,
-            label: habit.label,
-            frequency: {
-              target: habit.target_frequency,
-              period: period
-            },
-            completed,
-            created: habit.created_at
-          };
+      // Transform data to match our Habit type
+      const transformedHabits: Habit[] = habitsData.map(habit => {
+        // Find completions for this habit
+        const habitCompletions = completionsData.filter(
+          completion => completion.habit_id === habit.id
+        );
+        
+        // Create completed record
+        const completed: Record<string, boolean> = {};
+        habitCompletions.forEach(completion => {
+          completed[completion.completed_date] = true;
         });
 
-        setHabits(transformedHabits);
-      } catch (error) {
-        console.error("Error loading habits:", error);
-        toast({
-          title: "Error loading habits",
-          description: "Please try again later",
-          variant: "destructive"
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
+        // Ensure frequency_period is one of the allowed values
+        const period = habit.frequency_period as 'day' | 'week' | 'month';
 
-    fetchHabits();
+        return {
+          id: habit.id,
+          label: habit.label,
+          frequency: {
+            target: habit.target_frequency,
+            period: period
+          },
+          completed,
+          created: habit.created_at
+        };
+      });
+
+      setHabits(transformedHabits);
+    } catch (error) {
+      console.error("Error loading habits:", error);
+      toast({
+        title: "Error loading habits",
+        description: "Please try again later",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
   }, [user]);
+
+  useEffect(() => {
+    fetchHabits();
+  }, [fetchHabits]);
 
   // Add a new habit
   const addHabit = useCallback(async (label: string, target: number, period: 'day' | 'week' | 'month'): Promise<void> => {
@@ -117,6 +115,9 @@ export const useSupabaseHabits = () => {
       };
       
       setHabits(prev => [...prev, newHabit]);
+      
+      // After adding a habit, update the metrics
+      await metrics.updateHabitMetrics();
     } catch (error) {
       console.error("Error adding habit:", error);
       toast({
@@ -181,7 +182,7 @@ export const useSupabaseHabits = () => {
       );
 
       // After toggling habit completion, update the metrics
-      await updateHabitMetrics();
+      await metrics.updateHabitMetrics();
     } catch (error) {
       console.error("Error toggling habit:", error);
       toast({
@@ -209,7 +210,7 @@ export const useSupabaseHabits = () => {
       setHabits(prevHabits => prevHabits.filter(habit => habit.id !== habitId));
 
       // Update metrics after deleting a habit
-      await updateHabitMetrics();
+      await metrics.updateHabitMetrics();
     } catch (error) {
       console.error("Error deleting habit:", error);
       toast({
@@ -220,170 +221,21 @@ export const useSupabaseHabits = () => {
     }
   }, [user]);
   
-  // Calculate habit status (completion rate and streak)
+  // Calculate habit status 
   const getHabitStatus = useCallback((habit: Habit): HabitStatus => {
-    const today = getToday();
-    const completed = habit.completed[today] || false;
-    
-    // Calculate streak
-    let streak = 0;
-    const currentDate = new Date();
-    
-    while (true) {
-      const dateString = new Date(
-        currentDate.setDate(currentDate.getDate() - streak)
-      ).toISOString().split('T')[0];
-      
-      if (habit.completed[dateString]) {
-        streak++;
-      } else {
-        break;
-      }
-    }
-    
-    // Calculate percentage complete for today
-    const allHabits = habits.length;
-    const completedHabits = habits.filter(h => h.completed[today]).length;
-    const percentComplete = allHabits > 0 ? Math.round((completedHabits / allHabits) * 100) : 0;
-    
-    return { completed, streak, percentComplete };
+    return calculateHabitStatus(habit, habits);
   }, [habits]);
 
-  // Update habit metrics in the database
-  const updateHabitMetrics = useCallback(async () => {
-    if (!user || habits.length === 0) return;
-    
-    const today = getToday();
-    const completedHabits = habits.filter(h => h.completed[today]).length;
-    const totalHabits = habits.length;
-    const completionPercentage = Math.round((completedHabits / totalHabits) * 100);
-    
-    try {
-      // Check if we already have an entry for today
-      const { data: existingData } = await supabase
-        .from('habit_metrics')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('date', today)
-        .single();
-      
-      if (existingData) {
-        // Update existing entry
-        await supabase
-          .from('habit_metrics')
-          .update({
-            completed_habits: completedHabits,
-            total_habits: totalHabits,
-            completion_percentage: completionPercentage,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', existingData.id);
-      } else {
-        // Create new entry
-        await supabase
-          .from('habit_metrics')
-          .insert({
-            user_id: user.id,
-            date: today,
-            completed_habits: completedHabits,
-            total_habits: totalHabits,
-            completion_percentage: completionPercentage
-          });
-      }
-    } catch (error) {
-      console.error("Error updating metrics:", error);
-      // Don't show a toast for this - it's a background operation
-    }
-  }, [habits, user]);
+  // Setup hooks
+  const metrics = useHabitMetrics(habits);
+  const { importHabits, exportHabits } = useHabitImportExport(habits, fetchHabits);
 
   // Update metrics whenever habits change
   useEffect(() => {
     if (user && habits.length > 0 && !loading) {
-      updateHabitMetrics();
+      metrics.updateHabitMetrics();
     }
-  }, [habits, user, loading, updateHabitMetrics]);
-
-  // Import habits from JSON
-  const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
-    if (!user) return false;
-    
-    try {
-      const importedHabits = JSON.parse(jsonData);
-      if (!Array.isArray(importedHabits)) return false;
-      
-      // Validate the structure
-      const validHabits = importedHabits.filter(h => 
-        typeof h === 'object' && 
-        typeof h.label === 'string' && 
-        typeof h.frequency === 'object' &&
-        typeof h.frequency.target === 'number' &&
-        ['day', 'week', 'month'].includes(h.frequency.period)
-      );
-      
-      if (validHabits.length === 0) return false;
-      
-      // Insert the habits
-      for (const habit of validHabits) {
-        await supabase.from('habits').insert({
-          label: habit.label,
-          target_frequency: habit.frequency.target,
-          frequency_period: habit.frequency.period,
-          user_id: user.id
-        });
-      }
-      
-      // Reload habits
-      const { data } = await supabase
-        .from('habits')
-        .select('*')
-        .order('created_at', { ascending: true });
-      
-      // Transform and update state
-      if (data) {
-        const newHabits: Habit[] = data.map(habit => ({
-          id: habit.id,
-          label: habit.label,
-          frequency: {
-            target: habit.target_frequency,
-            period: habit.frequency_period as 'day' | 'week' | 'month'
-          },
-          completed: {},
-          created: habit.created_at
-        }));
-        
-        setHabits(newHabits);
-      }
-      
-      toast({
-        title: "Import successful",
-        description: `Imported ${validHabits.length} habits`
-      });
-
-      // Update metrics after import
-      await updateHabitMetrics();
-      
-      return true;
-    } catch (error) {
-      console.error("Error importing habits:", error);
-      toast({
-        title: "Import failed",
-        description: "Invalid data format",
-        variant: "destructive"
-      });
-      return false;
-    }
-  }, [user, updateHabitMetrics]);
-
-  // Export habits as JSON
-  const exportHabits = useCallback((): string => {
-    // Create a simplified version for export
-    const exportData = habits.map(habit => ({
-      label: habit.label,
-      frequency: habit.frequency
-    }));
-    
-    return JSON.stringify(exportData, null, 2);
-  }, [habits]);
+  }, [habits, user, loading]);
 
   return { 
     habits, 
