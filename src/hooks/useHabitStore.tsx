@@ -17,13 +17,23 @@ export const useHabitStore = () => {
   
   // Return the appropriate implementation based on user login status
   if (user) {
-    return { ...supabaseHabits };
+    return { 
+      ...supabaseHabits,
+      // These ensure the Supabase implementation has the same interface as local
+      metrics: supabaseHabits.metrics || [],
+      streak: supabaseHabits.streak || 0,
+      averageCompletion: supabaseHabits.averageCompletion || 0
+    };
   } else {
     return { 
       ...localHabits,
       metrics: localMetrics.metrics,
       streak: localMetrics.streak,
-      averageCompletion: localMetrics.averageCompletion
+      averageCompletion: localMetrics.averageCompletion,
+      // Make sure importHabits returns a Promise for consistent typing
+      importHabits: async (jsonData: string): Promise<boolean> => {
+        return Promise.resolve(localHabits.importHabits(jsonData));
+      }
     };
   }
 };

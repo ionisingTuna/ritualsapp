@@ -22,13 +22,18 @@ const ImportExport = ({ onImport, onExport, showLabels }: ImportExportProps) => 
   };
 
   const handleImport = async () => {
-    const success = await onImport(importData);
-    if (success) {
-      setMessage('Data imported successfully');
-      setImportData('');
-      setTimeout(() => setMessage(''), 3000);
-    } else {
-      setMessage('Invalid data format');
+    try {
+      const success = await onImport(importData);
+      if (success) {
+        setMessage('Data imported successfully');
+        setImportData('');
+        setTimeout(() => setMessage(''), 3000);
+      } else {
+        setMessage('Invalid data format');
+        setTimeout(() => setMessage(''), 3000);
+      }
+    } catch (error) {
+      setMessage('Error importing data');
       setTimeout(() => setMessage(''), 3000);
     }
   };

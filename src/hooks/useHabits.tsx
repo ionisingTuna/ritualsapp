@@ -84,8 +84,8 @@ export const useHabits = () => {
     return calculateHabitStatus(habit, habits);
   }, [habits]);
 
-  // Import habits from JSON
-  const importHabits = useCallback((jsonData: string): boolean => {
+  // Import habits from JSON - modified to return a Promise for consistency
+  const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
     try {
       const importedHabits = JSON.parse(jsonData);
       if (Array.isArray(importedHabits) && importedHabits.every(h => 
