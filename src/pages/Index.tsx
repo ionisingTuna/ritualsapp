@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useHabitStore } from '@/hooks/useHabitStore';
 import { useAuth } from '@/context/AuthContext';
@@ -111,12 +110,12 @@ const Index = () => {
 
       {!zenMode && (
         <div className="absolute top-4 right-4">
-          <nav>
-            <ul className="flex flex-wrap gap-4">
+          <nav className="flex justify-center">
+            <ul className="flex flex-wrap gap-3">
               <li>
                 <Link 
                   to="/stats"
-                  className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                  className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
                 >
                   Stats
                 </Link>
@@ -126,7 +125,7 @@ const Index = () => {
                   <li>
                     <Link 
                       to="/profile"
-                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                      className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
                     >
                       Profile
                     </Link>
@@ -134,7 +133,7 @@ const Index = () => {
                   <li>
                     <Link 
                       to="/public-profile"
-                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                      className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
                     >
                       Public View
                     </Link>
@@ -142,8 +141,8 @@ const Index = () => {
                   <li>
                     <button 
                       onClick={() => signOut()}
-                      className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
-                      aria-label="Sign out"
+                      className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
+                      aria-label="Sign Out"
                     >
                       Sign Out
                     </button>
@@ -154,7 +153,7 @@ const Index = () => {
                 <li>
                   <Link 
                     to="/auth"
-                    className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple text-center"
+                    className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
                   >
                     Sign In
                   </Link>

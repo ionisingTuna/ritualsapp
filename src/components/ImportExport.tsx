@@ -43,16 +43,16 @@ const ImportExport = ({ onImport, onExport, showLabels }: ImportExportProps) => 
   }
 
   return (
-    <div className="fixed top-4 right-4">
+    <div className="fixed top-4 left-4">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="border-2 border-black p-2 bg-white hover:bg-black hover:text-white transition-simple text-xs uppercase"
+        className="border-2 border-black p-2 min-w-[4rem] bg-white hover:bg-black hover:text-white transition-simple text-xs uppercase"
       >
         {isOpen ? 'Close' : 'Data'}
       </button>
       
       {isOpen && (
-        <div className="absolute right-0 mt-2 border-2 border-black bg-white p-4 w-64">
+        <div className="absolute left-0 mt-2 border-2 border-black bg-white p-4 w-64">
           <div className="space-y-4">
             <div>
               <button
