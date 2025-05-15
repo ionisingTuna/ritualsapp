@@ -8,6 +8,7 @@ export interface Habit {
   };
   completed: Record<string, boolean>;
   created: string;
+  color?: string; // Optional color field
 }
 
 export interface HabitStatus {

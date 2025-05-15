@@ -192,7 +192,7 @@ const Index = () => {
         <HabitForm onAddHabit={handleAddHabit} />
       )}
 
-      <div className="fixed bottom-4 left-4 flex space-x-2">
+      <div className={`fixed bottom-4 ${zenMode ? 'left-4' : 'left-20'} flex space-x-2`}>
         <button
           onClick={() => setHabitShape(prev => prev === 'square' ? 'circle' : 'square')}
           className={`w-12 h-12 border-2 border-black flex items-center justify-center transition-simple ${
@@ -208,16 +208,18 @@ const Index = () => {
 
       <ZenModeToggle zenMode={zenMode} onToggle={() => setZenMode(prev => !prev)} />
       
-      <ImportExport 
-        onImport={importHabits} 
-        onExport={exportHabits} 
-        showLabels={!zenMode}
-      />
-      
       {!zenMode && (
-        <footer className="fixed bottom-4 w-full text-center text-xs opacity-50">
-          Press 'Z' for Zen Mode • Press 'S' to change shape
-        </footer>
+        <>
+          <ImportExport 
+            onImport={importHabits} 
+            onExport={exportHabits} 
+            showLabels={!zenMode}
+          />
+          
+          <footer className="fixed bottom-4 w-full text-center text-xs opacity-50">
+            Press 'Z' for Zen Mode • Press 'S' to change shape
+          </footer>
+        </>
       )}
     </div>
   );
