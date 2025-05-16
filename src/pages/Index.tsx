@@ -9,14 +9,17 @@ import ImportExport from '@/components/ImportExport';
 import Navigation from '@/components/Navigation';
 import KeyboardShortcuts from '@/components/KeyboardShortcuts';
 import ShapeToggle from '@/components/ShapeToggle';
+import ViewToggle from '@/components/ViewToggle';
 import HabitsDisplay from '@/components/HabitsDisplay';
 import KeyboardNavigation from '@/components/KeyboardNavigation';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const Index = () => {
   const { 
     habits, 
     addHabit, 
     toggleHabitCompletion, 
+    toggleHabitCompletionForDate,
     deleteHabit, 
     getHabitStatus,
     importHabits,
@@ -26,10 +29,12 @@ const Index = () => {
 
   const [zenMode, setZenMode] = useState<boolean>(false);
   const [habitShape, setHabitShape] = useState<HabitShape>('circle');
+  const [viewMode, setViewMode] = useState<'grid' | 'history'>('grid');
   const [completionStatus, setCompletionStatus] = useState<Record<string, boolean>>({});
   const [todayPercent, setTodayPercent] = useState<number>(0);
   const [currentStreak, setCurrentStreak] = useState<number>(0);
   const [today, setToday] = useState<string>(new Date().toDateString());
+  const isMobile = useIsMobile();
 
   // Check for day change
   useEffect(() => {
@@ -78,6 +83,11 @@ const Index = () => {
     toggleHabitCompletion(habitId);
   };
 
+  // Handle toggling a habit for a specific date
+  const handleToggleHabitForDate = (habitId: string, date: string) => {
+    toggleHabitCompletionForDate(habitId, date);
+  };
+
   // Handle deleting a habit
   const handleDeleteHabit = (habitId: string) => {
     deleteHabit(habitId);
@@ -92,6 +102,24 @@ const Index = () => {
   const handleToggleShape = () => {
     setHabitShape(prev => prev === 'square' ? 'circle' : 'square');
   };
+
+  // Handle toggling the view mode
+  const handleToggleViewMode = (mode: 'grid' | 'history') => {
+    setViewMode(mode);
+  };
+
+  // Add keyboard shortcut to toggle view mode
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Press V to toggle view mode
+      if (e.key === 'v' || e.key === 'V') {
+        setViewMode(prev => prev === 'grid' ? 'history' : 'grid');
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center p-4 md:p-8">
@@ -113,17 +141,25 @@ const Index = () => {
         currentStreak={currentStreak}
         habitShape={habitShape}
         zenMode={zenMode}
+        viewMode={viewMode}
         onToggleHabit={handleToggleHabit}
+        onToggleHabitForDate={handleToggleHabitForDate}
         onDeleteHabit={handleDeleteHabit}
       />
 
-      {!zenMode && (
+      {!zenMode && viewMode === 'grid' && (
         <HabitForm onAddHabit={handleAddHabit} />
       )}
 
       <ShapeToggle 
         shape={habitShape}
         onToggle={handleToggleShape}
+        zenMode={zenMode}
+      />
+
+      <ViewToggle 
+        viewMode={viewMode}
+        onToggle={handleToggleViewMode}
         zenMode={zenMode}
       />
 

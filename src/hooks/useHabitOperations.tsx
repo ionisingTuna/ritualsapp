@@ -51,15 +51,20 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
 
   // Toggle completion status for a habit on the current day
   const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
+    const today = getToday();
+    return toggleHabitCompletionForDate(habitId, today);
+  }, []);
+  
+  // Toggle completion status for a habit on a specific date
+  const toggleHabitCompletionForDate = useCallback(async (habitId: string, date: string): Promise<void> => {
     if (!user) return;
     setLoading(true);
     
-    const today = getToday();
     const habit = habits.find(h => h.id === habitId);
     
     if (!habit) return;
     
-    const wasCompleted = habit.completed[today] || false;
+    const wasCompleted = habit.completed[date] || false;
     
     try {
       if (wasCompleted) {
@@ -69,7 +74,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
           .delete()
           .match({ 
             habit_id: habitId, 
-            completed_date: today,
+            completed_date: date,
             user_id: user.id 
           });
           
@@ -80,7 +85,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
           .from('habit_completions')
           .insert({
             habit_id: habitId,
-            completed_date: today,
+            completed_date: date,
             user_id: user.id
           });
           
@@ -139,6 +144,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
   return {
     addHabit,
     toggleHabitCompletion,
+    toggleHabitCompletionForDate,
     deleteHabit,
     loading
   };

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import HabitGrid from '@/components/HabitGrid';
+import HabitHistory from '@/components/HabitHistory';
 import ProgressIndicator from '@/components/ProgressIndicator';
 import EmptyState from '@/components/EmptyState';
 
@@ -12,7 +13,9 @@ interface HabitsDisplayProps {
   currentStreak: number;
   habitShape: HabitShape;
   zenMode: boolean;
+  viewMode: 'grid' | 'history';
   onToggleHabit: (habitId: string) => void;
+  onToggleHabitForDate: (habitId: string, date: string) => void;
   onDeleteHabit: (habitId: string) => void;
 }
 
@@ -23,7 +26,9 @@ const HabitsDisplay = ({
   currentStreak,
   habitShape,
   zenMode,
+  viewMode,
   onToggleHabit,
+  onToggleHabitForDate,
   onDeleteHabit
 }: HabitsDisplayProps) => {
   return (
@@ -36,17 +41,25 @@ const HabitsDisplay = ({
             showLabels={!zenMode}
           />
 
-          <HabitGrid 
-            habits={habits}
-            completionStatus={completionStatus}
-            shape={habitShape}
-            showLabels={!zenMode}
-            onToggleHabit={onToggleHabit}
-            onDeleteHabit={onDeleteHabit}
-          />
+          {viewMode === 'grid' ? (
+            <HabitGrid 
+              habits={habits}
+              completionStatus={completionStatus}
+              shape={habitShape}
+              showLabels={!zenMode}
+              onToggleHabit={onToggleHabit}
+              onDeleteHabit={onDeleteHabit}
+            />
+          ) : (
+            <HabitHistory 
+              habits={habits}
+              onToggleHabit={onToggleHabitForDate}
+              showLabels={!zenMode}
+            />
+          )}
         </>
       ) : (
-        <EmptyState zenMode={zenMode} />
+        <EmptyState zenMode={zenMode} viewMode={viewMode} />
       )}
     </>
   );

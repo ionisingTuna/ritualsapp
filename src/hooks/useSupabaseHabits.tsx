@@ -14,7 +14,7 @@ export const useSupabaseHabits = () => {
   const { user } = useAuth();
   const { habits, loading, fetchHabits } = useFetchHabits();
   const { updateHabitMetrics } = useUpdateMetrics(habits);
-  const { addHabit, toggleHabitCompletion, deleteHabit } = useHabitOperations(habits, fetchHabits, updateHabitMetrics);
+  const { addHabit, toggleHabitCompletion, deleteHabit, toggleHabitCompletionForDate } = useHabitOperations(habits, fetchHabits, updateHabitMetrics);
   
   // Calculate habit status
   const getHabitStatus = useCallback((habit: Habit): HabitStatus => {
@@ -54,7 +54,8 @@ export const useSupabaseHabits = () => {
     habits, 
     loading, 
     addHabit, 
-    toggleHabitCompletion, 
+    toggleHabitCompletion,
+    toggleHabitCompletionForDate, 
     deleteHabit, 
     getHabitStatus,
     importHabits,

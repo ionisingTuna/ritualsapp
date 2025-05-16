@@ -52,16 +52,20 @@ export const useHabits = () => {
   // Toggle completion status for a habit on the current day
   const toggleHabitCompletion = useCallback((habitId: string): void => {
     const today = getToday();
-    
+    toggleHabitCompletionForDate(habitId, today);
+  }, []);
+
+  // Toggle completion status for a habit on a specific day
+  const toggleHabitCompletionForDate = useCallback((habitId: string, date: string): void => {
     setHabits(prevHabits => 
       prevHabits.map(habit => {
         if (habit.id === habitId) {
-          const wasCompleted = habit.completed[today] || false;
+          const wasCompleted = habit.completed[date] || false;
           return {
             ...habit,
             completed: {
               ...habit.completed,
-              [today]: !wasCompleted
+              [date]: !wasCompleted
             }
           };
         }
@@ -84,7 +88,7 @@ export const useHabits = () => {
     return calculateHabitStatus(habit, habits);
   }, [habits]);
 
-  // Import habits from JSON - modified to return a Promise for consistency
+  // Import habits from JSON
   const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
     try {
       const importedHabits = JSON.parse(jsonData);
@@ -131,7 +135,8 @@ export const useHabits = () => {
     habits, 
     loading, 
     addHabit, 
-    toggleHabitCompletion, 
+    toggleHabitCompletion,
+    toggleHabitCompletionForDate, 
     deleteHabit, 
     getHabitStatus,
     importHabits,

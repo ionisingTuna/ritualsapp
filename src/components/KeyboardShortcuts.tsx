@@ -10,7 +10,7 @@ const KeyboardShortcuts = ({ zenMode }: KeyboardShortcutsProps) => {
   
   return (
     <footer className="fixed bottom-4 w-full text-center text-xs opacity-50">
-      Press 'Z' for Zen Mode • Press 'S' to change shape
+      Press 'Z' for Zen Mode • Press 'S' to change shape • Press 'V' to toggle view
     </footer>
   );
 };
