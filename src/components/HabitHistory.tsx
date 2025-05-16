@@ -70,7 +70,7 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
         </button>
       </div>
 
-      <ScrollArea className="w-full" orientation="horizontal">
+      <ScrollArea className="w-full">
         <div className="min-w-[640px]">
           {/* Header row with dates */}
           <div className="flex border-b pb-2 mb-2">
