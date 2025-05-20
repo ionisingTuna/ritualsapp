@@ -5,33 +5,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 14% 20%;
+    --background: 0 0% 7%;
+    --foreground: 30 100% 55%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 14% 20%;
+    --card: 0 0% 10%;
+    --card-foreground: 30 100% 60%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 14% 20%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 30 100% 60%;
 
-    --primary: 221 83% 53%;
+    --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 14% 20%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 14% 50%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 24 10% 70%;
 
-    --accent: 220 14% 96%;
-    --accent-foreground: 220 14% 20%;
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
+    --border: 240 3.7% 15.9%;
+    --input: 0 0% 20%;
+    --ring: 24 100% 50%;
 
     --radius: 0.75rem;
   }
@@ -43,7 +43,7 @@
   }
   
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-deep-black text-foreground font-sans;
     -webkit-font-smoothing: antialiased;
   }
   
@@ -71,14 +71,14 @@
 /* Note card hover effect */
 .note-card {
   transition: transform 250ms ease-out, box-shadow 250ms ease-out;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 95, 31, 0.1);
   will-change: transform, box-shadow;
 }
 
 .note-card:hover {
   transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -6px rgba(0, 0, 0, 0.03);
-  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 28px -5px rgba(255, 95, 31, 0.15), 0 10px 10px -6px rgba(255, 95, 31, 0.1);
+  border-color: rgba(255, 95, 31, 0.3);
 }
 
 /* Progress bar animation */
@@ -113,6 +113,30 @@
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Glow animation */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7);
+  }
+}
+
+.neon-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.neon-text {
+  color: #FF5F1F;
+  text-shadow: 0 0 5px rgba(255, 95, 31, 0.7), 0 0 10px rgba(255, 95, 31, 0.5);
+}
+
+.neon-border {
+  border-color: #FF5F1F;
+  box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+}
+
 /* Button hover effects */
 button {
   @apply transition-all duration-200;
@@ -130,7 +154,7 @@ button {
 .scroll-container {
   @apply overflow-auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  scrollbar-color: rgba(255, 95, 31, 0.4) rgba(0, 0, 0, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -139,11 +163,11 @@ button {
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 95, 31, 0.4);
   border-radius: 3px;
 }
 
@@ -162,4 +186,26 @@ button {
 .animate-on-scroll.in-view {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Modern UI classes */
+.glass-card {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 95, 31, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.neon-button {
+  background: #121212;
+  color: #FF5F1F;
+  border: 1px solid #FF5F1F;
+  box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+  transition: all 0.3s ease;
+}
+
+.neon-button:hover {
+  background: #FF5F1F;
+  color: #121212;
+  box-shadow: 0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7);
 }

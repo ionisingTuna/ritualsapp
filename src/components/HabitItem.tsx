@@ -29,16 +29,16 @@ const HabitItem = ({
   return (
     <Card 
       className={cn(
-        "w-full transition-all duration-300 ease-in-out border",
-        isCompleted ? "bg-gray-50/80 border-gray-100" : "bg-white border-gray-100",
-        "shadow-sm hover:shadow-md group"
+        "w-full transition-all duration-300 ease-in-out",
+        isCompleted ? "bg-deep-black/60 border-neon-orange/40" : "bg-deep-black border-neon-orange/20",
+        "shadow-sm hover:shadow-md group hover:border-neon-orange/70"
       )}
     >
       <div className="flex items-center justify-between p-5 relative overflow-hidden">
         {/* Subtle background indicator */}
         {isCompleted && (
           <div 
-            className="absolute inset-0 opacity-5" 
+            className="absolute inset-0 opacity-10" 
             style={{ backgroundColor: habitColor }}
           />
         )}
@@ -51,21 +51,20 @@ const HabitItem = ({
             className={cn(
               "flex-shrink-0 w-10 h-10 flex items-center justify-center transition-all duration-300",
               shape === 'circle' ? "rounded-full" : "rounded-md",
-              isCompleted ? "" : "border-2"
+              isCompleted ? "neon-glow" : "border-2 border-neon-orange"
             )}
             style={{
-              backgroundColor: isCompleted ? habitColor : 'transparent',
-              borderColor: habitColor
+              backgroundColor: isCompleted ? '#FF5F1F' : 'transparent',
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <Check size={18} className="text-white" />}
+            {isCompleted && <Check size={18} className="text-deep-black" />}
           </motion.button>
           
           <div className="flex flex-col">
             <h3 className={cn(
               "font-medium text-base transition-all duration-300",
-              isCompleted ? "line-through text-gray-500" : "text-gray-900"
+              isCompleted ? "line-through text-neon-orange/70" : "text-neon-orange"
             )}>
               {habit.label}
             </h3>
@@ -73,7 +72,7 @@ const HabitItem = ({
             {showLabels && (
               <p className={cn(
                 "text-sm mt-1.5",
-                isCompleted ? "text-gray-400" : "text-gray-500"
+                isCompleted ? "text-neon-orange/50" : "text-neon-orange/80"
               )}>
                 {habit.frequency.target}x/{habit.frequency.period}
               </p>
@@ -85,7 +84,7 @@ const HabitItem = ({
           onClick={onDelete}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="text-gray-400 hover:text-red-500 transition-colors p-2.5 rounded-full hover:bg-red-50 z-10 opacity-70 group-hover:opacity-100"
+          className="text-neon-orange/70 hover:text-neon-orange transition-colors p-2.5 rounded-full hover:bg-neon-orange/10 z-10 opacity-70 group-hover:opacity-100"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={18} />

@@ -53,6 +53,10 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				// Custom colors for the orange/black/neon theme
+				"neon-orange": "#FF5F1F",
+				"deep-black": "#121212",
+				"neon-accent": "#00FFAA",
 			},
 			fontFamily: {
 				sans: ["Inter", "system-ui", "sans-serif"],
@@ -70,6 +74,7 @@ export default {
 				"progress-fill": "progress-fill 1s ease-out forwards",
 				"accordion-down": "accordion-down 0.2s ease-out",
 				"accordion-up": "accordion-up 0.2s ease-out",
+				"glow": "glow 2s ease-in-out infinite alternate",
 			},
 			keyframes: {
 				"accordion-down": {
@@ -92,6 +97,19 @@ export default {
 					from: { width: "0" },
 					to: { width: "100%" },
 				},
+				"glow": {
+					"0%": { 
+						textShadow: "0 0 5px rgba(255, 95, 31, 0.7), 0 0 10px rgba(255, 95, 31, 0.5)",
+						boxShadow: "0 0 5px rgba(255, 95, 31, 0.7)" 
+					},
+					"100%": { 
+						textShadow: "0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7)",
+						boxShadow: "0 0 15px rgba(255, 95, 31, 0.9)" 
+					},
+				},
+			},
+			backgroundImage: {
+				"gradient-neon": "linear-gradient(to right, #FF5F1F, #FF8C00)",
 			},
 		}
 	},

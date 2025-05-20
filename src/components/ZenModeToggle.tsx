@@ -14,10 +14,10 @@ const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
     <motion.button
       onClick={onToggle}
       className={cn(
-        "fixed bottom-8 right-8 w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300",
+        "fixed bottom-8 right-8 w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300 neon-glow",
         zenMode 
-          ? "bg-black text-white border-gray-700 hover:bg-gray-900" 
-          : "bg-white text-black border-gray-200 hover:bg-gray-50"
+          ? "bg-neon-orange text-deep-black border-neon-orange hover:bg-deep-black hover:text-neon-orange" 
+          : "bg-deep-black text-neon-orange border-neon-orange hover:bg-neon-orange hover:text-deep-black"
       )}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}

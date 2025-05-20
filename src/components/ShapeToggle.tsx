@@ -20,11 +20,7 @@ const ShapeToggle = ({ shape, onToggle, zenMode }: ShapeToggleProps) => {
     >
       <motion.button
         onClick={onToggle}
-        className={`w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300 ${
-          shape === 'square' 
-            ? 'bg-white text-black border-gray-200 hover:bg-gray-50' 
-            : 'bg-white text-black border-gray-200 hover:bg-gray-50'
-        }`}
+        className={`w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300 neon-glow bg-deep-black text-neon-orange border-neon-orange hover:bg-neon-orange hover:text-deep-black`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Toggle habit shape"
