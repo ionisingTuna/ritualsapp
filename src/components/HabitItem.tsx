@@ -3,7 +3,7 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
 import { getHabitColor } from '@/utils/dateUtils';
-import { Trash2, Check } from 'lucide-react';
+import { Trash2, Check, CheckCircle } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 
