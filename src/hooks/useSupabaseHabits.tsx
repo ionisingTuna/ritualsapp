@@ -9,6 +9,7 @@ import { useFetchHabits } from '@/hooks/useFetchHabits';
 import { useHabitOperations } from '@/hooks/useHabitOperations';
 import { useUpdateMetrics } from '@/hooks/useUpdateMetrics';
 import { useState, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 
 export const useSupabaseHabits = () => {
   const { user } = useAuth();
@@ -36,11 +37,41 @@ export const useSupabaseHabits = () => {
       if (!user) return;
       
       try {
-        const { data } = await fetch('/api/metrics').then(res => res.json());
+        // Direct Supabase query instead of fetch API to avoid HTML responses
+        const { data, error } = await supabase
+          .from('habit_metrics')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('date', { ascending: false })
+          .limit(30);
+          
+        if (error) throw error;
+        
         if (data) {
-          setMetrics(data.metrics || []);
-          setStreak(data.streak || 0);
-          setAverageCompletion(data.averageCompletion || 0);
+          setMetrics(data || []);
+          
+          // Calculate streak and average completion
+          let currentStreak = 0;
+          let completionSum = 0;
+          let completionCount = 0;
+          
+          data.forEach(metric => {
+            completionSum += metric.completion_percentage || 0;
+            completionCount++;
+            
+            if (metric.completion_percentage >= 100) {
+              currentStreak++;
+            } else {
+              // Stop counting streak once broken
+              if (currentStreak === 0) {
+                currentStreak = 0;
+              }
+            }
+          });
+          
+          setStreak(currentStreak);
+          setAverageCompletion(completionCount > 0 ? 
+            Math.round(completionSum / completionCount) : 0);
         }
       } catch (error) {
         console.error("Error fetching metrics:", error);

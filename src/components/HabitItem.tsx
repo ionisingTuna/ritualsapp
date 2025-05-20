@@ -45,7 +45,8 @@ const HabitItem = ({
         
         <div className="flex items-center gap-4 z-10">
           <motion.button
-            onClick={onClick}
+            type="button"
+            onClick={() => onClick()}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
             className={cn(
@@ -80,7 +81,8 @@ const HabitItem = ({
         </div>
         
         <motion.button 
-          onClick={onDelete}
+          type="button"
+          onClick={() => onDelete()}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="text-todoist-gray hover:text-todoist-red transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
