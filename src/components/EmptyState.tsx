@@ -19,16 +19,12 @@ const EmptyState = ({ zenMode, viewMode, onAddHabit, onSwitchToGridView }: Empty
       onSwitchToGridView();
     }
     
-    // Then trigger add habit action
-    if (onAddHabit) {
-      onAddHabit();
-    } else {
-      // Fallback to scroll behavior if no handler provided
-      window.scrollTo({ 
-        top: document.body.scrollHeight,
-        behavior: 'smooth'
-      });
-    }
+    // Then trigger add habit action with a slight delay to ensure view switch completes first
+    setTimeout(() => {
+      if (onAddHabit) {
+        onAddHabit();
+      }
+    }, 100);
   };
   
   return (

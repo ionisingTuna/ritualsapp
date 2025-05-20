@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { useHabitStore } from '@/hooks/useHabitStore';
 import { HabitShape } from '@/types/habit';
@@ -103,19 +102,25 @@ const Index = () => {
     setShowAddHabitForm(false);
   };
 
-  // Handle showing the add habit form
+  // Handle showing the add habit form - making sure it's visible and scrolled to
   const handleShowAddHabitForm = () => {
+    console.log("handleShowAddHabitForm called");
     setShowAddHabitForm(true);
-    // If not in grid view, switch to grid view
+    
+    // If not in grid view, switch to grid view first
     if (viewMode !== 'grid') {
       setViewMode('grid');
     }
+    
     // Scroll to form with a slight delay to ensure rendering
     setTimeout(() => {
       if (habitFormRef.current) {
         habitFormRef.current.scrollIntoView({ behavior: 'smooth' });
+        console.log("Scrolling to habit form");
+      } else {
+        console.log("Habit form ref not found");
       }
-    }, 100);
+    }, 150);
   };
 
   // Handle toggling the habit shape
@@ -178,7 +183,7 @@ const Index = () => {
           ) : (
             <div className="text-center">
               <Button 
-                onClick={() => setShowAddHabitForm(true)}
+                onClick={handleShowAddHabitForm}
                 variant="outline"
                 size="sm"
                 className="text-xs text-todoist-red border-todoist-red/50 hover:bg-todoist-red/5"
