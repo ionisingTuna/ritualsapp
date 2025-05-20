@@ -106,24 +106,28 @@ const Index = () => {
   const handleShowAddHabitForm = () => {
     console.log("handleShowAddHabitForm called in Index.tsx");
     
-    // First switch to grid view if not already
+    // Always switch to grid view first
     if (viewMode !== 'grid') {
       console.log("Switching to grid view");
       setViewMode('grid');
     }
     
-    // Show the form immediately
-    setShowAddHabitForm(true);
-    
-    // Scroll to form with a slight delay to ensure rendering
+    // Force this to run after the view state has been updated
     setTimeout(() => {
-      if (habitFormRef.current) {
-        console.log("Scrolling to habit form");
-        habitFormRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        console.log("Habit form ref not found");
-      }
-    }, 200);
+      // Show the form
+      console.log("Setting showAddHabitForm to true");
+      setShowAddHabitForm(true);
+      
+      // Scroll to form with a slight delay to ensure rendering
+      setTimeout(() => {
+        if (habitFormRef.current) {
+          console.log("Scrolling to habit form");
+          habitFormRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          console.error("Habit form ref not found");
+        }
+      }, 300);
+    }, 10);
   };
 
   // Handle toggling the habit shape

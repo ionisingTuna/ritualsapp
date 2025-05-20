@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Plus, Calendar, Grid2X2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -18,13 +18,19 @@ const EmptyState = ({ zenMode, viewMode, onAddHabit, onSwitchToGridView }: Empty
     
     // First switch to grid view if needed
     if (viewMode === 'history' && onSwitchToGridView) {
+      console.log("Switching to grid view from EmptyState");
       onSwitchToGridView();
     }
     
-    // Then trigger add habit action immediately
+    // Then trigger add habit action
     if (onAddHabit) {
-      console.log("Calling onAddHabit from EmptyState");
-      onAddHabit();
+      console.log("Calling onAddHabit from EmptyState with", onAddHabit);
+      // Force this to run in the next event loop to ensure view changes have been applied
+      setTimeout(() => {
+        onAddHabit();
+      }, 0);
+    } else {
+      console.error("onAddHabit function not provided to EmptyState");
     }
   };
   

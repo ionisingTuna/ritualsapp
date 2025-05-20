@@ -35,6 +35,8 @@ const HabitsDisplay = ({
   onSwitchToGridView,
   onShowAddHabitForm
 }: HabitsDisplayProps) => {
+  console.log("HabitsDisplay rendering with onShowAddHabitForm:", !!onShowAddHabitForm);
+  
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
       {habits.length > 0 ? (
