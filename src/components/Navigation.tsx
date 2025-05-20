@@ -2,6 +2,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
 
 interface NavigationProps {
   zenMode: boolean;
@@ -13,59 +15,73 @@ const Navigation = ({ zenMode }: NavigationProps) => {
   if (zenMode) return null;
 
   return (
-    <div className="absolute top-4 right-4">
+    <motion.div 
+      className="absolute top-4 right-4 z-10"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+    >
       <nav className="flex justify-center">
-        <ul className="flex flex-wrap gap-3">
+        <ul className="flex flex-wrap items-center gap-2">
           <li>
-            <Link 
-              to="/stats"
-              className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
+            <Button
+              variant="outline"
+              size="sm"
+              className="bg-white hover:bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 font-normal text-xs px-4 h-8 rounded-full shadow-sm"
+              asChild
             >
-              Stats
-            </Link>
+              <Link to="/stats">Stats</Link>
+            </Button>
           </li>
           {user && (
             <>
               <li>
-                <Link 
-                  to="/profile"
-                  className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="bg-white hover:bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 font-normal text-xs px-4 h-8 rounded-full shadow-sm"
+                  asChild
                 >
-                  Profile
-                </Link>
+                  <Link to="/profile">Profile</Link>
+                </Button>
               </li>
               <li>
-                <Link 
-                  to="/public-profile"
-                  className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="bg-white hover:bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 font-normal text-xs px-4 h-8 rounded-full shadow-sm"
+                  asChild
                 >
-                  Public View
-                </Link>
+                  <Link to="/public-profile">Public View</Link>
+                </Button>
               </li>
               <li>
-                <button 
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="bg-white hover:bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 font-normal text-xs px-4 h-8 rounded-full shadow-sm"
                   onClick={() => signOut()}
-                  className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
-                  aria-label="Sign Out"
                 >
                   Sign Out
-                </button>
+                </Button>
               </li>
             </>
           )}
           {!user && (
             <li>
-              <Link 
-                to="/auth"
-                className="font-mono text-xs border border-black px-4 py-1.5 min-w-[5rem] inline-block hover:bg-black hover:text-white transition-simple text-center"
+              <Button
+                variant="outline"
+                size="sm"
+                className="bg-white hover:bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 font-normal text-xs px-4 h-8 rounded-full shadow-sm"
+                asChild
               >
-                Sign In
-              </Link>
+                <Link to="/auth">Sign In</Link>
+              </Button>
             </li>
           )}
         </ul>
       </nav>
-    </div>
+    </motion.div>
   );
 };
 
