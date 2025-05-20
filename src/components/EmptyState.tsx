@@ -6,10 +6,30 @@ import { Button } from '@/components/ui/button';
 interface EmptyStateProps {
   zenMode: boolean;
   viewMode: 'grid' | 'history';
+  onAddHabit?: () => void;
+  onSwitchToGridView?: () => void;
 }
 
-const EmptyState = ({ zenMode, viewMode }: EmptyStateProps) => {
+const EmptyState = ({ zenMode, viewMode, onAddHabit, onSwitchToGridView }: EmptyStateProps) => {
   if (zenMode) return null;
+  
+  const handleClick = () => {
+    // First switch to grid view if needed
+    if (viewMode === 'history' && onSwitchToGridView) {
+      onSwitchToGridView();
+    }
+    
+    // Then trigger add habit action
+    if (onAddHabit) {
+      onAddHabit();
+    } else {
+      // Fallback to scroll behavior if no handler provided
+      window.scrollTo({ 
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+  };
   
   return (
     <div className="text-center py-16 px-4">
@@ -35,22 +55,7 @@ const EmptyState = ({ zenMode, viewMode }: EmptyStateProps) => {
             variant="outline"
             size="sm"
             className="text-xs text-todoist-red border-todoist-red/50 hover:bg-todoist-red/5"
-            onClick={() => {
-              // Scroll to the bottom where the habit form is
-              window.scrollTo({ 
-                top: document.body.scrollHeight,
-                behavior: 'smooth'
-              });
-              
-              // If in history view, switch to grid view
-              if (viewMode === 'history') {
-                // Find the gridViewButton in the DOM and click it
-                const gridViewButton = document.querySelector('[aria-label="Grid view"]');
-                if (gridViewButton instanceof HTMLElement) {
-                  gridViewButton.click();
-                }
-              }
-            }}
+            onClick={handleClick}
           >
             <Plus className="h-3.5 w-3.5 mr-1.5" />
             Add your first habit

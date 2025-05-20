@@ -1,7 +1,9 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useHabitStore } from '@/hooks/useHabitStore';
 import { HabitShape } from '@/types/habit';
+import { Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 import HabitForm from '@/components/HabitForm';
 import ZenModeToggle from '@/components/ZenModeToggle';
@@ -34,6 +36,8 @@ const Index = () => {
   const [todayPercent, setTodayPercent] = useState<number>(0);
   const [currentStreak, setCurrentStreak] = useState<number>(0);
   const [today, setToday] = useState<string>(new Date().toDateString());
+  const [showAddHabitForm, setShowAddHabitForm] = useState<boolean>(false);
+  const habitFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
 
   // Check for day change
@@ -96,6 +100,22 @@ const Index = () => {
   // Handle adding a new habit
   const handleAddHabit = (label: string, target: number, period: 'day' | 'week' | 'month') => {
     addHabit(label, target, period);
+    setShowAddHabitForm(false);
+  };
+
+  // Handle showing the add habit form
+  const handleShowAddHabitForm = () => {
+    setShowAddHabitForm(true);
+    // If not in grid view, switch to grid view
+    if (viewMode !== 'grid') {
+      setViewMode('grid');
+    }
+    // Scroll to form with a slight delay to ensure rendering
+    setTimeout(() => {
+      if (habitFormRef.current) {
+        habitFormRef.current.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
   };
 
   // Handle toggling the habit shape
@@ -147,11 +167,27 @@ const Index = () => {
         onToggleHabit={handleToggleHabit}
         onToggleHabitForDate={handleToggleHabitForDate}
         onDeleteHabit={handleDeleteHabit}
+        onSwitchToGridView={() => setViewMode('grid')}
+        onShowAddHabitForm={handleShowAddHabitForm}
       />
 
       {!zenMode && viewMode === 'grid' && (
-        <div className="mt-6 mb-16">
-          <HabitForm onAddHabit={handleAddHabit} />
+        <div className="mt-6 mb-16" ref={habitFormRef}>
+          {showAddHabitForm || habits.length === 0 ? (
+            <HabitForm onAddHabit={handleAddHabit} />
+          ) : (
+            <div className="text-center">
+              <Button 
+                onClick={() => setShowAddHabitForm(true)}
+                variant="outline"
+                size="sm"
+                className="text-xs text-todoist-red border-todoist-red/50 hover:bg-todoist-red/5"
+              >
+                <Plus className="h-3.5 w-3.5 mr-1.5" />
+                Add new habit
+              </Button>
+            </div>
+          )}
         </div>
       )}
 

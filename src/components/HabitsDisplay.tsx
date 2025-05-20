@@ -17,6 +17,8 @@ interface HabitsDisplayProps {
   onToggleHabit: (habitId: string) => void;
   onToggleHabitForDate: (habitId: string, date: string) => void;
   onDeleteHabit: (habitId: string) => void;
+  onSwitchToGridView?: () => void;
+  onShowAddHabitForm?: () => void;
 }
 
 const HabitsDisplay = ({
@@ -29,7 +31,9 @@ const HabitsDisplay = ({
   viewMode,
   onToggleHabit,
   onToggleHabitForDate,
-  onDeleteHabit
+  onDeleteHabit,
+  onSwitchToGridView,
+  onShowAddHabitForm
 }: HabitsDisplayProps) => {
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
@@ -62,7 +66,12 @@ const HabitsDisplay = ({
         </>
       ) : (
         <div className="mt-8">
-          <EmptyState zenMode={zenMode} viewMode={viewMode} />
+          <EmptyState 
+            zenMode={zenMode} 
+            viewMode={viewMode}
+            onAddHabit={onShowAddHabitForm}
+            onSwitchToGridView={onSwitchToGridView}
+          />
         </div>
       )}
     </div>
