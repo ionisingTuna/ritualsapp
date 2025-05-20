@@ -11,6 +11,19 @@ import { useUpdateMetrics } from '@/hooks/useUpdateMetrics';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
+// Define a type for the metrics data that includes the streak field
+interface HabitMetric {
+  id: string;
+  user_id: string;
+  date: string;
+  completed_habits: number;
+  total_habits: number;
+  completion_percentage: number;
+  created_at: string;
+  updated_at: string;
+  streak: number | null; // Add streak property to match the database schema
+}
+
 export const useSupabaseHabits = () => {
   const { user } = useAuth();
   const { habits, loading, fetchHabits } = useFetchHabits();
@@ -29,7 +42,7 @@ export const useSupabaseHabits = () => {
   // Calculate streak and metrics data
   const [streak, setStreak] = useState<number>(0);
   const [averageCompletion, setAverageCompletion] = useState<number>(0);
-  const [metrics, setMetrics] = useState<any[]>([]);
+  const [metrics, setMetrics] = useState<HabitMetric[]>([]); // Use the typed interface
   
   // Fetch metrics data from Supabase
   useEffect(() => {
@@ -57,7 +70,7 @@ export const useSupabaseHabits = () => {
             
             if (todayMetric && todayMetric.streak) {
               // Use the streak directly from today's entry
-              setStreak(todayMetric.streak);
+              setStreak(todayMetric.streak || 0);
             } else {
               // Calculate streak from consecutive days with 100% completion
               let currentStreak = 0;
