@@ -26,6 +26,19 @@ const HabitItem = ({
 }: HabitItemProps) => {
   const habitColor = getHabitColor(habit);
   
+  // Add explicit debug logging for click events
+  const handleToggleClick = (e: React.MouseEvent) => {
+    console.log("Toggle button clicked for habit:", habit.label);
+    e.stopPropagation(); // Prevent event bubbling
+    onClick();
+  };
+  
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    console.log("Delete button clicked for habit:", habit.label);
+    e.stopPropagation(); // Prevent event bubbling
+    onDelete();
+  };
+  
   return (
     <Card 
       className={cn(
@@ -46,7 +59,7 @@ const HabitItem = ({
         <div className="flex items-center gap-4 z-10">
           <motion.button
             type="button"
-            onClick={() => onClick()}
+            onClick={handleToggleClick}
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
             className={cn(
@@ -82,7 +95,7 @@ const HabitItem = ({
         
         <motion.button 
           type="button"
-          onClick={() => onDelete()}
+          onClick={handleDeleteClick}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="text-todoist-gray hover:text-todoist-red transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
