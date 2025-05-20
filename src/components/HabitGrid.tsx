@@ -23,19 +23,19 @@ const HabitGrid = ({
   onDeleteHabit
 }: HabitGridProps) => {
   return (
-    <>
-      <div className="flex flex-col gap-6 max-w-4xl mx-auto py-8">
-        <AnimatePresence>
+    <div className="space-y-10">
+      <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+        <AnimatePresence mode="popLayout">
           {habits.map((habit, index) => (
             <motion.div
               key={habit.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
+              exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
               transition={{ 
-                duration: 0.3,
-                delay: index * 0.05,
-                ease: "easeOut"
+                duration: 0.4,
+                delay: index * 0.08,
+                ease: [0.25, 0.1, 0.25, 1.0]
               }}
               layout
               className="w-full"
@@ -55,15 +55,15 @@ const HabitGrid = ({
 
       {!showLabels && habits.length > 0 && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-6"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.4 }}
+          className="mt-8 mb-6"
         >
           <HabitLegend habits={habits} />
         </motion.div>
       )}
-    </>
+    </div>
   );
 };
 

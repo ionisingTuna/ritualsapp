@@ -1,6 +1,8 @@
 
 import React from 'react';
 import { cn } from '@/lib/utils';
+import { Eye, EyeOff } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface ZenModeToggleProps {
   zenMode: boolean;
@@ -9,16 +11,27 @@ interface ZenModeToggleProps {
 
 const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
   return (
-    <button
+    <motion.button
       onClick={onToggle}
       className={cn(
-        "fixed bottom-8 right-8 w-14 h-14 border-2 border-black flex items-center justify-center transition-simple shadow-md hover:shadow-lg",
-        zenMode ? "bg-black text-white" : "bg-white text-black"
+        "fixed bottom-8 right-8 w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300",
+        zenMode 
+          ? "bg-black text-white border-gray-700 hover:bg-gray-900" 
+          : "bg-white text-black border-gray-200 hover:bg-gray-50"
       )}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
       aria-label={zenMode ? 'Disable zen mode' : 'Enable zen mode'}
+      initial={{ y: 20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <span className="text-xs font-mono">{zenMode ? "ZEN" : "UI"}</span>
-    </button>
+      {zenMode ? (
+        <Eye size={20} className="opacity-90" />
+      ) : (
+        <EyeOff size={20} className="opacity-90" />
+      )}
+    </motion.button>
   );
 };
 

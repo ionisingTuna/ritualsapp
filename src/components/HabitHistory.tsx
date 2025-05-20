@@ -6,6 +6,7 @@ import { generateDates, getHabitColor } from '@/utils/dateUtils';
 import HistoryHeader from './history/HistoryHeader';
 import HistoryControls from './history/HistoryControls';
 import HistoryTable from './history/HistoryTable';
+import { motion } from 'framer-motion';
 
 interface HabitHistoryProps {
   habits: Habit[];
@@ -44,7 +45,12 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto mb-8">
+    <motion.div 
+      className="w-full max-w-4xl mx-auto mb-16"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
       <HistoryHeader>
         <HistoryControls 
           daysToShow={daysToShow} 
@@ -56,13 +62,19 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
         />
       </HistoryHeader>
 
-      <HistoryTable 
-        habits={habits} 
-        dates={dates} 
-        onToggleHabit={onToggleHabit}
-        getHabitColor={getHabitColor}
-      />
-    </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+      >
+        <HistoryTable 
+          habits={habits} 
+          dates={dates} 
+          onToggleHabit={onToggleHabit}
+          getHabitColor={getHabitColor}
+        />
+      </motion.div>
+    </motion.div>
   );
 };
 

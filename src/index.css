@@ -50,23 +50,35 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans font-medium;
   }
+
+  /* Improve scrolling behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevent content shift when scrollbar appears */
+  html {
+    width: 100vw;
+    overflow-x: hidden;
+  }
 }
 
 /* Transition styles */
 .transition-simple {
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Note card hover effect */
 .note-card {
   transition: transform 250ms ease-out, box-shadow 250ms ease-out;
   border: 1px solid rgba(0, 0, 0, 0.05);
+  will-change: transform, box-shadow;
 }
 
 .note-card:hover {
   transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -6px rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 /* Progress bar animation */
@@ -76,17 +88,19 @@
 }
 
 .animate-progress {
-  animation: progress-fill 1s ease-out forwards;
+  animation: progress-fill 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: width;
 }
 
 /* Fade in animation */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .fadeIn {
-  animation: fadeIn 0.5s ease-out forwards;
+  animation: fadeIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: opacity, transform;
 }
 
 /* Pulse animation */
@@ -99,12 +113,53 @@
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Add some spacing for all buttons */
+/* Button hover effects */
 button {
   @apply transition-all duration-200;
+  position: relative;
+  overflow: hidden;
 }
 
 /* Improved focus styles */
 *:focus-visible {
   @apply outline-2 outline-offset-2 outline-primary/50;
+  outline-style: solid;
+}
+
+/* Scroll container improvements */
+.scroll-container {
+  @apply overflow-auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* Card styles */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-md;
+}
+
+/* Animation for elements entering viewport */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }

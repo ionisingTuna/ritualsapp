@@ -15,10 +15,10 @@ const HistoryHeader = ({ title = "Habit History", children }: HistoryHeaderProps
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="mb-8"
+      className="mb-10"
     >
-      <Card className="shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between p-6">
+      <Card className="shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 overflow-hidden">
+        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between p-7 bg-gradient-to-r from-white to-gray-50">
           <div className="flex items-center gap-4 mb-4 md:mb-0">
             <div className="bg-primary/10 p-3 rounded-full">
               <History size={22} className="text-primary" />
