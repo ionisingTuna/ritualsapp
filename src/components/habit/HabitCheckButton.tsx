@@ -26,7 +26,7 @@ const HabitCheckButton = ({
     // Log the toggle action
     console.log(`Toggle button clicked for habit: ${habitLabel}`);
     
-    // Call the passed onClick handler
+    // Call the passed onClick handler without passing the event
     onClick(e);
   };
 

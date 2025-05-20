@@ -28,11 +28,13 @@ const HabitItem = ({
   
   const handleToggleClick = (e: React.MouseEvent) => {
     console.log("HabitItem handleToggleClick called for habit:", habit.label);
+    // Call the onClick handler without passing the event
     onClick();
   };
   
   const handleDeleteClick = (e: React.MouseEvent) => {
     console.log("HabitItem handleDeleteClick called for habit:", habit.label);
+    // Call the onDelete handler without passing the event
     onDelete();
   };
   
