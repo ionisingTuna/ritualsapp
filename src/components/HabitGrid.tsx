@@ -3,7 +3,7 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import HabitItem from './HabitItem';
 import HabitLegend from './HabitLegend';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface HabitGridProps {
   habits: Habit[];
@@ -24,28 +24,42 @@ const HabitGrid = ({
 }: HabitGridProps) => {
   return (
     <>
-      <div className="flex flex-col gap-4 max-w-4xl mx-auto py-4">
-        {habits.map((habit, index) => (
-          <motion.div
-            key={habit.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05 }}
-          >
-            <HabitItem
-              habit={habit}
-              isCompleted={completionStatus[habit.id] || false}
-              shape={shape}
-              showLabels={showLabels}
-              onClick={() => onToggleHabit(habit.id)}
-              onDelete={() => onDeleteHabit(habit.id)}
-            />
-          </motion.div>
-        ))}
+      <div className="flex flex-col gap-5 max-w-4xl mx-auto py-6">
+        <AnimatePresence>
+          {habits.map((habit, index) => (
+            <motion.div
+              key={habit.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ 
+                duration: 0.3,
+                delay: index * 0.05,
+                ease: "easeOut"
+              }}
+              layout
+            >
+              <HabitItem
+                habit={habit}
+                isCompleted={completionStatus[habit.id] || false}
+                shape={shape}
+                showLabels={showLabels}
+                onClick={() => onToggleHabit(habit.id)}
+                onDelete={() => onDeleteHabit(habit.id)}
+              />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
 
       {!showLabels && habits.length > 0 && (
-        <HabitLegend habits={habits} />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <HabitLegend habits={habits} />
+        </motion.div>
       )}
     </>
   );

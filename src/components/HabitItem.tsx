@@ -3,7 +3,7 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
 import { getHabitColor } from '@/utils/dateUtils';
-import { Trash2, CheckCircle2, Check } from 'lucide-react';
+import { Trash2, Check } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 
@@ -29,17 +29,19 @@ const HabitItem = ({
   return (
     <Card 
       className={cn(
-        "w-full transition-all duration-300 ease-in-out note-card",
-        isCompleted && "bg-gray-50"
+        "w-full transition-all duration-300 ease-in-out border border-gray-100",
+        isCompleted ? "bg-gray-50" : "bg-white",
+        "shadow-sm hover:shadow-md hover:-translate-y-0.5"
       )}
     >
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
           <motion.button
             onClick={onClick}
-            whileTap={{ scale: 0.9 }}
+            whileTap={{ scale: 0.85 }}
+            whileHover={{ scale: 1.1 }}
             className={cn(
-              "flex-shrink-0 w-7 h-7 flex items-center justify-center transition-colors duration-200",
+              "flex-shrink-0 w-8 h-8 flex items-center justify-center transition-colors duration-200",
               shape === 'circle' ? "rounded-full" : "rounded-md",
               isCompleted ? "bg-black text-white" : "bg-transparent border-2"
             )}
@@ -49,7 +51,7 @@ const HabitItem = ({
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <Check size={16} />}
+            {isCompleted && <Check size={16} className="text-white" />}
           </motion.button>
           
           <div className="flex flex-col">
@@ -70,9 +72,9 @@ const HabitItem = ({
         
         <motion.button 
           onClick={onDelete}
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.1, color: '#f43f5e' }}
           whileTap={{ scale: 0.9 }}
-          className="text-gray-400 hover:text-red-500 transition-colors p-2"
+          className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={18} />
