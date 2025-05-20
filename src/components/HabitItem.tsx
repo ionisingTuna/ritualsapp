@@ -34,14 +34,14 @@ const HabitItem = ({
         "shadow-sm hover:shadow-md hover:-translate-y-0.5"
       )}
     >
-      <div className="flex items-center justify-between p-4">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between p-5">
+        <div className="flex items-center gap-4">
           <motion.button
             onClick={onClick}
             whileTap={{ scale: 0.85 }}
             whileHover={{ scale: 1.1 }}
             className={cn(
-              "flex-shrink-0 w-8 h-8 flex items-center justify-center transition-colors duration-200",
+              "flex-shrink-0 w-10 h-10 flex items-center justify-center transition-colors duration-200",
               shape === 'circle' ? "rounded-full" : "rounded-md",
               isCompleted ? "bg-black text-white" : "bg-transparent border-2"
             )}
@@ -51,7 +51,7 @@ const HabitItem = ({
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <Check size={16} className="text-white" />}
+            {isCompleted && <Check size={18} className="text-white" />}
           </motion.button>
           
           <div className="flex flex-col">
@@ -63,7 +63,7 @@ const HabitItem = ({
             </h3>
             
             {showLabels && (
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-sm text-gray-500 mt-1.5">
                 {habit.frequency.target}x/{habit.frequency.period}
               </p>
             )}
@@ -74,7 +74,7 @@ const HabitItem = ({
           onClick={onDelete}
           whileHover={{ scale: 1.1, color: '#f43f5e' }}
           whileTap={{ scale: 0.9 }}
-          className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50"
+          className="text-gray-400 hover:text-red-500 transition-colors p-3 rounded-full hover:bg-red-50"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={18} />

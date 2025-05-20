@@ -32,7 +32,7 @@ const HabitsDisplay = ({
   onDeleteHabit
 }: HabitsDisplayProps) => {
   return (
-    <div className="w-full max-w-4xl mx-auto">
+    <div className="w-full max-w-4xl mx-auto px-4">
       {habits.length > 0 ? (
         <>
           <ProgressIndicator 
@@ -41,7 +41,7 @@ const HabitsDisplay = ({
             showLabels={!zenMode}
           />
 
-          <div className={`mt-8 pb-24`}>
+          <div className="mt-8 pb-28">
             {viewMode === 'grid' ? (
               <HabitGrid 
                 habits={habits}
@@ -61,7 +61,9 @@ const HabitsDisplay = ({
           </div>
         </>
       ) : (
-        <EmptyState zenMode={zenMode} viewMode={viewMode} />
+        <div className="mt-8">
+          <EmptyState zenMode={zenMode} viewMode={viewMode} />
+        </div>
       )}
     </div>
   );

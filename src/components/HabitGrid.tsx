@@ -24,7 +24,7 @@ const HabitGrid = ({
 }: HabitGridProps) => {
   return (
     <>
-      <div className="flex flex-col gap-5 max-w-4xl mx-auto py-6">
+      <div className="flex flex-col gap-6 max-w-4xl mx-auto py-8">
         <AnimatePresence>
           {habits.map((habit, index) => (
             <motion.div
@@ -38,6 +38,7 @@ const HabitGrid = ({
                 ease: "easeOut"
               }}
               layout
+              className="w-full"
             >
               <HabitItem
                 habit={habit}
@@ -57,6 +58,7 @@ const HabitGrid = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
+          className="mt-6"
         >
           <HabitLegend habits={habits} />
         </motion.div>

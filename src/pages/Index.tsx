@@ -122,8 +122,8 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center p-4 md:p-8">
-      <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase mb-8"}>
+    <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center p-6 md:p-10">
+      <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase my-10"}>
         Ritual Grid
       </h1>
 
@@ -148,7 +148,9 @@ const Index = () => {
       />
 
       {!zenMode && viewMode === 'grid' && (
-        <HabitForm onAddHabit={handleAddHabit} />
+        <div className="mt-6 mb-20">
+          <HabitForm onAddHabit={handleAddHabit} />
+        </div>
       )}
 
       <ShapeToggle 
@@ -169,11 +171,13 @@ const Index = () => {
       />
       
       {!zenMode && (
-        <ImportExport 
-          onImport={importHabits} 
-          onExport={exportHabits} 
-          showLabels={!zenMode}
-        />
+        <div className="mt-6 mb-28">
+          <ImportExport 
+            onImport={importHabits} 
+            onExport={exportHabits} 
+            showLabels={!zenMode}
+          />
+        </div>
       )}
       
       <KeyboardShortcuts zenMode={zenMode} />
