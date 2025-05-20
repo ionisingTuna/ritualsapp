@@ -3,6 +3,7 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
 import { getHabitColor } from '@/utils/dateUtils';
+import { Trash2, CheckCircle2 } from 'lucide-react';
 
 interface HabitItemProps {
   habit: Habit;
@@ -21,57 +22,56 @@ const HabitItem = ({
   onClick,
   onDelete
 }: HabitItemProps) => {
+  const habitColor = getHabitColor(habit);
+  
   return (
-    <div className="flex flex-col items-center gap-2">
-      <button
-        onClick={onClick}
-        className={cn(
-          "w-16 h-16 md:w-20 md:h-20 flex items-center justify-center border-2 border-black transition-simple focus:outline-none",
-          shape === 'square' ? "aspect-square" : "rounded-full",
-          isCompleted ? "bg-black" : showLabels ? "bg-white" : `bg-white`
-        )}
-        style={!showLabels ? {
-          borderColor: getHabitColor(habit),
-          backgroundColor: isCompleted ? 'black' : 'white',
-          boxShadow: `inset 0 0 0 4px ${getHabitColor(habit)}`
-        } : undefined}
-        aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
-      >
-        {showLabels ? (
-          <span 
-            className={cn(
-              "font-mono text-xs uppercase tracking-tight",
-              isCompleted ? "text-white" : "text-black"
-            )}
-          >
-            {habit.label.substring(0, 12)}
-          </span>
-        ) : (
-          <span 
-            className={cn(
-              "font-mono text-xs uppercase tracking-tight",
-              isCompleted ? "text-white" : "text-black"
-            )}
-          >
-            {habit.label.substring(0, 2)}
-          </span>
-        )}
-      </button>
-
-      {showLabels && (
-        <div className="flex flex-col items-center">
-          <span className="text-xs uppercase">
-            {habit.frequency.target}x/{habit.frequency.period}
-          </span>
-          <button 
-            onClick={onDelete}
-            className="text-xs mt-1 opacity-50 hover:opacity-100 transition-simple"
-            aria-label={`Delete ${habit.label}`}
-          >
-            ×
-          </button>
-        </div>
+    <div 
+      className={cn(
+        "w-full border border-gray-200 rounded-md p-4 transition-all bg-white shadow-sm hover:shadow-md",
+        isCompleted && "bg-gray-50"
       )}
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onClick}
+            className={cn(
+              "flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-md border",
+              isCompleted ? "border-transparent bg-black text-white" : "border-black"
+            )}
+            style={{
+              backgroundColor: isCompleted ? habitColor : 'transparent',
+              borderColor: habitColor
+            }}
+            aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
+          >
+            {isCompleted && <CheckCircle2 size={16} />}
+          </button>
+          
+          <div className="flex flex-col">
+            <h3 className={cn(
+              "font-medium text-base",
+              isCompleted && "line-through text-gray-500"
+            )}>
+              {habit.label}
+            </h3>
+            
+            {showLabels && (
+              <p className="text-xs text-gray-500 mt-1">
+                {habit.frequency.target}x/{habit.frequency.period}
+              </p>
+            )}
+          </div>
+        </div>
+        
+        <button 
+          onClick={onDelete}
+          className="text-gray-400 hover:text-red-500 transition-colors"
+          aria-label={`Delete ${habit.label}`}
+        >
+          <Trash2 size={18} />
+        </button>
+      </div>
     </div>
   );
 };

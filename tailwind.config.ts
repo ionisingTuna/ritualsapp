@@ -55,6 +55,7 @@ export default {
 				},
 			},
 			fontFamily: {
+				sans: ["Inter", "system-ui", "sans-serif"],
 				mono: ["JetBrains Mono", "Menlo", "Monaco", "Courier New", "monospace"],
 			},
 			borderRadius: {
