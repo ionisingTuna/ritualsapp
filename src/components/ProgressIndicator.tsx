@@ -1,6 +1,8 @@
 
 import React from 'react';
 import { Card } from '@/components/ui/card';
+import { motion } from 'framer-motion';
+import { CircleDot, Timer } from 'lucide-react';
 
 interface ProgressIndicatorProps {
   percentComplete: number;
@@ -15,29 +17,53 @@ const ProgressIndicator = ({
 }: ProgressIndicatorProps) => {
   return (
     <div className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 mb-8">
-      <Card className="w-full md:w-1/2 max-w-xs p-4 shadow-sm">
-        <div className="text-center mb-2">
-          {showLabels && <h3 className="text-sm font-medium uppercase text-gray-500">Today's Progress</h3>}
+      <Card className="w-full md:w-1/2 max-w-xs p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <div className="text-center mb-3">
+          {showLabels && (
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <CircleDot size={18} className="text-primary" />
+              <h3 className="text-sm font-medium uppercase text-gray-600">Today's Progress</h3>
+            </div>
+          )}
         </div>
-        <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden mb-2">
-          <div 
-            className="h-full bg-primary rounded-full animate-progress transition-all duration-700 ease-out" 
-            style={{ width: `${percentComplete}%` }}
+        <div className="h-3 w-full bg-gray-100 rounded-full overflow-hidden mb-3">
+          <motion.div 
+            className="h-full bg-primary rounded-full transition-all duration-700 ease-out" 
+            initial={{ width: 0 }}
+            animate={{ width: `${percentComplete}%` }}
+            transition={{ duration: 1, ease: "easeOut" }}
           />
         </div>
         <div className="text-center">
-          <span className="font-mono text-lg font-semibold">{percentComplete}%</span>
+          <motion.span 
+            className="font-mono text-lg font-semibold"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            {percentComplete}%
+          </motion.span>
         </div>
       </Card>
       
-      <Card className="w-full md:w-1/2 max-w-xs p-4 shadow-sm">
-        <div className="text-center mb-2">
-          {showLabels && <h3 className="text-sm font-medium uppercase text-gray-500">Current Streak</h3>}
+      <Card className="w-full md:w-1/2 max-w-xs p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <div className="text-center mb-3">
+          {showLabels && (
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Timer size={18} className="text-primary" />
+              <h3 className="text-sm font-medium uppercase text-gray-600">Current Streak</h3>
+            </div>
+          )}
         </div>
         <div className="flex items-center justify-center">
-          <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center">
+          <motion.div 
+            className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 200, damping: 15 }}
+          >
             <span className="font-mono text-2xl font-bold">{streak}</span>
-          </div>
+          </motion.div>
         </div>
         <div className="text-center mt-2">
           <span className="text-sm text-gray-500">days</span>

@@ -3,8 +3,9 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
 import { getHabitColor } from '@/utils/dateUtils';
-import { Trash2, CheckCircle2 } from 'lucide-react';
+import { Trash2, CheckCircle2, Check } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { motion } from 'framer-motion';
 
 interface HabitItemProps {
   habit: Habit;
@@ -28,31 +29,32 @@ const HabitItem = ({
   return (
     <Card 
       className={cn(
-        "w-full transition-all duration-200 note-card",
+        "w-full transition-all duration-300 ease-in-out note-card",
         isCompleted && "bg-gray-50"
       )}
     >
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
-          <button
+          <motion.button
             onClick={onClick}
+            whileTap={{ scale: 0.9 }}
             className={cn(
-              "flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-md transition-colors duration-200",
-              isCompleted ? "bg-black text-white" : "bg-transparent border"
+              "flex-shrink-0 w-7 h-7 flex items-center justify-center transition-colors duration-200",
+              shape === 'circle' ? "rounded-full" : "rounded-md",
+              isCompleted ? "bg-black text-white" : "bg-transparent border-2"
             )}
             style={{
               backgroundColor: isCompleted ? habitColor : 'transparent',
-              borderColor: habitColor,
-              borderWidth: '1.5px'
+              borderColor: habitColor
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <CheckCircle2 size={16} />}
-          </button>
+            {isCompleted && <Check size={16} />}
+          </motion.button>
           
           <div className="flex flex-col">
             <h3 className={cn(
-              "font-medium text-base",
+              "font-medium text-base transition-all duration-200",
               isCompleted && "line-through text-gray-500"
             )}>
               {habit.label}
@@ -66,13 +68,15 @@ const HabitItem = ({
           </div>
         </div>
         
-        <button 
+        <motion.button 
           onClick={onDelete}
-          className="text-gray-400 hover:text-red-500 transition-colors"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          className="text-gray-400 hover:text-red-500 transition-colors p-2"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={18} />
-        </button>
+        </motion.button>
       </div>
     </Card>
   );

@@ -64,8 +64,35 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			animation: {
-				"shape-change": "150ms linear"
-			}
+				"shape-change": "150ms linear",
+				"fade-in": "fadeIn 0.5s ease-out forwards",
+				"pulse": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+				"progress-fill": "progress-fill 1s ease-out forwards",
+				"accordion-down": "accordion-down 0.2s ease-out",
+				"accordion-up": "accordion-up 0.2s ease-out",
+			},
+			keyframes: {
+				"accordion-down": {
+					from: { height: "0" },
+					to: { height: "var(--radix-accordion-content-height)" },
+				},
+				"accordion-up": {
+					from: { height: "var(--radix-accordion-content-height)" },
+					to: { height: "0" },
+				},
+				fadeIn: {
+					from: { opacity: "0" },
+					to: { opacity: "1" },
+				},
+				pulse: {
+					"0%, 100%": { opacity: "1" },
+					"50%": { opacity: "0.5" },
+				},
+				"progress-fill": {
+					from: { width: "0" },
+					to: { width: "100%" },
+				},
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],

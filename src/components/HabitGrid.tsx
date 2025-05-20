@@ -3,6 +3,7 @@ import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import HabitItem from './HabitItem';
 import HabitLegend from './HabitLegend';
+import { motion } from 'framer-motion';
 
 interface HabitGridProps {
   habits: Habit[];
@@ -24,16 +25,22 @@ const HabitGrid = ({
   return (
     <>
       <div className="flex flex-col gap-4 max-w-4xl mx-auto py-4">
-        {habits.map((habit) => (
-          <HabitItem
+        {habits.map((habit, index) => (
+          <motion.div
             key={habit.id}
-            habit={habit}
-            isCompleted={completionStatus[habit.id] || false}
-            shape={shape}
-            showLabels={showLabels}
-            onClick={() => onToggleHabit(habit.id)}
-            onDelete={() => onDeleteHabit(habit.id)}
-          />
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05 }}
+          >
+            <HabitItem
+              habit={habit}
+              isCompleted={completionStatus[habit.id] || false}
+              shape={shape}
+              showLabels={showLabels}
+              onClick={() => onToggleHabit(habit.id)}
+              onDelete={() => onDeleteHabit(habit.id)}
+            />
+          </motion.div>
         ))}
       </div>
 

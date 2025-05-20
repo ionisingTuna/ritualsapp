@@ -59,12 +59,14 @@
 
 /* Note card hover effect */
 .note-card {
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .note-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.01);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 /* Progress bar animation */
@@ -75,4 +77,34 @@
 
 .animate-progress {
   animation: progress-fill 1s ease-out forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Add some spacing for all buttons */
+button {
+  @apply transition-all duration-200;
+}
+
+/* Improved focus styles */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary/50;
 }
