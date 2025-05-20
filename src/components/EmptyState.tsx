@@ -14,17 +14,18 @@ const EmptyState = ({ zenMode, viewMode, onAddHabit, onSwitchToGridView }: Empty
   if (zenMode) return null;
   
   const handleClick = () => {
+    console.log("EmptyState handleClick called");
+    
     // First switch to grid view if needed
     if (viewMode === 'history' && onSwitchToGridView) {
       onSwitchToGridView();
     }
     
-    // Then trigger add habit action with a slight delay to ensure view switch completes first
-    setTimeout(() => {
-      if (onAddHabit) {
-        onAddHabit();
-      }
-    }, 100);
+    // Then trigger add habit action immediately
+    if (onAddHabit) {
+      console.log("Calling onAddHabit from EmptyState");
+      onAddHabit();
+    }
   };
   
   return (
