@@ -26,16 +26,13 @@ const HabitItem = ({
 }: HabitItemProps) => {
   const habitColor = getHabitColor(habit);
   
-  // Add explicit debug logging for click events
   const handleToggleClick = (e: React.MouseEvent) => {
-    console.log("Toggle button clicked for habit:", habit.label);
-    e.stopPropagation(); // Prevent event bubbling
+    console.log("HabitItem handleToggleClick called for habit:", habit.label);
     onClick();
   };
   
   const handleDeleteClick = (e: React.MouseEvent) => {
-    console.log("Delete button clicked for habit:", habit.label);
-    e.stopPropagation(); // Prevent event bubbling
+    console.log("HabitItem handleDeleteClick called for habit:", habit.label);
     onDelete();
   };
   

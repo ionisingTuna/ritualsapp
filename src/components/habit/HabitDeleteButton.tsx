@@ -9,10 +9,22 @@ interface HabitDeleteButtonProps {
 }
 
 const HabitDeleteButton = ({ onClick, habitLabel }: HabitDeleteButtonProps) => {
+  const handleClick = (e: React.MouseEvent) => {
+    // Ensure we stop propagation and prevent default behavior
+    e.stopPropagation();
+    e.preventDefault();
+    
+    // Log the delete action
+    console.log(`Delete button clicked for habit: ${habitLabel}`);
+    
+    // Call the passed onClick handler
+    onClick(e);
+  };
+
   return (
     <motion.button 
       type="button"
-      onClick={onClick}
+      onClick={handleClick}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       className="text-todoist-gray hover:text-todoist-red transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"

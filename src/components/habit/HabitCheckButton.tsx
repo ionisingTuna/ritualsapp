@@ -18,10 +18,22 @@ const HabitCheckButton = ({
   onClick,
   habitLabel
 }: HabitCheckButtonProps) => {
+  const handleClick = (e: React.MouseEvent) => {
+    // Ensure we stop propagation and prevent default behavior
+    e.stopPropagation();
+    e.preventDefault();
+    
+    // Log the toggle action
+    console.log(`Toggle button clicked for habit: ${habitLabel}`);
+    
+    // Call the passed onClick handler
+    onClick(e);
+  };
+
   return (
     <motion.button
       type="button"
-      onClick={onClick}
+      onClick={handleClick}
       whileTap={{ scale: 0.9 }}
       whileHover={{ scale: 1.05 }}
       className={cn(
