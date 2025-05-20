@@ -2,6 +2,7 @@
 import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import HabitItem from './HabitItem';
+import HabitLegend from './HabitLegend';
 
 interface HabitGridProps {
   habits: Habit[];
@@ -56,20 +57,10 @@ const HabitGrid = ({
       </div>
 
       {!showLabels && habits.length > 0 && (
-        <div className="fixed top-4 left-4 bg-white/80 backdrop-blur-sm p-3 border border-black max-w-[250px] max-h-[40vh] overflow-y-auto">
-          <h2 className="text-xs uppercase font-bold mb-2">Legend</h2>
-          <ul className="space-y-2">
-            {habits.map(habit => (
-              <li key={habit.id} className="flex items-center gap-2">
-                <span 
-                  className="block w-3 h-3"
-                  style={{backgroundColor: getHabitColor(habit)}}
-                />
-                <span className="text-xs">{habit.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <HabitLegend 
+          habits={habits} 
+          getHabitColor={getHabitColor} 
+        />
       )}
     </>
   );
