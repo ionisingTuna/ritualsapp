@@ -2,6 +2,7 @@
 import React from 'react';
 import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
+import { getHabitColor } from '@/utils/dateUtils';
 
 interface HabitItemProps {
   habit: Habit;
@@ -20,25 +21,6 @@ const HabitItem = ({
   onClick,
   onDelete
 }: HabitItemProps) => {
-  // Use habit color or generate a color based on the label
-  const getHabitColor = () => {
-    if (habit.color) return habit.color;
-    
-    // Simple hash function to generate consistent colors for the same label
-    const hashCode = habit.label.split('').reduce(
-      (acc, char) => acc + char.charCodeAt(0), 0
-    );
-    
-    // Array of visually distinct colors
-    const colors = [
-      '#9b87f5', '#7E69AB', '#F97316', '#0EA5E9', 
-      '#8B5CF6', '#D946EF', '#33C3F0', '#F2FCE2', 
-      '#FEF7CD', '#FEC6A1', '#E5DEFF', '#FFDEE2'
-    ];
-    
-    return colors[hashCode % colors.length];
-  };
-
   return (
     <div className="flex flex-col items-center gap-2">
       <button
@@ -49,9 +31,9 @@ const HabitItem = ({
           isCompleted ? "bg-black" : showLabels ? "bg-white" : `bg-white`
         )}
         style={!showLabels ? {
-          borderColor: getHabitColor(),
+          borderColor: getHabitColor(habit),
           backgroundColor: isCompleted ? 'black' : 'white',
-          boxShadow: `inset 0 0 0 4px ${getHabitColor()}`
+          boxShadow: `inset 0 0 0 4px ${getHabitColor(habit)}`
         } : undefined}
         aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
       >

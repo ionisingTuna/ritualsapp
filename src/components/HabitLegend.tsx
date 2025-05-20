@@ -3,13 +3,13 @@ import React from 'react';
 import { Habit } from '@/types/habit';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Info } from 'lucide-react';
+import { getHabitColor } from '@/utils/dateUtils';
 
 interface HabitLegendProps {
   habits: Habit[];
-  getHabitColor: (habit: Habit) => string;
 }
 
-const HabitLegend = ({ habits, getHabitColor }: HabitLegendProps) => {
+const HabitLegend = ({ habits }: HabitLegendProps) => {
   if (habits.length === 0) return null;
 
   return (
