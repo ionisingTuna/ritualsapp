@@ -27,7 +27,7 @@ const Navigation = ({ zenMode }: NavigationProps) => {
             <Button
               variant="outline"
               size="sm"
-              className="bg-deep-black hover:bg-subtle-gray text-neon-orange/80 border-neon-orange/20 font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
+              className="bg-todoist-white hover:bg-todoist-gray-light text-todoist-gray-dark border-todoist-border font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
               asChild
             >
               <Link to="/stats">Stats</Link>
@@ -39,7 +39,7 @@ const Navigation = ({ zenMode }: NavigationProps) => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="bg-deep-black hover:bg-subtle-gray text-neon-orange/80 border-neon-orange/20 font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
+                  className="bg-todoist-white hover:bg-todoist-gray-light text-todoist-gray-dark border-todoist-border font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
                   asChild
                 >
                   <Link to="/profile">Profile</Link>
@@ -49,7 +49,7 @@ const Navigation = ({ zenMode }: NavigationProps) => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="bg-deep-black hover:bg-subtle-gray text-neon-orange/80 border-neon-orange/20 font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
+                  className="bg-todoist-white hover:bg-todoist-gray-light text-todoist-gray-dark border-todoist-border font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
                   asChild
                 >
                   <Link to="/public-profile">Public View</Link>
@@ -59,7 +59,7 @@ const Navigation = ({ zenMode }: NavigationProps) => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="bg-deep-black hover:bg-subtle-gray text-neon-orange/80 border-neon-orange/20 font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
+                  className="bg-todoist-white hover:bg-todoist-gray-light text-todoist-gray-dark border-todoist-border font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
                   onClick={() => signOut()}
                 >
                   Sign Out
@@ -72,7 +72,7 @@ const Navigation = ({ zenMode }: NavigationProps) => {
               <Button
                 variant="outline"
                 size="sm"
-                className="bg-deep-black hover:bg-subtle-gray text-neon-orange/80 border-neon-orange/20 font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
+                className="bg-todoist-white hover:bg-todoist-gray-light text-todoist-gray-dark border-todoist-border font-normal text-xs px-3.5 h-7 rounded-full shadow-sm"
                 asChild
               >
                 <Link to="/auth">Sign In</Link>

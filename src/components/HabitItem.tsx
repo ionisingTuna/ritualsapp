@@ -30,7 +30,7 @@ const HabitItem = ({
     <Card 
       className={cn(
         "w-full transition-all duration-300 ease-in-out",
-        isCompleted ? "bg-subtle-gray/80 border-neon-orange/20" : "bg-deep-black border-neon-orange/10",
+        isCompleted ? "bg-todoist-off-white border-todoist-border" : "bg-todoist-white border-todoist-border",
         "shadow-sm hover:shadow-md group"
       )}
     >
@@ -52,18 +52,18 @@ const HabitItem = ({
               "flex-shrink-0 w-9 h-9 flex items-center justify-center transition-all duration-300",
               shape === 'circle' ? "rounded-full" : "rounded-md",
               isCompleted 
-                ? "bg-neon-orange shadow-sm" 
-                : "border border-neon-orange/30 hover:border-neon-orange/60"
+                ? "bg-todoist-red shadow-sm" 
+                : "border border-todoist-gray/30 hover:border-todoist-gray/60"
             )}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <Check size={16} className="text-deep-black" />}
+            {isCompleted && <Check size={16} className="text-todoist-white" />}
           </motion.button>
           
           <div className="flex flex-col items-start">
             <h3 className={cn(
               "font-medium text-base transition-all duration-300",
-              isCompleted ? "line-through text-neon-orange/60" : "text-neon-orange/90"
+              isCompleted ? "line-through text-todoist-gray" : "text-todoist-black"
             )}>
               {habit.label}
             </h3>
@@ -71,7 +71,7 @@ const HabitItem = ({
             {showLabels && (
               <p className={cn(
                 "text-xs mt-1",
-                isCompleted ? "text-neon-orange/40" : "text-neon-orange/60"
+                isCompleted ? "text-todoist-gray/60" : "text-todoist-gray"
               )}>
                 {habit.frequency.target}x/{habit.frequency.period}
               </p>
@@ -83,7 +83,7 @@ const HabitItem = ({
           onClick={onDelete}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="text-neon-orange/40 hover:text-neon-orange/80 transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
+          className="text-todoist-gray hover:text-todoist-red transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={16} />

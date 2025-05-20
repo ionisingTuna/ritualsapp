@@ -5,35 +5,35 @@
 
 @layer base {
   :root {
-    --background: 20 14% 4%;
-    --foreground: 20 10% 90%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
 
-    --card: 20 14% 6%;
-    --card-foreground: 20 10% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
 
-    --popover: 20 14% 6%;
-    --popover-foreground: 20 10% 90%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
 
-    --primary: 20 80% 60%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 5 76% 54%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 12%;
 
-    --muted: 20 10% 10%;
-    --muted-foreground: 20 6% 65%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 50%;
 
-    --accent: 20 70% 55%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 0 0% 95%;
+    --accent-foreground: 0 0% 12%;
 
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 3.7% 20%;
-    --input: 20 10% 16%;
-    --ring: 20 80% 60%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 5 76% 54%;
 
-    --radius: 0.5rem;
+    --radius: 0.375rem;
   }
 }
 
@@ -43,7 +43,7 @@
   }
   
   body {
-    @apply bg-deep-black text-foreground font-sans;
+    @apply bg-todoist-white text-todoist-black font-sans;
     -webkit-font-smoothing: antialiased;
   }
   
@@ -71,14 +71,14 @@
 /* Note card hover effect */
 .note-card {
   transition: transform 250ms ease-out, box-shadow 250ms ease-out;
-  border: 1px solid rgba(255, 122, 69, 0.1);
+  border: 1px solid rgba(225, 225, 225, 0.8);
   will-change: transform, box-shadow;
 }
 
 .note-card:hover {
   transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 8px 20px -5px rgba(255, 122, 69, 0.12), 0 8px 8px -6px rgba(255, 122, 69, 0.08);
-  border-color: rgba(255, 122, 69, 0.2);
+  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.08), 0 8px 8px -6px rgba(0, 0, 0, 0.05);
+  border-color: rgba(225, 225, 225, 1);
 }
 
 /* Progress bar animation */
@@ -113,30 +113,6 @@
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Glow animation */
-@keyframes glow {
-  0% {
-    box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
-  }
-  100% {
-    box-shadow: 0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3);
-  }
-}
-
-.neon-glow {
-  animation: glow 2s ease-in-out infinite alternate;
-}
-
-.neon-text {
-  color: #FF7A45;
-  text-shadow: 0 0 2px rgba(255, 122, 69, 0.3), 0 0 4px rgba(255, 122, 69, 0.2);
-}
-
-.neon-border {
-  border-color: #FF7A45;
-  box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
-}
-
 /* Button hover effects */
 button {
   @apply transition-all duration-200;
@@ -154,7 +130,7 @@ button {
 .scroll-container {
   @apply overflow-auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 122, 69, 0.3) rgba(18, 18, 18, 0.1);
+  scrollbar-color: rgba(128, 128, 128, 0.3) rgba(246, 246, 247, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -163,11 +139,11 @@ button {
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background: rgba(18, 18, 18, 0.1);
+  background: rgba(246, 246, 247, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 122, 69, 0.3);
+  background-color: rgba(128, 128, 128, 0.3);
   border-radius: 3px;
 }
 
@@ -190,22 +166,20 @@ button {
 
 /* Modern UI classes */
 .glass-card {
-  background: rgba(24, 24, 24, 0.7);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 122, 69, 0.1);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
-.neon-button {
-  background: #121212;
-  color: #FF7A45;
-  border: 1px solid #FF7A45;
-  box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
+.todoist-button {
+  background: #ffffff;
+  color: #e44332;
+  border: 1px solid #e44332;
   transition: all 0.3s ease;
 }
 
-.neon-button:hover {
-  background: #FF7A45;
-  color: #121212;
-  box-shadow: 0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3);
+.todoist-button:hover {
+  background: #e44332;
+  color: #ffffff;
 }

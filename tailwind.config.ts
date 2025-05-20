@@ -53,12 +53,17 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Standardized color palette
-				"neon-orange": "#FF7A45", // Standard orange
-				"deep-black": "#121212", // Standard dark background
-				"light-orange": "#FFA375", // Lighter orange for hover states
-				"dark-orange": "#E05A20", // Darker orange for active states
-				"subtle-gray": "#2A2A2A", // Subtle gray for UI elements
+				// Todoist-inspired color palette
+				"todoist-red": "#e44332",
+				"todoist-red-light": "#f26a5a",
+				"todoist-red-dark": "#c53727",
+				"todoist-gray-dark": "#333333",
+				"todoist-gray": "#808080",
+				"todoist-gray-light": "#f3f3f3",
+				"todoist-white": "#ffffff",
+				"todoist-off-white": "#fafafa",
+				"todoist-black": "#202020",
+				"todoist-border": "#e1e1e1",
 			},
 			fontFamily: {
 				sans: ["Inter", "system-ui", "sans-serif"],
@@ -76,7 +81,6 @@ export default {
 				"progress-fill": "progress-fill 1s ease-out forwards",
 				"accordion-down": "accordion-down 0.2s ease-out",
 				"accordion-up": "accordion-up 0.2s ease-out",
-				"glow": "glow 2s ease-in-out infinite alternate",
 			},
 			keyframes: {
 				"accordion-down": {
@@ -99,19 +103,9 @@ export default {
 					from: { width: "0" },
 					to: { width: "100%" },
 				},
-				"glow": {
-					"0%": { 
-						textShadow: "0 0 3px rgba(255, 122, 69, 0.3), 0 0 5px rgba(255, 122, 69, 0.2)",
-						boxShadow: "0 0 3px rgba(255, 122, 69, 0.3)" 
-					},
-					"100%": { 
-						textShadow: "0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3)",
-						boxShadow: "0 0 6px rgba(255, 122, 69, 0.4)" 
-					},
-				},
 			},
 			backgroundImage: {
-				"gradient-primary": "linear-gradient(to right, #FF7A45, #FFA375)",
+				"gradient-primary": "linear-gradient(to right, #e44332, #f26a5a)",
 			},
 		}
 	},

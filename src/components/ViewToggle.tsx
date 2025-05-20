@@ -15,10 +15,10 @@ interface ViewToggleProps {
 const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
   return (
     <motion.div 
-      className="fixed bottom-8 right-24 shadow-sm rounded-full overflow-hidden bg-deep-black border border-neon-orange/20"
+      className="fixed bottom-8 right-24 shadow-sm rounded-full overflow-hidden bg-todoist-white border border-todoist-border"
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      whileHover={{ boxShadow: "0 0 5px rgba(255, 122, 69, 0.2)" }}
+      whileHover={{ boxShadow: "0 0 5px rgba(0, 0, 0, 0.05)" }}
       transition={{ delay: 0.2, duration: 0.4 }}
     >
       <div className="flex">
@@ -28,8 +28,8 @@ const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
           onClick={() => onToggle('grid')}
           className={`px-3 py-2 h-8 rounded-full flex items-center gap-1.5 transition-all duration-300 ${
             viewMode === 'grid' 
-              ? 'bg-neon-orange text-deep-black' 
-              : 'bg-transparent text-neon-orange/70 hover:bg-subtle-gray'
+              ? 'bg-todoist-red text-todoist-white' 
+              : 'bg-transparent text-todoist-gray-dark hover:bg-todoist-gray-light'
           }`}
           aria-label="Habits view"
           title="Habits view"
@@ -43,8 +43,8 @@ const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
           onClick={() => onToggle('history')}
           className={`px-3 py-2 h-8 rounded-full flex items-center gap-1.5 transition-all duration-300 ${
             viewMode === 'history' 
-              ? 'bg-neon-orange text-deep-black' 
-              : 'bg-transparent text-neon-orange/70 hover:bg-subtle-gray'
+              ? 'bg-todoist-red text-todoist-white' 
+              : 'bg-transparent text-todoist-gray-dark hover:bg-todoist-gray-light'
           }`}
           aria-label="History view"
           title="History view"

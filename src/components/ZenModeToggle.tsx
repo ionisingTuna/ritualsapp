@@ -16,10 +16,10 @@ const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
       className={cn(
         "fixed bottom-8 right-8 w-10 h-10 rounded-full border shadow-sm flex items-center justify-center transition-all duration-300",
         zenMode 
-          ? "bg-neon-orange text-deep-black border-light-orange hover:bg-light-orange" 
-          : "bg-deep-black text-neon-orange border-neon-orange/30 hover:bg-subtle-gray"
+          ? "bg-todoist-red text-todoist-white border-todoist-red-light hover:bg-todoist-red-light" 
+          : "bg-todoist-white text-todoist-gray border-todoist-border hover:bg-todoist-off-white"
       )}
-      whileHover={{ scale: 1.05, boxShadow: "0 0 5px rgba(255, 122, 69, 0.3)" }}
+      whileHover={{ scale: 1.05, boxShadow: "0 0 5px rgba(0, 0, 0, 0.1)" }}
       whileTap={{ scale: 0.95 }}
       aria-label={zenMode ? 'Disable zen mode' : 'Enable zen mode'}
       initial={{ y: 20, opacity: 0 }}
@@ -29,7 +29,7 @@ const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
       {zenMode ? (
         <Eye size={16} className="opacity-90" />
       ) : (
-        <EyeOff size={16} className="opacity-90" />
+        <EyeOff size={16} className="opacity-80" />
       )}
     </motion.button>
   );
