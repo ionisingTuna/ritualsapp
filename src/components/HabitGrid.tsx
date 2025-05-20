@@ -41,7 +41,6 @@ const HabitGrid = ({
       {!showLabels && habits.length > 0 && (
         <HabitLegend 
           habits={habits} 
-          getHabitColor={getHabitColor} 
         />
       )}
     </>
