@@ -23,7 +23,7 @@ const HabitGrid = ({
 }: HabitGridProps) => {
   return (
     <>
-      <div className="flex flex-col gap-3 max-w-4xl mx-auto py-4">
+      <div className="flex flex-col gap-4 max-w-4xl mx-auto py-4">
         {habits.map((habit) => (
           <HabitItem
             key={habit.id}
@@ -38,9 +38,7 @@ const HabitGrid = ({
       </div>
 
       {!showLabels && habits.length > 0 && (
-        <HabitLegend 
-          habits={habits} 
-        />
+        <HabitLegend habits={habits} />
       )}
     </>
   );

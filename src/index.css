@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
+    --background: 0 0% 100%;
     --foreground: 220 14% 20%;
 
     --card: 0 0% 100%;
@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 14% 20%;
 
-    --primary: 220 70% 50%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 14% 96%;
@@ -31,9 +31,9 @@
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 220 70% 50%;
+    --ring: 221 83% 53%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -54,14 +54,25 @@
 
 /* Transition styles */
 .transition-simple {
-  transition: all 150ms ease-in-out;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Note card hover effect */
 .note-card {
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .note-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress bar animation */
+@keyframes progress-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.animate-progress {
+  animation: progress-fill 1s ease-out forwards;
 }

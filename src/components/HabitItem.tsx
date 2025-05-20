@@ -4,6 +4,7 @@ import { Habit, HabitShape } from '@/types/habit';
 import { cn } from '@/lib/utils';
 import { getHabitColor } from '@/utils/dateUtils';
 import { Trash2, CheckCircle2 } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 
 interface HabitItemProps {
   habit: Habit;
@@ -25,23 +26,24 @@ const HabitItem = ({
   const habitColor = getHabitColor(habit);
   
   return (
-    <div 
+    <Card 
       className={cn(
-        "w-full border border-gray-200 rounded-md p-4 transition-all bg-white shadow-sm hover:shadow-md",
+        "w-full transition-all duration-200 note-card",
         isCompleted && "bg-gray-50"
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
           <button
             onClick={onClick}
             className={cn(
-              "flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-md border",
-              isCompleted ? "border-transparent bg-black text-white" : "border-black"
+              "flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-md transition-colors duration-200",
+              isCompleted ? "bg-black text-white" : "bg-transparent border"
             )}
             style={{
               backgroundColor: isCompleted ? habitColor : 'transparent',
-              borderColor: habitColor
+              borderColor: habitColor,
+              borderWidth: '1.5px'
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
@@ -72,7 +74,7 @@ const HabitItem = ({
           <Trash2 size={18} />
         </button>
       </div>
-    </div>
+    </Card>
   );
 };
 
