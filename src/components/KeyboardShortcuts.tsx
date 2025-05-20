@@ -6,13 +6,8 @@ interface KeyboardShortcutsProps {
 }
 
 const KeyboardShortcuts = ({ zenMode }: KeyboardShortcutsProps) => {
-  if (zenMode) return null;
-  
-  return (
-    <footer className="fixed bottom-4 w-full text-center text-xs opacity-50">
-      Press 'Z' for Zen Mode • Press 'S' to change shape • Press 'V' to toggle view
-    </footer>
-  );
+  // We're removing the footer element completely
+  return null;
 };
 
 export default KeyboardShortcuts;
