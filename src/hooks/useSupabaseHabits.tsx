@@ -50,28 +50,34 @@ export const useSupabaseHabits = () => {
         if (data) {
           setMetrics(data || []);
           
-          // Calculate streak and average completion
-          let currentStreak = 0;
-          let completionSum = 0;
-          let completionCount = 0;
-          
-          data.forEach(metric => {
-            completionSum += metric.completion_percentage || 0;
-            completionCount++;
+          // Find today's entry or most recent entry for streak
+          if (data.length > 0) {
+            const today = new Date().toISOString().split('T')[0];
+            const todayMetric = data.find(metric => metric.date === today);
             
-            if (metric.completion_percentage >= 100) {
-              currentStreak++;
+            if (todayMetric && todayMetric.streak) {
+              // Use the streak directly from today's entry
+              setStreak(todayMetric.streak);
             } else {
-              // Stop counting streak once broken
-              if (currentStreak === 0) {
-                currentStreak = 0;
+              // Calculate streak from consecutive days with 100% completion
+              let currentStreak = 0;
+              for (const metric of data) {
+                if (metric.completion_percentage >= 100) {
+                  currentStreak++;
+                } else {
+                  break; // Stop counting once we find a day below 100%
+                }
               }
+              setStreak(currentStreak);
             }
-          });
-          
-          setStreak(currentStreak);
-          setAverageCompletion(completionCount > 0 ? 
-            Math.round(completionSum / completionCount) : 0);
+            
+            // Calculate average completion
+            const completionSum = data.reduce((sum, metric) => sum + (metric.completion_percentage || 0), 0);
+            setAverageCompletion(data.length > 0 ? Math.round(completionSum / data.length) : 0);
+          } else {
+            setStreak(0);
+            setAverageCompletion(0);
+          }
         }
       } catch (error) {
         console.error("Error fetching metrics:", error);
