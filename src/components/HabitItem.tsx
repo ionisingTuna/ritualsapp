@@ -51,10 +51,10 @@ const HabitItem = ({
             className={cn(
               "flex-shrink-0 w-10 h-10 flex items-center justify-center transition-all duration-300",
               shape === 'circle' ? "rounded-full" : "rounded-md",
-              isCompleted ? "neon-glow" : "border-2 border-neon-orange"
+              isCompleted ? "neon-glow" : "border-2 border-neon-orange/70"
             )}
             style={{
-              backgroundColor: isCompleted ? '#FF5F1F' : 'transparent',
+              backgroundColor: isCompleted ? '#FF8C5A' : 'transparent',
             }}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
@@ -64,7 +64,7 @@ const HabitItem = ({
           <div className="flex flex-col">
             <h3 className={cn(
               "font-medium text-base transition-all duration-300",
-              isCompleted ? "line-through text-neon-orange/70" : "text-neon-orange"
+              isCompleted ? "line-through text-neon-orange/60" : "text-neon-orange"
             )}>
               {habit.label}
             </h3>
@@ -72,7 +72,7 @@ const HabitItem = ({
             {showLabels && (
               <p className={cn(
                 "text-sm mt-1.5",
-                isCompleted ? "text-neon-orange/50" : "text-neon-orange/80"
+                isCompleted ? "text-neon-orange/40" : "text-neon-orange/70"
               )}>
                 {habit.frequency.target}x/{habit.frequency.period}
               </p>
@@ -84,7 +84,7 @@ const HabitItem = ({
           onClick={onDelete}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="text-neon-orange/70 hover:text-neon-orange transition-colors p-2.5 rounded-full hover:bg-neon-orange/10 z-10 opacity-70 group-hover:opacity-100"
+          className="text-neon-orange/60 hover:text-neon-orange transition-colors p-2.5 rounded-full hover:bg-neon-orange/10 z-10 opacity-70 group-hover:opacity-100"
           aria-label={`Delete ${habit.label}`}
         >
           <Trash2 size={18} />

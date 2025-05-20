@@ -5,33 +5,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;
-    --foreground: 30 100% 55%;
+    --background: 0 0% 10%;
+    --foreground: 24 80% 65%;
 
-    --card: 0 0% 10%;
-    --card-foreground: 30 100% 60%;
+    --card: 0 0% 13%;
+    --card-foreground: 24 80% 65%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 30 100% 60%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 24 80% 65%;
 
-    --primary: 24 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 24 80% 65%;
+    --primary-foreground: 0 0% 98%;
 
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 15%;
-    --muted-foreground: 24 10% 70%;
+    --muted-foreground: 24 20% 75%;
 
-    --accent: 24 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 24 80% 65%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 65%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 3.7% 15.9%;
+    --border: 240 3.7% 25%;
     --input: 0 0% 20%;
-    --ring: 24 100% 50%;
+    --ring: 24 80% 65%;
 
     --radius: 0.75rem;
   }
@@ -71,14 +71,14 @@
 /* Note card hover effect */
 .note-card {
   transition: transform 250ms ease-out, box-shadow 250ms ease-out;
-  border: 1px solid rgba(255, 95, 31, 0.1);
+  border: 1px solid rgba(255, 140, 90, 0.1);
   will-change: transform, box-shadow;
 }
 
 .note-card:hover {
   transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 12px 28px -5px rgba(255, 95, 31, 0.15), 0 10px 10px -6px rgba(255, 95, 31, 0.1);
-  border-color: rgba(255, 95, 31, 0.3);
+  box-shadow: 0 12px 28px -5px rgba(255, 140, 90, 0.15), 0 10px 10px -6px rgba(255, 140, 90, 0.1);
+  border-color: rgba(255, 140, 90, 0.3);
 }
 
 /* Progress bar animation */
@@ -116,10 +116,10 @@
 /* Glow animation */
 @keyframes glow {
   0% {
-    box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+    box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
   }
   100% {
-    box-shadow: 0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7);
+    box-shadow: 0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5);
   }
 }
 
@@ -128,13 +128,13 @@
 }
 
 .neon-text {
-  color: #FF5F1F;
-  text-shadow: 0 0 5px rgba(255, 95, 31, 0.7), 0 0 10px rgba(255, 95, 31, 0.5);
+  color: #FF8C5A;
+  text-shadow: 0 0 3px rgba(255, 140, 90, 0.5), 0 0 7px rgba(255, 140, 90, 0.3);
 }
 
 .neon-border {
-  border-color: #FF5F1F;
-  box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+  border-color: #FF8C5A;
+  box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
 }
 
 /* Button hover effects */
@@ -154,7 +154,7 @@ button {
 .scroll-container {
   @apply overflow-auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 95, 31, 0.4) rgba(0, 0, 0, 0.1);
+  scrollbar-color: rgba(255, 140, 90, 0.3) rgba(0, 0, 0, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -167,7 +167,7 @@ button {
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 95, 31, 0.4);
+  background-color: rgba(255, 140, 90, 0.3);
   border-radius: 3px;
 }
 
@@ -190,22 +190,22 @@ button {
 
 /* Modern UI classes */
 .glass-card {
-  background: rgba(18, 18, 18, 0.7);
+  background: rgba(26, 26, 26, 0.7);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 95, 31, 0.1);
+  border: 1px solid rgba(255, 140, 90, 0.1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .neon-button {
-  background: #121212;
-  color: #FF5F1F;
-  border: 1px solid #FF5F1F;
-  box-shadow: 0 0 5px rgba(255, 95, 31, 0.7);
+  background: #1A1A1A;
+  color: #FF8C5A;
+  border: 1px solid #FF8C5A;
+  box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
   transition: all 0.3s ease;
 }
 
 .neon-button:hover {
-  background: #FF5F1F;
-  color: #121212;
-  box-shadow: 0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7);
+  background: #FF8C5A;
+  color: #1A1A1A;
+  box-shadow: 0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5);
 }

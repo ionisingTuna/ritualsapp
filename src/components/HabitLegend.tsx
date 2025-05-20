@@ -13,10 +13,10 @@ const HabitLegend = ({ habits }: HabitLegendProps) => {
   if (habits.length === 0) return null;
 
   return (
-    <div className="fixed top-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-lg border border-gray-200 shadow-md max-w-[280px] max-h-[50vh] z-20">
+    <div className="fixed top-6 left-6 bg-deep-black/90 backdrop-blur-sm p-4 rounded-lg border border-neon-orange/30 shadow-lg max-w-[280px] max-h-[50vh] z-20">
       <div className="flex items-center gap-3 mb-3">
-        <Info size={16} className="text-gray-500" />
-        <h2 className="text-sm uppercase font-semibold">Habit Legend</h2>
+        <Info size={16} className="text-neon-orange/70" />
+        <h2 className="text-sm uppercase font-semibold text-neon-orange">Habit Legend</h2>
       </div>
       <ScrollArea className="pr-3 max-h-[40vh]">
         <ul className="space-y-3">
@@ -26,7 +26,7 @@ const HabitLegend = ({ habits }: HabitLegendProps) => {
                 className="block w-4 h-4 rounded-full flex-shrink-0" 
                 style={{backgroundColor: getHabitColor(habit)}}
               />
-              <span className="text-sm truncate">{habit.label}</span>
+              <span className="text-sm text-neon-orange/80 truncate">{habit.label}</span>
             </li>
           ))}
         </ul>

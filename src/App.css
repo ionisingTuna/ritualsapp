@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-  color: #FF5F1F;
+  color: #FF8C5A; /* Softened orange color */
 }
 
 .logo {
@@ -14,10 +14,10 @@
   transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #FF5F1F);
+  filter: drop-shadow(0 0 2em #FF8C5A);
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #FF5F1F);
+  filter: drop-shadow(0 0 2em #FF8C5A);
 }
 
 @keyframes logo-spin {
@@ -37,12 +37,12 @@
 
 .card {
   padding: 2em;
-  background-color: #121212;
-  border: 1px solid #FF5F1F;
+  background-color: #1A1A1A; /* Slightly lighter black */
+  border: 1px solid #FF8C5A;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(255, 95, 31, 0.5);
+  box-shadow: 0 0 8px rgba(255, 140, 90, 0.4); /* Less intense shadow */
 }
 
 .read-the-docs {
-  color: #FF5F1F;
+  color: #FF8C5A;
 }

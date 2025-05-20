@@ -53,10 +53,10 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Custom colors for the orange/black/neon theme
-				"neon-orange": "#FF5F1F",
-				"deep-black": "#121212",
-				"neon-accent": "#00FFAA",
+				// Updated colors for a softer neon orange theme
+				"neon-orange": "#FF8C5A", // Softer orange
+				"deep-black": "#1A1A1A", // Slightly lighter black
+				"neon-accent": "#5AEDC8", // Softer accent color
 			},
 			fontFamily: {
 				sans: ["Inter", "system-ui", "sans-serif"],
@@ -99,17 +99,17 @@ export default {
 				},
 				"glow": {
 					"0%": { 
-						textShadow: "0 0 5px rgba(255, 95, 31, 0.7), 0 0 10px rgba(255, 95, 31, 0.5)",
-						boxShadow: "0 0 5px rgba(255, 95, 31, 0.7)" 
+						textShadow: "0 0 3px rgba(255, 140, 90, 0.5), 0 0 7px rgba(255, 140, 90, 0.3)",
+						boxShadow: "0 0 3px rgba(255, 140, 90, 0.5)" 
 					},
 					"100%": { 
-						textShadow: "0 0 15px rgba(255, 95, 31, 0.9), 0 0 20px rgba(255, 95, 31, 0.7)",
-						boxShadow: "0 0 15px rgba(255, 95, 31, 0.9)" 
+						textShadow: "0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5)",
+						boxShadow: "0 0 10px rgba(255, 140, 90, 0.7)" 
 					},
 				},
 			},
 			backgroundImage: {
-				"gradient-neon": "linear-gradient(to right, #FF5F1F, #FF8C00)",
+				"gradient-neon": "linear-gradient(to right, #FF8C5A, #FFA07A)",
 			},
 		}
 	},

@@ -15,10 +15,10 @@ interface ViewToggleProps {
 const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
   return (
     <motion.div 
-      className={`fixed bottom-8 ${zenMode ? 'right-28' : 'right-28'} shadow-lg rounded-full overflow-hidden bg-deep-black border border-neon-orange`}
+      className={`fixed bottom-8 ${zenMode ? 'right-28' : 'right-28'} shadow-lg rounded-full overflow-hidden bg-deep-black border border-neon-orange/70`}
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      whileHover={{ boxShadow: "0 0 15px rgba(255, 95, 31, 0.7)" }}
+      whileHover={{ boxShadow: "0 0 12px rgba(255, 140, 90, 0.5)" }}
       transition={{ delay: 0.2, duration: 0.4 }}
     >
       <div className="flex">
