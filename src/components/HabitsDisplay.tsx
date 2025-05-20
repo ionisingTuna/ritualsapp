@@ -32,7 +32,7 @@ const HabitsDisplay = ({
   onDeleteHabit
 }: HabitsDisplayProps) => {
   return (
-    <>
+    <div className="w-full max-w-4xl mx-auto">
       {habits.length > 0 ? (
         <>
           <ProgressIndicator 
@@ -41,27 +41,29 @@ const HabitsDisplay = ({
             showLabels={!zenMode}
           />
 
-          {viewMode === 'grid' ? (
-            <HabitGrid 
-              habits={habits}
-              completionStatus={completionStatus}
-              shape={habitShape}
-              showLabels={!zenMode}
-              onToggleHabit={onToggleHabit}
-              onDeleteHabit={onDeleteHabit}
-            />
-          ) : (
-            <HabitHistory 
-              habits={habits}
-              onToggleHabit={onToggleHabitForDate}
-              showLabels={!zenMode}
-            />
-          )}
+          <div className="mt-8">
+            {viewMode === 'grid' ? (
+              <HabitGrid 
+                habits={habits}
+                completionStatus={completionStatus}
+                shape={habitShape}
+                showLabels={!zenMode}
+                onToggleHabit={onToggleHabit}
+                onDeleteHabit={onDeleteHabit}
+              />
+            ) : (
+              <HabitHistory 
+                habits={habits}
+                onToggleHabit={onToggleHabitForDate}
+                showLabels={!zenMode}
+              />
+            )}
+          </div>
         </>
       ) : (
         <EmptyState zenMode={zenMode} viewMode={viewMode} />
       )}
-    </>
+    </div>
   );
 };
 
