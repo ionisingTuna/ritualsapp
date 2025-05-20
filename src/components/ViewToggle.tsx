@@ -15,10 +15,10 @@ interface ViewToggleProps {
 const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
   return (
     <motion.div 
-      className={`fixed bottom-8 ${zenMode ? 'right-28' : 'right-28'} shadow-lg rounded-full overflow-hidden bg-deep-black border border-neon-orange/70`}
+      className="fixed bottom-8 right-28 shadow-sm rounded-full overflow-hidden bg-deep-black border border-neon-orange/40"
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      whileHover={{ boxShadow: "0 0 12px rgba(255, 140, 90, 0.5)" }}
+      whileHover={{ boxShadow: "0 0 8px rgba(255, 140, 90, 0.3)" }}
       transition={{ delay: 0.2, duration: 0.4 }}
     >
       <div className="flex">
@@ -26,30 +26,30 @@ const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
           variant="ghost"
           size="sm"
           onClick={() => onToggle('grid')}
-          className={`px-4 py-2.5 h-auto rounded-full flex items-center gap-2 transition-all duration-300 ${
+          className={`px-3 py-2 h-8 rounded-full flex items-center gap-1.5 transition-all duration-300 ${
             viewMode === 'grid' 
-              ? 'bg-neon-orange text-deep-black' 
-              : 'bg-transparent text-neon-orange hover:bg-neon-orange/20'
+              ? 'bg-neon-orange/80 text-deep-black' 
+              : 'bg-transparent text-neon-orange/80 hover:bg-neon-orange/10'
           }`}
           aria-label="Habits view"
           title="Habits view"
         >
-          <Grid2X2 size={16} />
+          <Grid2X2 size={14} />
           <span className="text-xs font-medium">Habits</span>
         </Button>
         <Button
           variant="ghost"
           size="sm"
           onClick={() => onToggle('history')}
-          className={`px-4 py-2.5 h-auto rounded-full flex items-center gap-2 transition-all duration-300 ${
+          className={`px-3 py-2 h-8 rounded-full flex items-center gap-1.5 transition-all duration-300 ${
             viewMode === 'history' 
-              ? 'bg-neon-orange text-deep-black' 
-              : 'bg-transparent text-neon-orange hover:bg-neon-orange/20'
+              ? 'bg-neon-orange/80 text-deep-black' 
+              : 'bg-transparent text-neon-orange/80 hover:bg-neon-orange/10'
           }`}
           aria-label="History view"
           title="History view"
         >
-          <Calendar size={16} />
+          <Calendar size={14} />
           <span className="text-xs font-medium">History</span>
         </Button>
       </div>

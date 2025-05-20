@@ -122,8 +122,10 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center p-6 md:p-10">
-      <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase my-10"}>
+    <div className="min-h-screen bg-gradient-to-b from-black to-deep-black text-neon-orange/90 flex flex-col items-center justify-center p-6 md:p-10 relative">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,140,90,0.03)_0,transparent_70%)] pointer-events-none"></div>
+      
+      <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase my-10 tracking-wider text-neon-orange/90"}>
         Ritual Grid
       </h1>
 

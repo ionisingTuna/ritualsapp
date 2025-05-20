@@ -35,8 +35,8 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
       {!isFormVisible ? (
         <motion.button
           onClick={() => setIsFormVisible(true)}
-          className="w-full border-2 border-neon-orange/70 p-4 bg-deep-black hover:bg-neon-orange hover:text-deep-black text-neon-orange transition-all duration-300 rounded-lg text-center flex items-center justify-center gap-2"
-          whileHover={{ boxShadow: "0 0 12px rgba(255, 140, 90, 0.4)" }}
+          className="w-full border border-neon-orange/50 p-4 bg-deep-black hover:bg-neon-orange/10 text-neon-orange transition-all duration-300 rounded-lg text-center flex items-center justify-center gap-2 shadow-sm"
+          whileHover={{ scale: 1.02, boxShadow: "0 0 8px rgba(255, 140, 90, 0.3)" }}
         >
           <Plus size={18} />
           <span className="font-medium">Add New Habit</span>
@@ -44,7 +44,7 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
       ) : (
         <motion.form 
           onSubmit={handleSubmit} 
-          className="space-y-4 border-2 border-neon-orange/70 p-6 rounded-lg bg-deep-black shadow-lg"
+          className="space-y-4 border border-neon-orange/50 p-6 rounded-lg bg-deep-black shadow-md"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
@@ -56,7 +56,7 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
               onChange={(e) => setLabel(e.target.value.substring(0, 12))}
               placeholder="Habit name (max 12 chars)"
               maxLength={12}
-              className="w-full border-b-2 border-neon-orange/50 py-2 px-0 bg-transparent font-medium focus:outline-none focus:border-neon-orange/90 text-neon-orange placeholder-neon-orange/40"
+              className="w-full border-b border-neon-orange/40 py-2 px-0 bg-transparent font-medium focus:outline-none focus:border-neon-orange/70 text-neon-orange placeholder-neon-orange/40"
               autoFocus
             />
           </div>
@@ -67,13 +67,13 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
               value={target}
               onChange={(e) => setTarget(Math.max(1, parseInt(e.target.value) || 1))}
               min="1"
-              className="w-12 border-b-2 border-neon-orange/50 p-2 bg-transparent font-mono focus:outline-none text-center text-neon-orange"
+              className="w-12 border-b border-neon-orange/40 p-2 bg-transparent font-mono focus:outline-none text-center text-neon-orange"
             />
-            <span className="text-sm text-neon-orange">×</span>
+            <span className="text-sm text-neon-orange/80">×</span>
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value as 'day' | 'week' | 'month')}
-              className="border-b-2 border-neon-orange/50 p-2 bg-transparent font-medium focus:outline-none text-neon-orange"
+              className="border-b border-neon-orange/40 p-2 bg-transparent font-medium focus:outline-none text-neon-orange"
             >
               <option value="day" className="bg-deep-black">Day</option>
               <option value="week" className="bg-deep-black">Week</option>
@@ -86,13 +86,13 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
               type="button"
               variant="outline"
               onClick={() => setIsFormVisible(false)}
-              className="flex-1 border-neon-orange/70 text-neon-orange hover:bg-neon-orange/20"
+              className="flex-1 border-neon-orange/40 text-neon-orange hover:bg-neon-orange/10"
             >
               Cancel
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-neon-orange text-deep-black hover:bg-neon-orange/90"
+              className="flex-1 bg-neon-orange/80 text-deep-black hover:bg-neon-orange/90"
             >
               Add
             </Button>

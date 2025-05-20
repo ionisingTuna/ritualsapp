@@ -14,12 +14,12 @@ const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
     <motion.button
       onClick={onToggle}
       className={cn(
-        "fixed bottom-8 right-8 w-14 h-14 rounded-full border shadow-lg flex items-center justify-center transition-all duration-300",
+        "fixed bottom-8 right-8 w-12 h-12 rounded-full border shadow-sm flex items-center justify-center transition-all duration-300",
         zenMode 
-          ? "bg-neon-orange text-deep-black border-neon-orange/70 hover:bg-deep-black hover:text-neon-orange" 
-          : "bg-deep-black text-neon-orange border-neon-orange/70 hover:bg-neon-orange hover:text-deep-black"
+          ? "bg-neon-orange/80 text-deep-black border-neon-orange/50 hover:bg-deep-black hover:text-neon-orange/90" 
+          : "bg-deep-black text-neon-orange/90 border-neon-orange/40 hover:bg-neon-orange/10"
       )}
-      whileHover={{ scale: 1.05, boxShadow: "0 0 10px rgba(255, 140, 90, 0.5)" }}
+      whileHover={{ scale: 1.05, boxShadow: "0 0 8px rgba(255, 140, 90, 0.3)" }}
       whileTap={{ scale: 0.95 }}
       aria-label={zenMode ? 'Disable zen mode' : 'Enable zen mode'}
       initial={{ y: 20, opacity: 0 }}
@@ -27,9 +27,9 @@ const ZenModeToggle = ({ zenMode, onToggle }: ZenModeToggleProps) => {
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
       {zenMode ? (
-        <Eye size={20} className="opacity-90" />
+        <Eye size={18} className="opacity-90" />
       ) : (
-        <EyeOff size={20} className="opacity-90" />
+        <EyeOff size={18} className="opacity-90" />
       )}
     </motion.button>
   );
