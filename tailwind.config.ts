@@ -53,10 +53,12 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Updated colors for a softer neon orange theme
-				"neon-orange": "#FF8C5A", // Softer orange
-				"deep-black": "#1A1A1A", // Slightly lighter black
-				"neon-accent": "#5AEDC8", // Softer accent color
+				// Standardized color palette
+				"neon-orange": "#FF7A45", // Standard orange
+				"deep-black": "#121212", // Standard dark background
+				"light-orange": "#FFA375", // Lighter orange for hover states
+				"dark-orange": "#E05A20", // Darker orange for active states
+				"subtle-gray": "#2A2A2A", // Subtle gray for UI elements
 			},
 			fontFamily: {
 				sans: ["Inter", "system-ui", "sans-serif"],
@@ -99,17 +101,17 @@ export default {
 				},
 				"glow": {
 					"0%": { 
-						textShadow: "0 0 3px rgba(255, 140, 90, 0.5), 0 0 7px rgba(255, 140, 90, 0.3)",
-						boxShadow: "0 0 3px rgba(255, 140, 90, 0.5)" 
+						textShadow: "0 0 3px rgba(255, 122, 69, 0.3), 0 0 5px rgba(255, 122, 69, 0.2)",
+						boxShadow: "0 0 3px rgba(255, 122, 69, 0.3)" 
 					},
 					"100%": { 
-						textShadow: "0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5)",
-						boxShadow: "0 0 10px rgba(255, 140, 90, 0.7)" 
+						textShadow: "0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3)",
+						boxShadow: "0 0 6px rgba(255, 122, 69, 0.4)" 
 					},
 				},
 			},
 			backgroundImage: {
-				"gradient-neon": "linear-gradient(to right, #FF8C5A, #FFA07A)",
+				"gradient-primary": "linear-gradient(to right, #FF7A45, #FFA375)",
 			},
 		}
 	},

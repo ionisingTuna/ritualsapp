@@ -122,10 +122,10 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black to-deep-black text-neon-orange/90 flex flex-col items-center justify-center p-6 md:p-10 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,140,90,0.03)_0,transparent_70%)] pointer-events-none"></div>
+    <div className="min-h-screen bg-gradient-to-b from-deep-black to-subtle-gray/50 text-foreground flex flex-col items-center justify-center p-5 md:p-8 relative">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,122,69,0.02)_0,transparent_70%)] pointer-events-none"></div>
       
-      <h1 className={zenMode ? "sr-only" : "text-2xl font-mono uppercase my-10 tracking-wider text-neon-orange/90"}>
+      <h1 className={zenMode ? "sr-only" : "text-xl font-mono uppercase my-8 tracking-wider text-neon-orange/90"}>
         Ritual Grid
       </h1>
 
@@ -150,7 +150,7 @@ const Index = () => {
       />
 
       {!zenMode && viewMode === 'grid' && (
-        <div className="mt-6 mb-20">
+        <div className="mt-6 mb-16">
           <HabitForm onAddHabit={handleAddHabit} />
         </div>
       )}
@@ -173,7 +173,7 @@ const Index = () => {
       />
       
       {!zenMode && (
-        <div className="mt-6 mb-28">
+        <div className="mt-6 mb-24">
           <ImportExport 
             onImport={importHabits} 
             onExport={exportHabits} 

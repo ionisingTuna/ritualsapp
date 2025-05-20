@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-  color: rgba(255, 140, 90, 0.9); /* Slightly transparent orange for better readability */
+  color: rgba(255, 122, 69, 0.9); /* Standardized orange with better readability */
 }
 
 .logo {
@@ -14,10 +14,10 @@
   transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em rgba(255, 140, 90, 0.6));
+  filter: drop-shadow(0 0 1em rgba(255, 122, 69, 0.5));
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em rgba(255, 140, 90, 0.6));
+  filter: drop-shadow(0 0 1em rgba(255, 122, 69, 0.5));
 }
 
 @keyframes logo-spin {
@@ -38,11 +38,11 @@
 .card {
   padding: 2em;
   background-color: #1A1A1A; /* Slightly lighter black */
-  border: 1px solid rgba(255, 140, 90, 0.3);
+  border: 1px solid rgba(255, 122, 69, 0.2);
   border-radius: 8px;
-  box-shadow: 0 0 6px rgba(255, 140, 90, 0.2); /* Softer shadow */
+  box-shadow: 0 0 4px rgba(255, 122, 69, 0.15); /* Subtle shadow */
 }
 
 .read-the-docs {
-  color: rgba(255, 140, 90, 0.8);
+  color: rgba(255, 122, 69, 0.7);
 }

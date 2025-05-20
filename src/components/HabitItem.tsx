@@ -30,11 +30,11 @@ const HabitItem = ({
     <Card 
       className={cn(
         "w-full transition-all duration-300 ease-in-out",
-        isCompleted ? "bg-deep-black/70 border-neon-orange/30" : "bg-deep-black/90 border-neon-orange/15",
-        "shadow-sm hover:shadow-md group hover:border-neon-orange/50"
+        isCompleted ? "bg-subtle-gray/80 border-neon-orange/20" : "bg-deep-black border-neon-orange/10",
+        "shadow-sm hover:shadow-md group"
       )}
     >
-      <div className="flex items-center justify-between p-5 relative overflow-hidden">
+      <div className="flex items-center justify-between p-4 relative overflow-hidden">
         {/* Subtle background indicator */}
         {isCompleted && (
           <div 
@@ -43,34 +43,34 @@ const HabitItem = ({
           />
         )}
         
-        <div className="flex items-center gap-5 z-10">
+        <div className="flex items-center gap-4 z-10">
           <motion.button
             onClick={onClick}
-            whileTap={{ scale: 0.85 }}
-            whileHover={{ scale: 1.05, boxShadow: "0 0 5px rgba(255, 140, 90, 0.3)" }}
+            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.05 }}
             className={cn(
-              "flex-shrink-0 w-10 h-10 flex items-center justify-center transition-all duration-300",
+              "flex-shrink-0 w-9 h-9 flex items-center justify-center transition-all duration-300",
               shape === 'circle' ? "rounded-full" : "rounded-md",
               isCompleted 
-                ? "bg-neon-orange/90 shadow-sm" 
-                : "border border-neon-orange/50 hover:border-neon-orange/80"
+                ? "bg-neon-orange shadow-sm" 
+                : "border border-neon-orange/30 hover:border-neon-orange/60"
             )}
             aria-label={`Mark ${habit.label} as ${isCompleted ? 'incomplete' : 'complete'}`}
           >
-            {isCompleted && <Check size={18} className="text-deep-black" />}
+            {isCompleted && <Check size={16} className="text-deep-black" />}
           </motion.button>
           
-          <div className="flex flex-col">
+          <div className="flex flex-col items-start">
             <h3 className={cn(
               "font-medium text-base transition-all duration-300",
-              isCompleted ? "line-through text-neon-orange/70" : "text-neon-orange/90"
+              isCompleted ? "line-through text-neon-orange/60" : "text-neon-orange/90"
             )}>
               {habit.label}
             </h3>
             
             {showLabels && (
               <p className={cn(
-                "text-sm mt-1",
+                "text-xs mt-1",
                 isCompleted ? "text-neon-orange/40" : "text-neon-orange/60"
               )}>
                 {habit.frequency.target}x/{habit.frequency.period}
@@ -81,12 +81,12 @@ const HabitItem = ({
         
         <motion.button 
           onClick={onDelete}
-          whileHover={{ scale: 1.1, backgroundColor: 'rgba(255, 140, 90, 0.15)' }}
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="text-neon-orange/50 hover:text-neon-orange/80 transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
+          className="text-neon-orange/40 hover:text-neon-orange/80 transition-colors p-2 rounded-full z-10 opacity-50 group-hover:opacity-90"
           aria-label={`Delete ${habit.label}`}
         >
-          <Trash2 size={18} />
+          <Trash2 size={16} />
         </motion.button>
       </div>
     </Card>

@@ -5,35 +5,35 @@
 
 @layer base {
   :root {
-    --background: 0 0% 10%;
-    --foreground: 24 80% 65%;
+    --background: 20 14% 4%;
+    --foreground: 20 10% 90%;
 
-    --card: 0 0% 13%;
-    --card-foreground: 24 80% 65%;
+    --card: 20 14% 6%;
+    --card-foreground: 20 10% 90%;
 
-    --popover: 0 0% 13%;
-    --popover-foreground: 24 80% 65%;
+    --popover: 20 14% 6%;
+    --popover-foreground: 20 10% 90%;
 
-    --primary: 24 80% 65%;
+    --primary: 20 80% 60%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 24 20% 75%;
+    --muted: 20 10% 10%;
+    --muted-foreground: 20 6% 65%;
 
-    --accent: 24 80% 65%;
+    --accent: 20 70% 55%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 70% 65%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 3.7% 25%;
-    --input: 0 0% 20%;
-    --ring: 24 80% 65%;
+    --border: 240 3.7% 20%;
+    --input: 20 10% 16%;
+    --ring: 20 80% 60%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
   }
 }
 
@@ -71,14 +71,14 @@
 /* Note card hover effect */
 .note-card {
   transition: transform 250ms ease-out, box-shadow 250ms ease-out;
-  border: 1px solid rgba(255, 140, 90, 0.1);
+  border: 1px solid rgba(255, 122, 69, 0.1);
   will-change: transform, box-shadow;
 }
 
 .note-card:hover {
   transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 12px 28px -5px rgba(255, 140, 90, 0.15), 0 10px 10px -6px rgba(255, 140, 90, 0.1);
-  border-color: rgba(255, 140, 90, 0.3);
+  box-shadow: 0 8px 20px -5px rgba(255, 122, 69, 0.12), 0 8px 8px -6px rgba(255, 122, 69, 0.08);
+  border-color: rgba(255, 122, 69, 0.2);
 }
 
 /* Progress bar animation */
@@ -116,10 +116,10 @@
 /* Glow animation */
 @keyframes glow {
   0% {
-    box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
+    box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
   }
   100% {
-    box-shadow: 0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5);
+    box-shadow: 0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3);
   }
 }
 
@@ -128,13 +128,13 @@
 }
 
 .neon-text {
-  color: #FF8C5A;
-  text-shadow: 0 0 3px rgba(255, 140, 90, 0.5), 0 0 7px rgba(255, 140, 90, 0.3);
+  color: #FF7A45;
+  text-shadow: 0 0 2px rgba(255, 122, 69, 0.3), 0 0 4px rgba(255, 122, 69, 0.2);
 }
 
 .neon-border {
-  border-color: #FF8C5A;
-  box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
+  border-color: #FF7A45;
+  box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
 }
 
 /* Button hover effects */
@@ -154,7 +154,7 @@ button {
 .scroll-container {
   @apply overflow-auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 140, 90, 0.3) rgba(0, 0, 0, 0.1);
+  scrollbar-color: rgba(255, 122, 69, 0.3) rgba(18, 18, 18, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -163,11 +163,11 @@ button {
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(18, 18, 18, 0.1);
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 140, 90, 0.3);
+  background-color: rgba(255, 122, 69, 0.3);
   border-radius: 3px;
 }
 
@@ -190,22 +190,22 @@ button {
 
 /* Modern UI classes */
 .glass-card {
-  background: rgba(26, 26, 26, 0.7);
+  background: rgba(24, 24, 24, 0.7);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 140, 90, 0.1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 122, 69, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 .neon-button {
-  background: #1A1A1A;
-  color: #FF8C5A;
-  border: 1px solid #FF8C5A;
-  box-shadow: 0 0 3px rgba(255, 140, 90, 0.5);
+  background: #121212;
+  color: #FF7A45;
+  border: 1px solid #FF7A45;
+  box-shadow: 0 0 3px rgba(255, 122, 69, 0.3);
   transition: all 0.3s ease;
 }
 
 .neon-button:hover {
-  background: #FF8C5A;
-  color: #1A1A1A;
-  box-shadow: 0 0 10px rgba(255, 140, 90, 0.7), 0 0 15px rgba(255, 140, 90, 0.5);
+  background: #FF7A45;
+  color: #121212;
+  box-shadow: 0 0 6px rgba(255, 122, 69, 0.4), 0 0 10px rgba(255, 122, 69, 0.3);
 }

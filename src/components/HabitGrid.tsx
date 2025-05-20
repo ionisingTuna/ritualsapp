@@ -23,18 +23,18 @@ const HabitGrid = ({
   onDeleteHabit
 }: HabitGridProps) => {
   return (
-    <div className="space-y-10">
-      <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+    <div className="space-y-8">
+      <div className="flex flex-col gap-3 max-w-md mx-auto">
         <AnimatePresence mode="popLayout">
           {habits.map((habit, index) => (
             <motion.div
               key={habit.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
+              exit={{ opacity: 0, y: -15, transition: { duration: 0.2 } }}
               transition={{ 
                 duration: 0.4,
-                delay: index * 0.08,
+                delay: index * 0.06,
                 ease: [0.25, 0.1, 0.25, 1.0]
               }}
               layout
