@@ -13,26 +13,28 @@ interface ViewToggleProps {
 
 const ViewToggle = ({ viewMode, onToggle, zenMode }: ViewToggleProps) => {
   return (
-    <div className={`fixed bottom-4 ${zenMode ? 'right-4' : 'right-20'} flex space-x-2 shadow-md rounded-md overflow-hidden`}>
+    <div className={`fixed bottom-4 ${zenMode ? 'right-4' : 'right-20'} flex shadow-lg rounded-md overflow-hidden bg-white/80 backdrop-blur-sm border border-gray-200`}>
       <Button
-        variant={viewMode === 'grid' ? "default" : "outline"}
-        size="icon"
+        variant={viewMode === 'grid' ? "default" : "ghost"}
+        size="sm"
         onClick={() => onToggle('grid')}
-        className={`h-10 w-10 rounded-none`}
+        className={`px-3 py-2 h-auto rounded-none flex items-center gap-2`}
         aria-label="Grid view"
         title="Grid view"
       >
-        <Grid2X2 size={18} />
+        <Grid2X2 size={16} />
+        <span className={`text-xs font-medium ${viewMode === 'grid' ? '' : 'opacity-70'}`}>Grid</span>
       </Button>
       <Button
-        variant={viewMode === 'history' ? "default" : "outline"}
-        size="icon"
+        variant={viewMode === 'history' ? "default" : "ghost"}
+        size="sm"
         onClick={() => onToggle('history')}
-        className={`h-10 w-10 rounded-none`}
+        className={`px-3 py-2 h-auto rounded-none flex items-center gap-2`}
         aria-label="History view"
         title="History view"
       >
-        <Calendar size={18} />
+        <Calendar size={16} />
+        <span className={`text-xs font-medium ${viewMode === 'history' ? '' : 'opacity-70'}`}>History</span>
       </Button>
     </div>
   );

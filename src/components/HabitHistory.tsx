@@ -2,10 +2,10 @@
 import React, { useState } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Habit } from '@/types/habit';
-import { format, subDays, parseISO } from 'date-fns';
+import { format, subDays, parseISO, isSameDay } from 'date-fns';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 
 interface HabitHistoryProps {
   habits: Habit[];
@@ -26,7 +26,8 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
       dates.push({
         date: date,
         dateString: format(date, 'yyyy-MM-dd'),
-        display: format(date, isMobile ? 'MM/dd' : 'MMM dd')
+        display: format(date, isMobile ? 'MM/dd' : 'MMM dd'),
+        isToday: isSameDay(date, new Date())
       });
     }
     return dates.reverse(); // Reverse to show oldest to newest (left to right)
@@ -69,35 +70,40 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
 
   return (
     <div className="w-full max-w-4xl mx-auto mb-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold">Habit History</h2>
+      <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
+        <div className="flex items-center gap-2">
+          <Calendar size={20} className="text-gray-500" />
+          <h2 className="text-lg font-semibold">Habit History</h2>
+        </div>
         
-        <div className="flex items-center gap-2 mt-2 md:mt-0">
-          <div className="flex items-center mr-4">
+        <div className="flex flex-wrap items-center gap-4 mt-4 md:mt-0">
+          <div className="flex items-center gap-2 p-1.5 border rounded-md bg-gray-50">
             <Button 
-              variant="outline" 
+              variant="ghost" 
               size="sm"
-              onClick={() => setDaysToShow(prev => Math.max(7, prev - 7))}
-              className="px-2 h-8"
+              onClick={() => setDaysToShow(Math.max(7, daysToShow - 7))}
+              className="h-7 px-2 text-xs"
+              disabled={daysToShow <= 7}
             >
-              <span className="text-xs">-7</span>
+              -7
             </Button>
-            <span className="text-xs mx-2">{daysToShow} days</span>
+            <span className="text-xs font-medium px-1 min-w-[3rem] text-center">{daysToShow} days</span>
             <Button 
-              variant="outline" 
+              variant="ghost" 
               size="sm"
-              onClick={() => setDaysToShow(prev => Math.min(90, prev + 7))}
-              className="px-2 h-8"
+              onClick={() => setDaysToShow(Math.min(90, daysToShow + 7))}
+              className="h-7 px-2 text-xs"
+              disabled={daysToShow >= 90}
             >
-              <span className="text-xs">+7</span>
+              +7
             </Button>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
             <Button 
-              variant="outline" 
-              size="icon" 
-              className="h-8 w-8" 
+              variant="ghost" 
+              size="sm" 
+              className="h-7 w-7 p-0" 
               onClick={handlePrevPage}
               disabled={startIndex >= 365}
             >
@@ -106,19 +112,19 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
             
             {startIndex > 0 && (
               <Button 
-                variant="outline" 
+                variant="ghost" 
                 size="sm" 
-                className="h-8 px-2" 
+                className="h-7 px-2 text-xs" 
                 onClick={handleResetView}
               >
-                <span className="text-xs">Today</span>
+                Today
               </Button>
             )}
             
             <Button 
-              variant="outline" 
-              size="icon" 
-              className="h-8 w-8" 
+              variant="ghost" 
+              size="sm" 
+              className="h-7 w-7 p-0" 
               onClick={handleNextPage}
               disabled={startIndex === 0}
             >
@@ -128,15 +134,15 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
         </div>
       </div>
 
-      <ScrollArea className="w-full">
+      <ScrollArea className="w-full border rounded-lg bg-white shadow-sm">
         <div className="min-w-[640px]">
           {/* Header row with dates */}
-          <div className="flex border-b pb-2 mb-2">
-            <div className="min-w-[120px] md:min-w-[180px] p-2 font-medium text-xs">Habit</div>
+          <div className="flex border-b sticky top-0 z-10 bg-gray-50">
+            <div className="min-w-[160px] p-3 font-medium text-xs text-gray-500 border-r">Habit</div>
             {dates.map((date, index) => (
               <div 
                 key={date.dateString} 
-                className={`min-w-[40px] text-center text-xs ${date.dateString === format(new Date(), 'yyyy-MM-dd') ? 'font-bold bg-gray-100 rounded-t' : ''}`}
+                className={`min-w-[45px] text-center p-2 text-xs font-medium ${date.isToday ? 'bg-black text-white' : 'text-gray-700'} ${index < dates.length - 1 ? 'border-r' : ''}`}
               >
                 {date.display}
               </div>
@@ -144,34 +150,36 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
           </div>
           
           {/* Habits rows */}
-          {habits.map(habit => (
-            <div key={habit.id} className="flex border-b pb-2 mb-2 hover:bg-gray-50">
+          {habits.map((habit, habitIndex) => (
+            <div 
+              key={habit.id} 
+              className={`flex hover:bg-gray-50 ${habitIndex < habits.length - 1 ? 'border-b' : ''}`}
+            >
               <div 
-                className="min-w-[120px] md:min-w-[180px] p-2 font-mono text-xs flex items-center gap-2"
+                className="min-w-[160px] p-3 font-medium text-xs flex items-center gap-2 border-r bg-gray-50"
               >
                 <span 
-                  className="block w-3 h-3 rounded-full" 
+                  className="block w-3 h-3 rounded-full flex-shrink-0" 
                   style={{backgroundColor: getHabitColor(habit)}}
                 />
                 <span className="truncate">{habit.label}</span>
               </div>
               
-              {dates.map(date => {
+              {dates.map((date, dateIndex) => {
                 const isCompleted = habit.completed[date.dateString] || false;
-                const isToday = date.dateString === format(new Date(), 'yyyy-MM-dd');
                 
                 return (
                   <div
                     key={`${habit.id}-${date.dateString}`}
-                    className={`min-w-[40px] flex items-center justify-center ${isToday ? 'bg-gray-100' : ''}`}
+                    className={`min-w-[45px] flex items-center justify-center py-2 ${date.isToday ? 'bg-black/5' : ''} ${dateIndex < dates.length - 1 ? 'border-r' : ''}`}
                   >
                     <button
                       onClick={() => onToggleHabit(habit.id, date.dateString)}
-                      className="w-6 h-6 flex items-center justify-center"
+                      className={`w-6 h-6 flex items-center justify-center rounded-sm transition-all ${date.isToday ? 'scale-110' : ''} hover:bg-gray-100`}
                       aria-label={`${isCompleted ? 'Completed' : 'Not completed'}: ${habit.label} on ${date.display}`}
                     >
                       <div 
-                        className={`w-4 h-4 rounded-sm transition-colors ${isToday ? 'scale-110' : ''}`}
+                        className={`w-4 h-4 rounded-sm transition-colors`}
                         style={{
                           backgroundColor: isCompleted ? getHabitColor(habit) : 'transparent',
                           borderWidth: '1px',
@@ -186,8 +194,9 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
           ))}
 
           {habits.length === 0 && (
-            <div className="py-8 text-center text-gray-500">
-              No habits added yet. Add a habit to start tracking your progress.
+            <div className="py-12 text-center text-gray-500">
+              <p className="text-sm mb-2">No habits added yet</p>
+              <p className="text-xs text-gray-400">Add a habit to start tracking your progress</p>
             </div>
           )}
         </div>

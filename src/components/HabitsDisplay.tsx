@@ -41,7 +41,7 @@ const HabitsDisplay = ({
             showLabels={!zenMode}
           />
 
-          <div className="mt-8">
+          <div className={`mt-8 ${viewMode === 'history' ? 'pb-20' : ''}`}>
             {viewMode === 'grid' ? (
               <HabitGrid 
                 habits={habits}
