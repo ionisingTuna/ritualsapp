@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Habit } from '@/types/habit';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { generateDates, getHabitColor } from '@/utils/dateUtils';
@@ -17,10 +17,16 @@ interface HabitHistoryProps {
 const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, showLabels }) => {
   const [daysToShow, setDaysToShow] = useState(30);
   const [startIndex, setStartIndex] = useState(0);
+  const [refresh, setRefresh] = useState(0); // Added to force refresh
   const isMobile = useIsMobile();
   
   // Generate dates for the history view
   const dates = generateDates(daysToShow, startIndex, isMobile);
+  
+  // Force refresh when habits change
+  useEffect(() => {
+    setRefresh(prev => prev + 1);
+  }, [habits]);
   
   // Handle page navigation
   const handlePrevPage = () => {
@@ -44,12 +50,18 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
     });
   };
 
+  // Handle habit toggle with refresh
+  const handleToggleHabit = (habitId: string, date: string) => {
+    onToggleHabit(habitId, date);
+  };
+
   return (
     <motion.div 
       className="w-full max-w-4xl mx-auto mb-16"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
+      key={`history-container-${refresh}`}
     >
       <HistoryHeader>
         <HistoryControls 
@@ -66,11 +78,12 @@ const HabitHistory: React.FC<HabitHistoryProps> = ({ habits, onToggleHabit, show
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.5 }}
+        key={`history-table-container-${refresh}`}
       >
         <HistoryTable 
           habits={habits} 
           dates={dates} 
-          onToggleHabit={onToggleHabit}
+          onToggleHabit={handleToggleHabit}
           getHabitColor={getHabitColor}
         />
       </motion.div>

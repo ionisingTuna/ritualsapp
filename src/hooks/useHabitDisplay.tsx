@@ -23,6 +23,7 @@ export const useHabitDisplay = () => {
   const [currentStreak, setCurrentStreak] = useState<number>(0);
   const [today, setToday] = useState<string>(new Date().toDateString());
   const [showAddHabitForm, setShowAddHabitForm] = useState<boolean>(false);
+  const [lastHistoryUpdate, setLastHistoryUpdate] = useState<number>(Date.now());
 
   // Check for day change
   useEffect(() => {
@@ -64,6 +65,9 @@ export const useHabitDisplay = () => {
         setCurrentStreak(0);
       }
     }
+    
+    // Force history view to update when habits change
+    setLastHistoryUpdate(Date.now());
   }, [habits, getHabitStatus, streak]);
 
   // Handle toggling a habit - safely wrap with try/catch to prevent unhandled errors
@@ -71,6 +75,10 @@ export const useHabitDisplay = () => {
     try {
       console.log(`Handling toggle habit: ${habitId}`);
       toggleHabitCompletion(habitId)
+        .then(() => {
+          // Force update for history view after toggling
+          setLastHistoryUpdate(Date.now());
+        })
         .catch(error => {
           console.error("Error in handleToggleHabit:", error);
         });
@@ -84,6 +92,10 @@ export const useHabitDisplay = () => {
     try {
       console.log(`Handling toggle habit for date: ${habitId}, ${date}`);
       toggleHabitCompletionForDate(habitId, date)
+        .then(() => {
+          // Force update for history view after toggling
+          setLastHistoryUpdate(Date.now());
+        })
         .catch(error => {
           console.error("Error in handleToggleHabitForDate:", error);
         });
@@ -97,6 +109,10 @@ export const useHabitDisplay = () => {
     try {
       console.log(`Handling delete habit: ${habitId}`);
       deleteHabit(habitId)
+        .then(() => {
+          // Force update for history view after deleting
+          setLastHistoryUpdate(Date.now());
+        })
         .catch(error => {
           console.error("Error in handleDeleteHabit:", error);
         });
@@ -136,6 +152,11 @@ export const useHabitDisplay = () => {
     if (mode !== 'grid') {
       setShowAddHabitForm(false);
     }
+    
+    // When switching to history, ensure data is fresh
+    if (mode === 'history') {
+      setLastHistoryUpdate(Date.now());
+    }
   };
 
   return {
@@ -147,6 +168,7 @@ export const useHabitDisplay = () => {
     zenMode,
     viewMode,
     showAddHabitForm,
+    lastHistoryUpdate,
     setZenMode,
     setHabitShape,
     handleToggleHabit,

@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Habit } from '@/types/habit';
 import { format } from 'date-fns';
@@ -19,9 +19,17 @@ interface HistoryTableProps {
 }
 
 const HistoryTable = ({ habits, dates, onToggleHabit, getHabitColor }: HistoryTableProps) => {
+  // Track when data last updated to force re-renders
+  const [lastUpdate, setLastUpdate] = useState<number>(Date.now());
+
+  // Effect to refresh the component whenever habits data changes
+  useEffect(() => {
+    setLastUpdate(Date.now());
+  }, [habits, dates]);
+
   return (
     <ScrollArea className="w-full border rounded-lg bg-white shadow-sm">
-      <div className="min-w-[640px]">
+      <div className="min-w-[640px]" key={`history-table-${lastUpdate}`}>
         {/* Header row with dates */}
         <div className="flex border-b sticky top-0 z-10 bg-gray-50">
           <div className="min-w-[160px] p-3 font-medium text-xs text-gray-500 border-r">Habit</div>
@@ -38,7 +46,7 @@ const HistoryTable = ({ habits, dates, onToggleHabit, getHabitColor }: HistoryTa
         {/* Habits rows */}
         {habits.map((habit, habitIndex) => (
           <div 
-            key={habit.id} 
+            key={`${habit.id}-row-${lastUpdate}`} 
             className={`flex hover:bg-gray-50 ${habitIndex < habits.length - 1 ? 'border-b' : ''}`}
           >
             <div 
@@ -56,7 +64,7 @@ const HistoryTable = ({ habits, dates, onToggleHabit, getHabitColor }: HistoryTa
               
               return (
                 <div
-                  key={`${habit.id}-${date.dateString}`}
+                  key={`${habit.id}-${date.dateString}-${isCompleted ? 'completed' : 'incomplete'}`}
                   className={`min-w-[45px] flex items-center justify-center py-2 ${date.isToday ? 'bg-black/5' : ''} ${dateIndex < dates.length - 1 ? 'border-r' : ''}`}
                 >
                   <button
