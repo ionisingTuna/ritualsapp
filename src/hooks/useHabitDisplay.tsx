@@ -66,17 +66,17 @@ export const useHabitDisplay = () => {
     }
   }, [habits, getHabitStatus, streak]);
 
-  // Handle toggling a habit
+  // Handle toggling a habit - simplified direct function
   const handleToggleHabit = (habitId: string) => {
     toggleHabitCompletion(habitId);
   };
 
-  // Handle toggling a habit for a specific date
+  // Handle toggling a habit for a specific date - simplified direct function
   const handleToggleHabitForDate = (habitId: string, date: string) => {
     toggleHabitCompletionForDate(habitId, date);
   };
 
-  // Handle deleting a habit
+  // Handle deleting a habit - simplified direct function
   const handleDeleteHabit = (habitId: string) => {
     deleteHabit(habitId);
   };

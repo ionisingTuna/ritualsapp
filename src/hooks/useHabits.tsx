@@ -52,15 +52,37 @@ export const useHabits = () => {
   // Toggle completion status for a habit on the current day
   const toggleHabitCompletion = useCallback((habitId: string): void => {
     const today = getToday();
-    toggleHabitCompletionForDate(habitId, today);
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today}`);
+    
+    setHabits(prevHabits => 
+      prevHabits.map(habit => {
+        if (habit.id === habitId) {
+          const wasCompleted = habit.completed[today] || false;
+          console.log(`Habit "${habit.label}" was ${wasCompleted ? 'completed' : 'not completed'}, toggling to ${!wasCompleted}`);
+          
+          return {
+            ...habit,
+            completed: {
+              ...habit.completed,
+              [today]: !wasCompleted
+            }
+          };
+        }
+        return habit;
+      })
+    );
   }, []);
 
-  // Toggle completion status for a habit on a specific day
+  // Toggle completion status for a habit on a specific date
   const toggleHabitCompletionForDate = useCallback((habitId: string, date: string): void => {
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${date}`);
+    
     setHabits(prevHabits => 
       prevHabits.map(habit => {
         if (habit.id === habitId) {
           const wasCompleted = habit.completed[date] || false;
+          console.log(`Habit "${habit.label}" was ${wasCompleted ? 'completed' : 'not completed'} on ${date}, toggling to ${!wasCompleted}`);
+          
           return {
             ...habit,
             completed: {
@@ -76,7 +98,15 @@ export const useHabits = () => {
 
   // Delete a habit
   const deleteHabit = useCallback((habitId: string): void => {
-    setHabits(prevHabits => prevHabits.filter(habit => habit.id !== habitId));
+    console.log(`Deleting habit with ID: ${habitId}`);
+    
+    setHabits(prevHabits => {
+      const habitToDelete = prevHabits.find(h => h.id === habitId);
+      console.log(`Found habit to delete: ${habitToDelete?.label || 'unknown'}`);
+      
+      return prevHabits.filter(habit => habit.id !== habitId);
+    });
+    
     toast({
       title: "Habit deleted",
       description: "The habit has been removed"
@@ -89,7 +119,7 @@ export const useHabits = () => {
   }, [habits]);
 
   // Import habits from JSON
-  const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
+  const importHabits = useCallback((jsonData: string): boolean => {
     try {
       const importedHabits = JSON.parse(jsonData);
       if (Array.isArray(importedHabits) && importedHabits.every(h => 

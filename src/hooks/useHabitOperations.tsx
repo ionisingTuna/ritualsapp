@@ -52,6 +52,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
   // Toggle completion status for a habit on the current day
   const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
     const today = getToday();
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today}`);
     return toggleHabitCompletionForDate(habitId, today);
   }, []);
   
@@ -62,9 +63,14 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
     
     const habit = habits.find(h => h.id === habitId);
     
-    if (!habit) return;
+    if (!habit) {
+      console.error(`Habit with ID ${habitId} not found`);
+      setLoading(false);
+      return;
+    }
     
     const wasCompleted = habit.completed[date] || false;
+    console.log(`Toggling habit "${habit.label}" for ${date}: ${wasCompleted ? 'completed' : 'not completed'} -> ${!wasCompleted}`);
     
     try {
       if (wasCompleted) {
@@ -111,6 +117,8 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
   const deleteHabit = useCallback(async (habitId: string): Promise<void> => {
     if (!user) return;
     setLoading(true);
+    
+    console.log(`Deleting habit with ID: ${habitId}`);
     
     try {
       const { error } = await supabase
