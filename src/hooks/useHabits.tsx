@@ -55,9 +55,9 @@ export const useHabits = () => {
   }, []);
 
   // Toggle completion status for a habit on the current day
-  const toggleHabitCompletion = useCallback((habitId: string): void => {
+  const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
     const today = getToday();
-    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today}`);
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today} (local implementation)`);
     
     setHabits(prevHabits => 
       prevHabits.map(habit => {
@@ -76,11 +76,13 @@ export const useHabits = () => {
         return habit;
       })
     );
+    
+    return Promise.resolve();
   }, []);
 
   // Toggle completion status for a habit on a specific date
-  const toggleHabitCompletionForDate = useCallback((habitId: string, date: string): void => {
-    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${date}`);
+  const toggleHabitCompletionForDate = useCallback(async (habitId: string, date: string): Promise<void> => {
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${date} (local implementation)`);
     
     setHabits(prevHabits => 
       prevHabits.map(habit => {
@@ -99,11 +101,13 @@ export const useHabits = () => {
         return habit;
       })
     );
+    
+    return Promise.resolve();
   }, []);
 
   // Delete a habit
-  const deleteHabit = useCallback((habitId: string): void => {
-    console.log(`Deleting habit with ID: ${habitId}`);
+  const deleteHabit = useCallback(async (habitId: string): Promise<void> => {
+    console.log(`Deleting habit with ID: ${habitId} (local implementation)`);
     
     setHabits(prevHabits => {
       const habitToDelete = prevHabits.find(h => h.id === habitId);
@@ -116,6 +120,8 @@ export const useHabits = () => {
       title: "Habit deleted",
       description: "The habit has been removed"
     });
+    
+    return Promise.resolve();
   }, []);
   
   // Calculate habit status (completion rate and streak)

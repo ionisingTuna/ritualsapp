@@ -66,19 +66,43 @@ export const useHabitDisplay = () => {
     }
   }, [habits, getHabitStatus, streak]);
 
-  // Handle toggling a habit - simplified direct function
+  // Handle toggling a habit - safely wrap with try/catch to prevent unhandled errors
   const handleToggleHabit = (habitId: string) => {
-    toggleHabitCompletion(habitId);
+    try {
+      console.log(`Handling toggle habit: ${habitId}`);
+      toggleHabitCompletion(habitId)
+        .catch(error => {
+          console.error("Error in handleToggleHabit:", error);
+        });
+    } catch (error) {
+      console.error("Unexpected error in handleToggleHabit:", error);
+    }
   };
 
-  // Handle toggling a habit for a specific date - simplified direct function
+  // Handle toggling a habit for a specific date - safely wrap with try/catch
   const handleToggleHabitForDate = (habitId: string, date: string) => {
-    toggleHabitCompletionForDate(habitId, date);
+    try {
+      console.log(`Handling toggle habit for date: ${habitId}, ${date}`);
+      toggleHabitCompletionForDate(habitId, date)
+        .catch(error => {
+          console.error("Error in handleToggleHabitForDate:", error);
+        });
+    } catch (error) {
+      console.error("Unexpected error in handleToggleHabitForDate:", error);
+    }
   };
 
-  // Handle deleting a habit - simplified direct function
+  // Handle deleting a habit - safely wrap with try/catch
   const handleDeleteHabit = (habitId: string) => {
-    deleteHabit(habitId);
+    try {
+      console.log(`Handling delete habit: ${habitId}`);
+      deleteHabit(habitId)
+        .catch(error => {
+          console.error("Error in handleDeleteHabit:", error);
+        });
+    } catch (error) {
+      console.error("Unexpected error in handleDeleteHabit:", error);
+    }
   };
 
   // Handle showing the add habit form - making sure it's visible and scrolled to

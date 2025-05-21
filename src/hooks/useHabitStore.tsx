@@ -17,6 +17,7 @@ export const useHabitStore = () => {
   
   // Return the appropriate implementation based on user login status
   if (user) {
+    console.log("Using Supabase habit implementation (user is authenticated)");
     return { 
       ...supabaseHabits,
       // These ensure the Supabase implementation has the same interface as local
@@ -25,12 +26,17 @@ export const useHabitStore = () => {
       averageCompletion: supabaseHabits.averageCompletion || 0
     };
   } else {
+    console.log("Using local habit implementation (user is not authenticated)");
     return { 
       ...localHabits,
       metrics: localMetrics.metrics,
       streak: localMetrics.streak,
       averageCompletion: localMetrics.averageCompletion,
-      // Make sure importHabits returns a Promise for consistent typing
+      // Make sure all functions return Promises for consistent typing
+      toggleHabitCompletion: localHabits.toggleHabitCompletion,
+      toggleHabitCompletionForDate: localHabits.toggleHabitCompletionForDate,
+      deleteHabit: localHabits.deleteHabit,
+      addHabit: localHabits.addHabit,
       importHabits: async (jsonData: string): Promise<boolean> => {
         return Promise.resolve(localHabits.importHabits(jsonData));
       }
