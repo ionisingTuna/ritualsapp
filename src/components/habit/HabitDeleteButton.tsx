@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface HabitDeleteButtonProps {
-  onClick: (e: React.MouseEvent) => void;
+  onClick: (e?: React.MouseEvent) => void;  // Made event parameter optional
   habitLabel: string;
 }
 
@@ -17,8 +17,8 @@ const HabitDeleteButton = ({ onClick, habitLabel }: HabitDeleteButtonProps) => {
     // Log the delete action
     console.log(`Delete button clicked for habit: ${habitLabel}`);
     
-    // Call the passed onClick handler
-    onClick(e);
+    // Call the passed onClick handler - without passing the event
+    onClick();
   };
 
   return (

@@ -26,12 +26,12 @@ const HabitItem = ({
 }: HabitItemProps) => {
   const habitColor = getHabitColor(habit);
   
-  const handleToggleClick = (e: React.MouseEvent) => {
+  const handleToggleClick = () => {
     console.log("HabitItem handleToggleClick called for habit:", habit.label);
     onClick();
   };
   
-  const handleDeleteClick = (e: React.MouseEvent) => {
+  const handleDeleteClick = () => {
     console.log("HabitItem handleDeleteClick called for habit:", habit.label);
     onDelete();
   };

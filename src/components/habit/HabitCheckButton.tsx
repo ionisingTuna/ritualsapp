@@ -8,7 +8,7 @@ import { HabitShape } from '@/types/habit';
 interface HabitCheckButtonProps {
   isCompleted: boolean;
   shape: HabitShape;
-  onClick: (e: React.MouseEvent) => void;
+  onClick: (e?: React.MouseEvent) => void;  // Made event parameter optional
   habitLabel: string;
 }
 
@@ -26,8 +26,8 @@ const HabitCheckButton = ({
     // Log the toggle action
     console.log(`Toggle button clicked for habit: ${habitLabel}`);
     
-    // Call the passed onClick handler
-    onClick(e);
+    // Call the passed onClick handler - without passing the event
+    onClick();
   };
 
   return (
