@@ -68,25 +68,35 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
       setLoading(false);
       return;
     }
-    
-    const wasCompleted = habit.completed[date] || false;
-    console.log(`Toggling habit "${habit.label}" for ${date}: ${wasCompleted ? 'completed' : 'not completed'} -> ${!wasCompleted}`);
-    
+
     try {
-      if (wasCompleted) {
-        // Delete completion
+      // First, query to check if the completion already exists
+      const { data: existingData, error: queryError } = await supabase
+        .from('habit_completions')
+        .select('*')
+        .eq('habit_id', habitId)
+        .eq('completed_date', date)
+        .eq('user_id', user.id);
+        
+      if (queryError) throw queryError;
+      
+      const isCurrentlyCompleted = existingData && existingData.length > 0;
+      console.log(`Habit "${habit.label}" for ${date}: currently ${isCurrentlyCompleted ? 'completed' : 'not completed'}`);
+      
+      if (isCurrentlyCompleted) {
+        // If completion exists, delete it (mark as incomplete)
+        console.log(`Removing completion for habit "${habit.label}" on ${date}`);
         const { error } = await supabase
           .from('habit_completions')
           .delete()
-          .match({ 
-            habit_id: habitId, 
-            completed_date: date,
-            user_id: user.id 
-          });
+          .eq('habit_id', habitId)
+          .eq('completed_date', date)
+          .eq('user_id', user.id);
           
         if (error) throw error;
       } else {
-        // Insert completion
+        // If completion doesn't exist, insert it (mark as complete)
+        console.log(`Adding completion for habit "${habit.label}" on ${date}`);
         const { error } = await supabase
           .from('habit_completions')
           .insert({
