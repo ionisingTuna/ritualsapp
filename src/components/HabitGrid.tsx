@@ -45,8 +45,8 @@ const HabitGrid = ({
                 isCompleted={completionStatus[habit.id] || false}
                 shape={shape}
                 showLabels={showLabels}
-                onClick={() => onToggleHabit(habit.id)}
-                onDelete={() => onDeleteHabit(habit.id)}
+                onToggleHabit={onToggleHabit}
+                onDeleteHabit={onDeleteHabit}
               />
             </motion.div>
           ))}

@@ -6,28 +6,25 @@ import { cn } from '@/lib/utils';
 import { HabitShape } from '@/types/habit';
 
 interface HabitCheckButtonProps {
+  id: string;
   isCompleted: boolean;
   shape: HabitShape;
-  onClick: (e?: React.MouseEvent) => void;  // Made event parameter optional
-  habitLabel: string;
+  onToggle: (id: string) => void;
+  label: string;
 }
 
 const HabitCheckButton = ({
+  id,
   isCompleted,
   shape,
-  onClick,
-  habitLabel
+  onToggle,
+  label
 }: HabitCheckButtonProps) => {
   const handleClick = (e: React.MouseEvent) => {
-    // Ensure we stop propagation and prevent default behavior
     e.stopPropagation();
     e.preventDefault();
-    
-    // Log the toggle action
-    console.log(`Toggle button clicked for habit: ${habitLabel}`);
-    
-    // Call the passed onClick handler - without passing the event
-    onClick();
+    console.log(`Toggle button clicked for habit: ${label}`);
+    onToggle(id);
   };
 
   return (
@@ -43,7 +40,7 @@ const HabitCheckButton = ({
           ? "bg-todoist-red shadow-sm" 
           : "border border-todoist-gray/30 hover:border-todoist-gray/60"
       )}
-      aria-label={`Mark ${habitLabel} as ${isCompleted ? 'incomplete' : 'complete'}`}
+      aria-label={`Mark ${label} as ${isCompleted ? 'incomplete' : 'complete'}`}
     >
       {isCompleted && <Check size={16} className="text-todoist-white" />}
     </motion.button>

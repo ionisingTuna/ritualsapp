@@ -12,8 +12,8 @@ interface HabitItemProps {
   isCompleted: boolean;
   shape: HabitShape;
   showLabels: boolean;
-  onClick: () => void;
-  onDelete: () => void;
+  onToggleHabit: (habitId: string) => void;
+  onDeleteHabit: (habitId: string) => void;
 }
 
 const HabitItem = ({
@@ -21,29 +21,20 @@ const HabitItem = ({
   isCompleted,
   shape,
   showLabels,
-  onClick,
-  onDelete
+  onToggleHabit,
+  onDeleteHabit
 }: HabitItemProps) => {
   const habitColor = getHabitColor(habit);
-  
-  const handleToggleClick = () => {
-    console.log("HabitItem handleToggleClick called for habit:", habit.label);
-    onClick();
-  };
-  
-  const handleDeleteClick = () => {
-    console.log("HabitItem handleDeleteClick called for habit:", habit.label);
-    onDelete();
-  };
   
   return (
     <HabitCard isCompleted={isCompleted} backgroundColor={habitColor}>
       <div className="flex items-center gap-4 z-10">
         <HabitCheckButton 
+          id={habit.id}
           isCompleted={isCompleted}
           shape={shape}
-          onClick={handleToggleClick}
-          habitLabel={habit.label}
+          onToggle={onToggleHabit}
+          label={habit.label}
         />
         
         <HabitDetails
@@ -54,8 +45,9 @@ const HabitItem = ({
       </div>
       
       <HabitDeleteButton 
-        onClick={handleDeleteClick}
-        habitLabel={habit.label}
+        id={habit.id}
+        onDelete={onDeleteHabit}
+        label={habit.label}
       />
     </HabitCard>
   );
