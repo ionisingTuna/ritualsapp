@@ -33,8 +33,8 @@ export const useHabits = () => {
     }
   }, [habits, loading]);
 
-  // Add a new habit
-  const addHabit = useCallback((label: string, target: number, period: 'day' | 'week' | 'month'): void => {
+  // Add a new habit - make it return a Promise to match the Supabase implementation
+  const addHabit = useCallback(async (label: string, target: number, period: 'day' | 'week' | 'month'): Promise<void> => {
     const newHabit: Habit = {
       id: crypto.randomUUID(),
       label,
@@ -42,11 +42,16 @@ export const useHabits = () => {
       completed: {},
       created: getToday(),
     };
+    
+    console.log("Adding new habit (local):", newHabit);
     setHabits(prevHabits => [...prevHabits, newHabit]);
+    
     toast({
       title: "Habit added",
       description: `${label} has been added to your habits`
     });
+    
+    return Promise.resolve();
   }, []);
 
   // Toggle completion status for a habit on the current day
@@ -119,7 +124,7 @@ export const useHabits = () => {
   }, [habits]);
 
   // Import habits from JSON
-  const importHabits = useCallback((jsonData: string): boolean => {
+  const importHabits = useCallback(async (jsonData: string): Promise<boolean> => {
     try {
       const importedHabits = JSON.parse(jsonData);
       if (Array.isArray(importedHabits) && importedHabits.every(h => 

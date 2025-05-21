@@ -21,10 +21,14 @@ const HabitFormContainer = ({
   const { addHabit } = useHabitStore();
   const habitFormRef = useRef<HTMLDivElement>(null);
 
-  // Handle adding a new habit
-  const handleAddHabit = (label: string, target: number, period: 'day' | 'week' | 'month') => {
-    addHabit(label, target, period);
-    onHideAddHabitForm();
+  // Handle adding a new habit - updated to work with the async function
+  const handleAddHabit = async (label: string, target: number, period: 'day' | 'week' | 'month') => {
+    try {
+      await addHabit(label, target, period);
+      onHideAddHabitForm();
+    } catch (error) {
+      console.error("Error in handleAddHabit:", error);
+    }
   };
   
   // Scroll to form whenever it becomes visible

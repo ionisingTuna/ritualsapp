@@ -12,8 +12,13 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
 
   // Add a new habit
   const addHabit = useCallback(async (label: string, target: number, period: 'day' | 'week' | 'month'): Promise<void> => {
-    if (!user) return;
+    if (!user) {
+      console.log("No user found, cannot add habit");
+      return Promise.reject(new Error("User not authenticated"));
+    }
+    
     setLoading(true);
+    console.log(`Adding new habit: ${label}, ${target} times per ${period}`);
     
     try {
       const { data, error } = await supabase
@@ -27,7 +32,12 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
         .select()
         .single();
       
-      if (error) throw error;
+      if (error) {
+        console.error("Supabase insert error:", error);
+        throw error;
+      }
+      
+      console.log("Habit added successfully:", data);
       
       // After adding a habit, refresh habits and update metrics
       await fetchHabits();
@@ -44,6 +54,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
         description: "Please try again",
         variant: "destructive"
       });
+      throw error; // Re-throw to allow proper handling upstream
     } finally {
       setLoading(false);
     }
@@ -58,7 +69,11 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
   
   // Toggle completion status for a habit on a specific date
   const toggleHabitCompletionForDate = useCallback(async (habitId: string, date: string): Promise<void> => {
-    if (!user) return;
+    if (!user) {
+      console.log("No user found, cannot toggle habit");
+      return Promise.reject(new Error("User not authenticated"));
+    }
+    
     setLoading(true);
     
     const habit = habits.find(h => h.id === habitId);
@@ -66,7 +81,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
     if (!habit) {
       console.error(`Habit with ID ${habitId} not found`);
       setLoading(false);
-      return;
+      return Promise.reject(new Error(`Habit with ID ${habitId} not found`));
     }
 
     try {
@@ -118,6 +133,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
         description: "Please try again",
         variant: "destructive"
       });
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -125,7 +141,11 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
 
   // Delete a habit
   const deleteHabit = useCallback(async (habitId: string): Promise<void> => {
-    if (!user) return;
+    if (!user) {
+      console.log("No user found, cannot delete habit");
+      return Promise.reject(new Error("User not authenticated"));
+    }
+    
     setLoading(true);
     
     console.log(`Deleting habit with ID: ${habitId}`);
@@ -154,6 +174,7 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
         description: "Please try again",
         variant: "destructive"
       });
+      throw error;
     } finally {
       setLoading(false);
     }

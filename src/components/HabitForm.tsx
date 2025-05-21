@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 
 interface HabitFormProps {
-  onAddHabit: (label: string, target: number, period: 'day' | 'week' | 'month') => void;
+  onAddHabit: (label: string, target: number, period: 'day' | 'week' | 'month') => Promise<void>;
 }
 
 const HabitForm = ({ onAddHabit }: HabitFormProps) => {
@@ -13,15 +13,23 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
   const [target, setTarget] = useState<number>(1);
   const [period, setPeriod] = useState<'day' | 'week' | 'month'>('day');
   const [isFormVisible, setIsFormVisible] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (label.trim()) {
-      onAddHabit(label.trim(), target, period);
-      setLabel('');
-      setTarget(1);
-      setPeriod('day');
-      setIsFormVisible(false);
+      try {
+        setIsSubmitting(true);
+        await onAddHabit(label.trim(), target, period);
+        setLabel('');
+        setTarget(1);
+        setPeriod('day');
+        setIsFormVisible(false);
+      } catch (error) {
+        console.error("Error adding habit:", error);
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -88,14 +96,16 @@ const HabitForm = ({ onAddHabit }: HabitFormProps) => {
               variant="outline"
               onClick={() => setIsFormVisible(false)}
               className="flex-1 text-xs h-8 border-todoist-border text-todoist-gray-dark hover:bg-todoist-gray-light"
+              disabled={isSubmitting}
             >
               Cancel
             </Button>
             <Button
               type="submit"
               className="flex-1 text-xs h-8 bg-todoist-red text-todoist-white hover:bg-todoist-red-dark"
+              disabled={isSubmitting}
             >
-              Add
+              {isSubmitting ? 'Adding...' : 'Add'}
             </Button>
           </div>
         </motion.form>

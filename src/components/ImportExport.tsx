@@ -1,6 +1,5 @@
 
-import React, { useState } from 'react';
-import { cn } from '@/lib/utils';
+import React from 'react';
 
 interface ImportExportProps {
   onImport: (jsonData: string) => Promise<boolean>;
@@ -8,9 +7,8 @@ interface ImportExportProps {
   showLabels: boolean;
 }
 
+// This component is intentionally empty as it's not currently used in the application
 const ImportExport = ({ onImport, onExport, showLabels }: ImportExportProps) => {
-  // Since we're removing the ImportExport component entirely,
-  // we'll just return null to hide it completely
   return null;
 };
 
