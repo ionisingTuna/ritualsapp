@@ -32,7 +32,7 @@ const Stats = () => {
       <header className="mb-8 flex justify-between items-center">
         <h1 className="text-2xl font-mono uppercase">Your Stats</h1>
         <Link 
-          to="/"
+          to="/app"
           className="font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple"
         >
           Back to Habits
