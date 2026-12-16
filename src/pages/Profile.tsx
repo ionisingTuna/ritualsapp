@@ -105,7 +105,7 @@ const Profile = () => {
       });
       
       // Navigate back to home page after successful update
-      navigate('/');
+      navigate('/app');
     } catch (error: any) {
       console.error('Error updating profile:', error);
       toast({
@@ -132,7 +132,7 @@ const Profile = () => {
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-2xl font-mono uppercase">Profile</h1>
           <Link
-            to="/"
+            to="/app"
             className="flex items-center gap-2 font-mono text-xs border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-simple"
           >
             <ArrowLeft size={14} />

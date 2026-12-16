@@ -155,7 +155,7 @@ const PublicProfile = () => {
         
         <div className="mt-8 flex justify-center">
           <Link 
-            to="/"
+            to="/app"
             className="font-mono text-xs border border-black px-4 py-2 hover:bg-black hover:text-white transition-simple"
           >
             Back to Dashboard

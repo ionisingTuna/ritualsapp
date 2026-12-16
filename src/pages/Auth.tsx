@@ -13,7 +13,7 @@ const Auth = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   if (user) {
-    return <Navigate to="/" />;
+    return <Navigate to="/app" />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
