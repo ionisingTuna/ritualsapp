@@ -1,73 +1,42 @@
-# Welcome to your Lovable project
+# Ritual Grid
 
-## Project info
+A daily habit tracker. Add the habits you care about, tick them off in a weekly grid, and use streaks, history and stats to watch the pattern build over time.
 
-**URL**: https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b
+## Features
 
-## How can I edit this code?
+- **Weekly habit grid** - mark habits done day by day in a compact grid, with a history view for looking back (press `V` to switch views)
+- **Streaks and daily progress** - current streak and today's completion percentage stay in view while you check in
+- **Stats page** - completion-rate chart over time, habit frequency breakdown, totals and average completion
+- **Works with or without an account** - habits are stored in the browser by default; sign in to sync them with Supabase
+- **Public profiles** - optionally share a read-only page with your last 30 days of completion and your streak
+- **Import and export** - back up or restore your habits as JSON
+- **Keyboard controls** - keyboard navigation and shortcuts, plus a distraction-free zen mode
 
-There are several ways of editing your application.
+## Tech stack
 
-**Use Lovable**
+- [Vite](https://vitejs.dev/), [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/)
+- [Supabase](https://supabase.com/) for auth and cloud sync
+- [TanStack Query](https://tanstack.com/query), [React Router](https://reactrouter.com/) and [Recharts](https://recharts.org/)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b) and start prompting.
+## Getting started
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+You need Node.js and npm installed.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install dependencies
+npm ci
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the dev server with auto-reload
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Other scripts:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run build` - production build
+- `npm run preview` - preview the production build locally
+- `npm run lint` - run ESLint
 
-**Use GitHub Codespaces**
+## Editing and deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This project is managed with [Lovable](https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b). Changes made in Lovable are committed back to this repo, and changes pushed to this repo are reflected in Lovable. To deploy, open the Lovable project and use Publish. Updates to an existing live site require Publish changes.
