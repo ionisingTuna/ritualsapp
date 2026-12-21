@@ -1,6 +1,5 @@
 
 import React, { useEffect } from 'react';
-import { useHabitStore } from '@/hooks/useHabitStore';
 import { useHabitDisplay } from '@/hooks/useHabitDisplay';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -14,9 +13,9 @@ import ViewToggle from '@/components/ViewToggle';
 import HabitFormContainer from '@/components/HabitFormContainer';
 
 const Index = () => {
-  const { addHabit } = useHabitStore();
   const {
     habits,
+    addHabit,
     completionStatus,
     todayPercent,
     currentStreak,
@@ -87,6 +86,7 @@ const Index = () => {
           showAddHabitForm={showAddHabitForm}
           onShowAddHabitForm={handleShowAddHabitForm}
           onHideAddHabitForm={() => setShowAddHabitForm(false)}
+          onAddHabit={addHabit}
           zenMode={zenMode}
         />
       )}
