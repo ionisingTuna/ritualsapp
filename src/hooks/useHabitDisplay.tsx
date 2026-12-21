@@ -6,6 +6,7 @@ import { HabitShape } from '@/types/habit';
 export const useHabitDisplay = () => {
   const { 
     habits, 
+    addHabit,
     toggleHabitCompletion, 
     toggleHabitCompletionForDate,
     deleteHabit, 
@@ -161,6 +162,7 @@ export const useHabitDisplay = () => {
 
   return {
     habits,
+    addHabit,
     completionStatus,
     todayPercent,
     currentStreak,
