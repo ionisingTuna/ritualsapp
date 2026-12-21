@@ -3,34 +3,30 @@ import React, { useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import HabitForm from '@/components/HabitForm';
-import { useHabitStore } from '@/hooks/useHabitStore';
+import type { Habit } from '@/types/habit';
 
 interface HabitFormContainerProps {
   showAddHabitForm: boolean;
   onShowAddHabitForm: () => void;
   onHideAddHabitForm: () => void;
+  onAddHabit: (label: string, target: number, period: Habit['frequency']['period']) => Promise<void>;
   zenMode: boolean;
 }
 
 const HabitFormContainer = ({ 
   showAddHabitForm, 
   onShowAddHabitForm, 
-  onHideAddHabitForm, 
+  onHideAddHabitForm,
+  onAddHabit,
   zenMode 
 }: HabitFormContainerProps) => {
-  const { addHabit } = useHabitStore();
   const habitFormRef = useRef<HTMLDivElement>(null);
 
-  // Handle adding a new habit - updated to work with the async function
-  const handleAddHabit = async (label: string, target: number, period: 'day' | 'week' | 'month') => {
-    try {
-      await addHabit(label, target, period);
-      onHideAddHabitForm();
-    } catch (error) {
-      console.error("Error in handleAddHabit:", error);
-    }
+  const handleAddHabit: HabitFormContainerProps['onAddHabit'] = async (label, target, period) => {
+    await onAddHabit(label, target, period);
+    onHideAddHabitForm();
   };
-  
+
   // Scroll to form whenever it becomes visible
   useEffect(() => {
     if (showAddHabitForm && habitFormRef.current) {
