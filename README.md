@@ -40,3 +40,27 @@ Other scripts:
 ## Editing and deployment
 
 This project is managed with [Lovable](https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b). Changes made in Lovable are committed back to this repo, and changes pushed to this repo are reflected in Lovable. To deploy, open the Lovable project and use Publish. Updates to an existing live site require Publish changes.
+
+
+## Code architecture
+
+```mermaid
+flowchart TD
+    Router["React Router in App.tsx"] --> Grid["Habit grid and habit form"]
+    Router --> Stats["Stats and profile views"]
+    Router --> Auth["Auth context and protected routes"]
+    Grid --> Sync["Supabase client"]
+    Auth --> Sync
+    Stats --> Sync
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    Repo["Clone with Node.js and npm installed"] --> Install["npm ci"]
+    Install --> Dev["npm run dev"]
+    Dev --> Preview["Open the development app"]
+    Cloud["Configured Supabase project for auth and sync"] --> Preview
+    Install --> Checks["Optional: npm run lint and npm run build"]
+```
