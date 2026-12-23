@@ -1,5 +1,7 @@
 # Ritual Grid
 
+**[Watch the 8 second promo](./promo/promo.mp4)**
+
 A daily habit tracker. Add the habits you care about, tick them off in a weekly grid, and use streaks, history and stats to watch the pattern build over time.
 
 ## Screenshots
