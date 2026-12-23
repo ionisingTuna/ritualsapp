@@ -2,6 +2,12 @@
 
 A daily habit tracker. Add the habits you care about, tick them off in a weekly grid, and use streaks, history and stats to watch the pattern build over time.
 
+## Screenshots
+
+![Ritual Grid with progress, a streak and three sample habits](./weekly-habits.png)
+
+The habit dashboard with sample check-ins.
+
 ## Features
 
 - **Weekly habit grid** - mark habits done day by day in a compact grid, with a history view for looking back (press `V` to switch views)
