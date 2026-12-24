@@ -47,10 +47,6 @@ Other scripts:
 - `npm run preview` - preview the production build locally
 - `npm run lint` - run ESLint
 
-## Editing and deployment
-
-This project is managed with [Lovable](https://lovable.dev/projects/2f939885-b961-4d5a-9060-4ddee6543d0b). Changes made in Lovable are committed back to this repo, and changes pushed to this repo are reflected in Lovable. To deploy, open the Lovable project and use Publish. Updates to an existing live site require Publish changes.
-
 
 ## Code architecture
 
