@@ -70,3 +70,16 @@ flowchart TD
     Cloud["Configured Supabase project for auth and sync"] --> Preview
     Install --> Checks["Optional: npm run lint and npm run build"]
 ```
+
+## Optional cloud-read error reporting
+
+Reporting is off by default. Guest mode and local habit data are not monitored.
+On an HTTPS production deployment with approved crash reporting, set
+`VITE_RITUALS_SENTRY_ENABLED=true` and `VITE_RITUALS_SENTRY_DSN` before building.
+`VITE_RITUALS_SENTRY_ENVIRONMENT` can label a deployment such as `staging`.
+
+Only a fixed diagnostic event is sent if a signed-in cloud habit read fails,
+at most once per page instance. The event excludes habit data, messages from
+Supabase, account identifiers, request details, logs, tracing and replay.
+
+Run `node --test src/hooks/cloud-monitoring.test.mjs` for the reporting checks.
