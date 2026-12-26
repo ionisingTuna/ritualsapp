@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
+import { reportCloudHabitLoadFailure } from './cloud-monitoring.js';
 import { Habit } from '@/types/habit';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
@@ -68,6 +69,7 @@ export function useFetchHabits() {
 
       setHabits(transformedHabits);
     } catch (error) {
+      reportCloudHabitLoadFailure(Boolean(user));
       console.error("Error loading habits:", error);
       toast({
         title: "Error loading habits",
