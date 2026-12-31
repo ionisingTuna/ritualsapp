@@ -70,13 +70,6 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
     }
   }, [user, fetchHabits, updateMetrics]);
 
-  // Toggle completion status for a habit on the current day
-  const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
-    const today = getToday();
-    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today}`);
-    return toggleHabitCompletionForDate(habitId, today);
-  }, []);
-  
   // Toggle completion status for a habit on a specific date
   const toggleHabitCompletionForDate = useCallback(async (habitId: string, date: string): Promise<void> => {
     console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${date}`);
@@ -167,6 +160,13 @@ export function useHabitOperations(habits: Habit[], fetchHabits: () => Promise<v
     }
   }, [habits, user, fetchHabits, updateMetrics]);
 
+  // Toggle completion status for a habit on the current day
+  const toggleHabitCompletion = useCallback(async (habitId: string): Promise<void> => {
+    const today = getToday();
+    console.log(`Toggling habit completion for habit ID: ${habitId} on date: ${today}`);
+    return toggleHabitCompletionForDate(habitId, today);
+  }, [toggleHabitCompletionForDate]);
+  
   // Delete a habit
   const deleteHabit = useCallback(async (habitId: string): Promise<void> => {
     // If user is not logged in, fall back to local storage implementation

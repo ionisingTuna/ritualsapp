@@ -5,7 +5,6 @@ import { Habit } from '@/types/habit';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
 import { useAuth } from '@/context/AuthContext';
-import { getToday } from '@/utils/habitUtils';
 
 export function useFetchHabits() {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -30,14 +29,21 @@ export function useFetchHabits() {
 
       if (habitsError) throw habitsError;
 
-      // Fetch completions for today
-      const today = getToday();
-      const { data: completionsData, error: completionsError } = await supabase
-        .from('habit_completions')
-        .select('*')
-        .eq('completed_date', today);
+      // Fetch every completion, a page at a time, so past days show in history
+      const pageSize = 1000;
+      const completionsData: { habit_id: string; completed_date: string }[] = [];
+      while (true) {
+        const { data: page, error: completionsError } = await supabase
+          .from('habit_completions')
+          .select('habit_id, completed_date')
+          .order('completed_date', { ascending: false })
+          .order('habit_id', { ascending: true })
+          .range(completionsData.length, completionsData.length + pageSize - 1);
 
-      if (completionsError) throw completionsError;
+        if (completionsError) throw completionsError;
+        if (!page || page.length === 0) break;
+        completionsData.push(...page);
+      }
 
       // Transform data to match our Habit type
       const transformedHabits: Habit[] = habitsData.map(habit => {
