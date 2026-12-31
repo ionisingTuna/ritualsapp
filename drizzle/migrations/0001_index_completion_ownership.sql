@@ -1,0 +1,1 @@
+CREATE INDEX habit_completions_habit_owner_idx ON public.habit_completions(habit_id, user_id);
